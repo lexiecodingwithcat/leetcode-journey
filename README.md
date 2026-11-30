@@ -20,7 +20,7 @@ Code blocks have a **Copy** button, both in the editor and when reading a note. 
 
 1. Create a [fine-grained token](https://github.com/settings/personal-access-tokens/new).
 2. Repository access → **Only select repositories** → `leetcode-journey`.
-3. Permissions → **Contents** → **Read and write**. Nothing else.
+3. Under Permissions, click **+ Add permissions**, pick **Contents**, and set it to **Read and write**. Nothing else (the automatic Metadata: Read-only is fine).
 4. Paste it into the dialog. It is stored only in that browser; **Disconnect** removes it.
 
 Set an expiration you're comfortable with; when it expires, the page asks for a new one.
