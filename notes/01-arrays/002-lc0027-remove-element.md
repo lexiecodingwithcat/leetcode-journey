@@ -1,9 +1,9 @@
 ---
-status: todo        # todo / done / redo (solved, but needs another pass)
-date:               # completion date YYYY-MM-DD; leave empty to use the date of the commit that changed status
+status: redo        # todo / done / redo (solved, but needs another pass)
+date: 2026-11-30    # completion date YYYY-MM-DD; leave empty to use the date of the commit that changed status
 minutes:            # time spent (minutes)
-rating:             # 1 = solved alone, 2 = needed a hint, 3 = needed the solution
-tags: []            # e.g. [two pointers, edge cases]
+rating: 2           # 1 = solved alone, 2 = needed a hint, 3 = needed the solution
+tags: [two pointers]  # e.g. [two pointers, edge cases]
 ---
 
 # Day 2 · LeetCode 27 · Remove Element
@@ -14,12 +14,29 @@ tags: []            # e.g. [two pointers, edge cases]
 
 ## Approach
 
-<!-- In your own words: what is the key insight, and why does it work? -->
+use slow and fast index
+slow index -> the next write place 指向下一个要写入的位置
+fast index -> the element need to be kept 往前找到要保留的元素
+
+题目要求原地修改，评测看的是 nums 的前 k 个元素，不能写到新数组，创建新数组会使得space变成o(n)
+slow ≤ fast 一直成立，所以直接覆盖原数组是安全的，因为每个loop, fast一定往前+1，而slow则最多+1
 
 ## Code
 
 ```java
+class Solution {
+    public int removeElement(int[] nums, int val) {
+        int slow = 0;
 
+        for(int fastIndex = 0; fastIndex < nums.length; fastIndex++){
+            if(nums[fastIndex] != val){
+                nums[slow] = nums[fastIndex];
+                slow++;
+            }
+        }
+        return slow;
+    }
+}
 ```
 
 - Time complexity:
