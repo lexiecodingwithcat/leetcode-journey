@@ -1,9 +1,9 @@
 ---
-status: todo        # todo / done / redo (solved, but needs another pass)
-date:               # completion date YYYY-MM-DD; leave empty to use the date of the commit that changed status
-minutes:            # time spent (minutes)
-rating:             # 1 = solved alone, 2 = needed a hint, 3 = needed the solution
-tags: []            # e.g. [two pointers, edge cases]
+status: done        # todo / done / redo (solved, but needs another pass)
+date: 2026-11-30    # completion date YYYY-MM-DD; leave empty to use the date of the commit that changed status
+minutes: 4          # time spent (minutes)
+rating: 1           # 1 = solved alone, 2 = needed a hint, 3 = needed the solution
+tags: [two pointers]  # e.g. [two pointers, edge cases]
 ---
 
 # Day 1 · LeetCode 704 · Binary Search
@@ -14,12 +14,34 @@ tags: []            # e.g. [two pointers, edge cases]
 
 ## Approach
 
-<!-- In your own words: what is the key insight, and why does it work? -->
+sorted array -> two pointers
+always compre the target value with median
+update the median inside the while loop
+while (left <= right) pay attention to the edge case
 
 ## Code
 
 ```java
+class Solution {
+    public int search(int[] nums, int target) {
+        int left = 0;
+        int right = nums.length-1;
+        int middle;
+        while(left <= right){
+            middle = (left + right) / 2;
+            if(nums[middle] == target) return middle;
+            if(nums[middle] < target){
+                left = middle + 1;
+            }
+            if(nums[middle]>target){
+                right = middle - 1;
+            }
+        }
+        return -1;
 
+
+    }
+}
 ```
 
 - Time complexity:
