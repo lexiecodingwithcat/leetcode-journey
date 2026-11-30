@@ -8,16 +8,32 @@ One problem a day, following the [programmercarl.com](https://programmercarl.com
 
 ## Daily workflow
 
+### On the dashboard (no git needed)
+
 1. Open the dashboard. The "Up next" card is today's problem.
-2. Fill in the matching note under `notes/` (approach, code, takeaways). Templates are already generated.
-3. Change `status: todo` at the top of the file to `status: done`. If you haven't fully mastered it, use `redo` and the dashboard marks it "To redo".
-4. Commit and push:
+2. Click the problem, then **Edit**. Set the status, paste your code, and write your approach and takeaways.
+3. Click **Save** (or press Ctrl/Cmd + S). The note is committed straight to this repo, and the dashboard rebuilds within a minute or two.
 
-   ```bash
-   git add -A && git commit -m "Day 1: 704 Binary Search" && git push
-   ```
+Code blocks have a **Copy** button, both in the editor and when reading a note. The Knowledge tab has **+ New entry** for general notes.
 
-GitHub Actions rebuilds the dashboard on every push; it updates within a minute or two.
+**One-time setup:** the first time you click Edit, the page asks for a GitHub token so it can commit for you:
+
+1. Create a [fine-grained token](https://github.com/settings/personal-access-tokens/new).
+2. Repository access → **Only select repositories** → `leetcode-journey`.
+3. Permissions → **Contents** → **Read and write**. Nothing else.
+4. Paste it into the dialog. It is stored only in that browser; **Disconnect** removes it.
+
+Set an expiration you're comfortable with; when it expires, the page asks for a new one.
+
+### Or locally with git
+
+Edit the note under `notes/`, change `status: todo` to `done` (or `redo` if it needs another pass), then:
+
+```bash
+git pull && git add -A && git commit -m "Day 1: 704 Binary Search" && git push
+```
+
+Run `git pull` first if you also save from the dashboard, since those saves are commits too.
 
 ### Note front matter
 

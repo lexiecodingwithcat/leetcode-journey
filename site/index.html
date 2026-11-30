@@ -91,7 +91,42 @@ input[type=search]{flex:1;min-width:160px;border:1px solid var(--border);backgro
 .md table{border-collapse:collapse}.md td,.md th{border:1px solid var(--border);padding:4px 10px}
 .md img{max-width:100%}
 .meta{display:flex;gap:8px;flex-wrap:wrap;font-size:12px;color:var(--muted);padding:12px 24px 0}
+.btn{background:var(--panel);border:1px solid var(--border);color:var(--text);border-radius:6px;padding:3px 12px;cursor:pointer;font:inherit;font-size:13px;line-height:1.6;white-space:nowrap}
+.btn:hover{border-color:var(--muted)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn:disabled{opacity:.6;cursor:default}
+.btn.small{padding:0 8px;font-size:12px;font-weight:400}
+.md pre{position:relative}
+.md pre .copy{position:absolute;top:6px;right:6px;opacity:0;transition:opacity .1s}
+.md pre:hover .copy,.md pre .copy:focus{opacity:1}
+@media (hover:none){.md pre .copy{opacity:1}}
+.form{padding:16px 24px 40px;display:flex;flex-direction:column;gap:14px;overflow-y:auto}
+.form>*{flex-shrink:0}
+.drawer .md,.drawer .form{flex:1;min-height:0}
+.form label,.form .field,dialog label{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--muted);font-weight:600}
+.lab{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.form input,.form select,.form textarea,dialog input{font:inherit;font-size:14px;color:var(--text);background:var(--bg);border:1px solid var(--border);border-radius:6px;padding:6px 8px;font-weight:400;width:100%;min-width:0}
+.form textarea{resize:vertical;min-height:72px;line-height:1.5}
+.form textarea.code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;min-height:280px;tab-size:4;white-space:pre;overflow-wrap:normal;overflow-x:auto}
+.form :focus,dialog input:focus{outline:2px solid var(--accent);outline-offset:-1px;border-color:transparent}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.seg{display:flex;border:1px solid var(--border);border-radius:6px;overflow:hidden}
+.seg button{flex:1;border:0;border-right:1px solid var(--border);background:var(--bg);color:var(--text);padding:6px;font:inherit;cursor:pointer}
+.seg button:last-child{border-right:0}
+.seg button.on{background:var(--accent);color:#fff}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--text);color:var(--panel);padding:8px 16px;border-radius:8px;font-size:13px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:50;max-width:calc(100% - 32px)}
+.toast.show{opacity:1}
+dialog{border:1px solid var(--border);border-radius:10px;background:var(--panel);color:var(--text);max-width:520px;width:calc(100% - 32px);padding:20px}
+dialog::backdrop{background:rgba(0,0,0,.4)}
+dialog h3{margin:0 0 8px;font-size:16px}
+dialog ol{padding-left:20px;margin:8px 0 16px}
+dialog .dlg-body{display:flex;flex-direction:column;gap:12px}
+.dlg-actions{display:flex;gap:8px;align-items:center;margin-top:4px}
+.hdr-right{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 @media (max-width:760px){
+  .grid4{grid-template-columns:1fr 1fr}
+  .form{padding:12px 16px 40px}
   .cards{grid-template-columns:repeat(2,1fr)}
   .phases{grid-template-columns:1fr}
   .row{grid-template-columns:40px 1fr auto}
@@ -104,7 +139,7 @@ input[type=search]{flex:1;min-width:160px;border:1px solid var(--border);backgro
 <div class="wrap">
   <header>
     <h1>LeetCode Journey</h1>
-    <div class="sub" id="sub"></div>
+    <div class="hdr-right"><span class="sub" id="sub"></span><button class="btn" id="gh-btn">Connect GitHub</button></div>
   </header>
 
   <div class="cards">
@@ -138,7 +173,10 @@ input[type=search]{flex:1;min-width:160px;border:1px solid var(--border);backgro
       </div>
       <div id="list"></div>
     </div>
-    <div id="tab-knowledge" hidden><div class="kn" id="kn"></div></div>
+    <div id="tab-knowledge" hidden>
+      <div class="toolbar"><button class="btn" id="kn-new">+ New entry</button></div>
+      <div class="kn" id="kn"></div>
+    </div>
   </section>
 </div>
 
@@ -146,11 +184,32 @@ input[type=search]{flex:1;min-width:160px;border:1px solid var(--border);backgro
   <div class="drawer-bg" id="dbg"></div>
   <aside class="drawer" aria-label="Note">
     <div class="bar2"><strong id="d-title" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap"></strong>
-      <span style="display:flex;gap:6px;flex-shrink:0"><a id="d-gh" target="_blank" rel="noopener"><button>Source</button></a><button id="d-close">Close</button></span></div>
+      <span style="display:flex;gap:6px;flex-shrink:0" id="d-actions"></span></div>
     <div class="meta" id="d-meta"></div>
     <div class="md" id="d-body"></div>
   </aside>
 </div>
+
+<dialog id="dlg">
+  <div class="dlg-body">
+    <h3>Connect GitHub</h3>
+    <div class="sub">To save notes from this page, it needs a GitHub token that can write to this one repository. The token is stored only in this browser.</div>
+    <ol class="sub">
+      <li>Open <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">New fine-grained token</a> on GitHub.</li>
+      <li><b>Repository access</b> → <b>Only select repositories</b> → <code id="dlg-repo-name">leetcode-journey</code>.</li>
+      <li><b>Permissions</b> → <b>Contents</b> → <b>Read and write</b>.</li>
+      <li>Generate the token and paste it below.</li>
+    </ol>
+    <label>Repository<input id="dlg-repo" placeholder="owner/repo" autocomplete="off"></label>
+    <label>Token<input id="dlg-token" type="password" placeholder="github_pat_…" autocomplete="off"></label>
+    <div id="dlg-msg" class="sub"></div>
+    <div class="dlg-actions">
+      <button type="button" class="btn" id="dlg-forget">Disconnect</button><span style="flex:1"></span>
+      <button type="button" class="btn" id="dlg-cancel">Cancel</button><button type="button" class="btn primary" id="dlg-save">Connect</button>
+    </div>
+  </div>
+</dialog>
+<div class="toast" id="toast" role="status"></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
@@ -162,10 +221,23 @@ const parse = s => { const [y,m,d] = s.split("-").map(Number); return new Date(y
 const RATING = {"1":"Solved alone","2":"Needed a hint","3":"Needed the solution"};
 const STATUS = {todo:"To do",done:"Done",redo:"To redo"};
 const MON = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
-let DATA, filter = "all";
-try { filter = localStorage.getItem("lc-filter") || "all"; } catch (e) {}
+const store = {
+  get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+  set(k, v) { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch (e) {} },
+};
+let DATA, filter = store.get("lc-filter") || "all";
+let TOKEN = store.get("lc-token"), REPO = store.get("lc-repo");
+let VIEW = {path: null, mode: "view", note: null, sha: null, dirty: false, isNew: false};
 
-fetch("data.json", {cache: "no-store"}).then(r => r.json()).then(d => { DATA = d; render(); route(); });
+fetch("data.json", {cache: "no-store"}).then(r => r.json()).then(d => { DATA = d; applyPending(); recalc(); render(); updateGhBtn(); route(); });
+
+// ---------- dashboard ----------
+function recalc() {
+  const ps = DATA.problems;
+  DATA.stats.done = ps.filter(p => p.status !== "todo").length;
+  DATA.stats.redo = ps.filter(p => p.status === "redo").length;
+  DATA.phases.forEach(ph => ph.done = ps.filter(p => p.phase === ph.key && p.status !== "todo").length);
+}
 
 function render() {
   const {problems, phases, stats} = DATA;
@@ -187,7 +259,7 @@ function render() {
     $("#c-next").textContent = `${next.num}. ${next.title}`;
     $("#c-next").href = "#note=" + encodeURIComponent(next.note);
     $("#c-next-sub").textContent = `Day ${next.day} · scheduled ${next.scheduled}`;
-  } else { $("#c-next").textContent = "All done 🎉"; }
+  } else { $("#c-next").textContent = "All done 🎉"; $("#c-next").removeAttribute("href"); $("#c-next-sub").textContent = ""; }
 
   // heatmap: from the Sunday of the start week to the last scheduled (or solved) day
   const count = {}; problems.forEach(p => { if (p.status !== "todo" && p.date) count[p.date] = (count[p.date]||0) + 1; });
@@ -197,7 +269,7 @@ function render() {
   const start = parse(allDates[0]); start.setDate(start.getDate() - start.getDay());
   const end = parse(lastDates[lastDates.length-1]); end.setDate(end.getDate() + (6 - end.getDay()));
   let cells = "", months = "", d = new Date(start), lastM = -1;
-  for (let w = 0; d <= end; w++) {
+  while (d <= end) {
     const m = new Date(d); m.setDate(m.getDate() + 6);
     months += `<span>${m.getMonth() !== lastM ? MON[m.getMonth()] : ""}</span>`; lastM = m.getMonth();
     for (let i = 0; i < 7; i++, d.setDate(d.getDate()+1)) {
@@ -220,7 +292,7 @@ function render() {
 
   document.querySelectorAll("#filters .chip").forEach(b => {
     b.classList.toggle("on", b.dataset.f === filter);
-    b.onclick = () => { filter = b.dataset.f; try { localStorage.setItem("lc-filter", filter); } catch (e) {}
+    b.onclick = () => { filter = b.dataset.f; store.set("lc-filter", filter);
       document.querySelectorAll("#filters .chip").forEach(x => x.classList.toggle("on", x === b)); renderList(); };
   });
   $("#q").oninput = renderList;
@@ -252,7 +324,7 @@ function renderList() {
 function renderKnowledge() {
   const k = DATA.knowledge;
   $("#kn").innerHTML = k.length ? k.map(x => `<div class="card" data-note="${esc(x.path)}"><strong>${esc(x.title)}</strong><div>${x.tags.map(t => `<span class="tag">${esc(t)}</span>`).join("")}</div></div>`).join("")
-    : `<div class="empty">No entries yet. Add a .md file under knowledge/.</div>`;
+    : `<div class="empty">No entries yet.</div>`;
   document.querySelectorAll("#kn .card").forEach(c => c.onclick = () => location.hash = "note=" + encodeURIComponent(c.dataset.note));
 }
 
@@ -262,33 +334,344 @@ function switchTab(t) {
 }
 document.querySelectorAll(".tabs button").forEach(b => b.onclick = () => switchTab(b.dataset.tab));
 
+// ---------- helpers ----------
+let toastTimer;
+function toast(msg, ms = 3500) {
+  const t = $("#toast"); t.textContent = msg; t.classList.add("show");
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove("show"), ms);
+}
+async function copyText(text, btn) {
+  try { await navigator.clipboard.writeText(text); }
+  catch (e) {
+    const ta = document.createElement("textarea"); ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select(); document.execCommand("copy"); ta.remove();
+  }
+  if (btn) { const old = btn.textContent; btn.textContent = "Copied"; setTimeout(() => btn.textContent = old, 1200); }
+}
+const encPath = p => p.split("/").map(encodeURIComponent).join("/");
+const b64enc = s => { const b = new TextEncoder().encode(s); let x = ""; for (let i = 0; i < b.length; i += 0x8000) x += String.fromCharCode(...b.subarray(i, i + 0x8000)); return btoa(x); };
+const b64dec = s => new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\s/g, "")), c => c.charCodeAt(0)));
+const slugify = s => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 60) || "entry";
+
+// ---------- GitHub API ----------
+function repoName() { return REPO || (DATA?.repo_url || "").replace(/^https:\/\/github\.com\//, ""); }
+async function gh(path, opts = {}) {
+  const r = await fetch(`https://api.github.com/repos/${repoName()}${path ? "/" + path : ""}`, {
+    cache: "no-store", ...opts,
+    headers: {Accept: "application/vnd.github+json", Authorization: `Bearer ${TOKEN}`, "X-GitHub-Api-Version": "2022-11-28",
+      ...(opts.body ? {"Content-Type": "application/json"} : {})}});
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) { const e = new Error(j.message || `GitHub returned ${r.status}`); e.status = r.status; throw e; }
+  return j;
+}
+async function getFile(path) { const j = await gh(`contents/${encPath(path)}?ref=main`); return {text: b64dec(j.content), sha: j.sha}; }
+async function putFile(path, text, sha, message) {
+  const j = await gh(`contents/${encPath(path)}`, {method: "PUT",
+    body: JSON.stringify({message, content: b64enc(text), branch: "main", ...(sha ? {sha} : {})})});
+  return j.content.sha;
+}
+function ghError(e) {
+  if (e.status === 401) return "GitHub rejected the token. Reconnect with a new one.";
+  if (e.status === 403) return "The token can't write to this repository. Give it Contents: Read and write.";
+  if (e.status === 404) return "Repository or file not found. Check the repository name and the token's repository access.";
+  if (e.status === 409 || e.status === 422) return "This file changed on GitHub since you opened it. Close it, reopen, and try again.";
+  return e.message || "Network error";
+}
+
+function updateGhBtn() { $("#gh-btn").textContent = TOKEN ? "GitHub ✓" : "Connect GitHub"; }
+let dlgResolve;
+function openSettings() {
+  const repo = repoName();
+  $("#dlg-repo").value = repo; $("#dlg-repo-name").textContent = repo.split("/")[1] || "leetcode-journey";
+  $("#dlg-token").value = ""; $("#dlg-token").placeholder = TOKEN ? "Connected · paste a new token to replace it" : "github_pat_…";
+  $("#dlg-msg").textContent = ""; $("#dlg-forget").hidden = !TOKEN;
+  $("#dlg").showModal();
+  return new Promise(res => dlgResolve = res);
+}
+function closeSettings(ok) { $("#dlg").close(); dlgResolve?.(ok); dlgResolve = null; }
+$("#gh-btn").onclick = () => openSettings();
+$("#dlg-cancel").onclick = () => closeSettings(false);
+$("#dlg").addEventListener("cancel", e => { e.preventDefault(); closeSettings(false); });
+$("#dlg-forget").onclick = () => { TOKEN = null; store.set("lc-token", null); updateGhBtn(); toast("Disconnected. The token was removed from this browser."); closeSettings(false); };
+$("#dlg-save").onclick = async () => {
+  const repo = $("#dlg-repo").value.trim().replace(/^https:\/\/github\.com\//, "").replace(/\/$/, "");
+  const token = $("#dlg-token").value.trim() || TOKEN;
+  if (!/^[\w.-]+\/[\w.-]+$/.test(repo)) { $("#dlg-msg").textContent = "Repository should look like owner/repo."; return; }
+  if (!token) { $("#dlg-msg").textContent = "Paste a token first."; return; }
+  const prev = [TOKEN, REPO]; TOKEN = token; REPO = repo;
+  $("#dlg-save").disabled = true; $("#dlg-msg").textContent = "Checking…";
+  try {
+    await gh("");
+    store.set("lc-token", TOKEN); store.set("lc-repo", REPO); updateGhBtn();
+    toast("Connected to GitHub"); closeSettings(true);
+  } catch (e) { [TOKEN, REPO] = prev; $("#dlg-msg").textContent = ghError(e); }
+  finally { $("#dlg-save").disabled = false; }
+};
+
+// ---------- note format ----------
+const FM_HINT = {
+  status: "# todo / done / redo (solved, but needs another pass)",
+  date: "# completion date YYYY-MM-DD; leave empty to use the date of the commit that changed status",
+  minutes: "# time spent (minutes)",
+  rating: "# 1 = solved alone, 2 = needed a hint, 3 = needed the solution",
+  tags: "# e.g. [two pointers, edge cases]",
+};
+const SECTIONS = ["Approach", "Code", "Pitfalls / Takeaways", "Review Log"];
+const HINT = {
+  "Approach": "<!-- In your own words: what is the key insight, and why does it work? -->",
+  "Review Log": "<!-- On each re-solve, append: date + where you got stuck this time -->",
+};
+function parseFM(md) {
+  const m = md.match(/^---\s*\n([\s\S]*?)\n---\s*\n/); const fm = {};
+  if (m) for (const line of m[1].split("\n")) {
+    const l = line.replace(/\s+#.*$/, "").trim(), i = l.indexOf(":"); if (i < 0) continue;
+    let v = l.slice(i + 1).trim();
+    if (/^\[.*\]$/.test(v)) v = v.slice(1, -1).split(",").map(s => s.trim().replace(/^['"]|['"]$/g, "")).filter(Boolean);
+    fm[l.slice(0, i).trim()] = v;
+  }
+  return {fm, body: m ? md.slice(m[0].length) : md};
+}
+function parseNote(md) {
+  const {fm, body} = parseFM(md);
+  const sec = {__head: []}, order = []; let cur = "__head", fence = false;
+  for (const l of body.split("\n")) {
+    if (/^\s*```/.test(l)) fence = !fence;
+    const h = !fence && l.match(/^## (.+)$/);
+    if (h) { cur = h[1].trim(); sec[cur] = []; order.push(cur); } else sec[cur].push(l);
+  }
+  const txt = k => (sec[k] || []).join("\n");
+  const clean = s => s.replace(/<!--[\s\S]*?-->/g, "").trim();
+  const n = {fm, head: txt("__head").trim(), raw: md,
+    structured: order.length === SECTIONS.length && SECTIONS.every((s, i) => order[i] === s)};
+  if (n.structured) {
+    const code = txt("Code"), cm = code.match(/```(\S*)\n([\s\S]*?)^```/m);
+    n.lang = cm ? cm[1] : (DATA.language || "java").toLowerCase();
+    n.code = cm ? cm[2].replace(/\n$/, "") : "";
+    n.time = ((code.match(/^- Time complexity:[ \t]*(.*)$/m) || [])[1] || "").trim();
+    n.space = ((code.match(/^- Space complexity:[ \t]*(.*)$/m) || [])[1] || "").trim();
+    n.approach = clean(txt("Approach"));
+    n.pitfalls = clean(txt("Pitfalls / Takeaways")); if (n.pitfalls === "-") n.pitfalls = "";
+    n.review = clean(txt("Review Log"));
+  }
+  return n;
+}
+function fmLine(k, v) { const s = `${k}: ${v}`; return (s.length >= 19 ? s + "  " : s.padEnd(20)) + FM_HINT[k]; }
+function serialize(n) {
+  const f = n.fm;
+  const t = s => (s || "").replace(/^## /gm, "### ");  // a "## " line in free text would start a new section
+  return [
+    "---", fmLine("status", f.status || "todo"), fmLine("date", f.date || ""), fmLine("minutes", f.minutes || ""),
+    fmLine("rating", f.rating || ""), fmLine("tags", `[${(f.tags || []).join(", ")}]`), "---", "",
+    n.head, "", "## Approach", "", t(n.approach) || HINT.Approach, "",
+    "## Code", "", "```" + n.lang, n.code, "```", "",
+    `- Time complexity:${n.time ? " " + n.time : ""}`, `- Space complexity:${n.space ? " " + n.space : ""}`, "",
+    "## Pitfalls / Takeaways", "", t(n.pitfalls) || "-", "", "## Review Log", "", t(n.review) || HINT["Review Log"], "",
+  ].join("\n");
+}
+
+// ---------- saved-but-not-yet-rebuilt changes ----------
+// After a save, GitHub Actions takes ~1 min to rebuild data.json; keep the change locally until then.
+function pending() { try { return JSON.parse(store.get("lc-pending") || "{}"); } catch (e) { return {}; } }
+function applyPending() {
+  const pend = pending(), gen = DATA.stats.generated || "", keep = {};
+  for (const [path, v] of Object.entries(pend)) {
+    if (v.savedAt <= gen) continue;
+    keep[path] = v;
+    const p = DATA.problems.find(x => x.note === path);
+    if (p) Object.assign(p, v.fields);
+    else if (v.knowledge && !DATA.knowledge.some(k => k.path === path)) DATA.knowledge.push(v.knowledge);
+  }
+  store.set("lc-pending", JSON.stringify(keep));
+}
+function remember(path, rec) { const pend = pending(); pend[path] = {...rec, savedAt: new Date().toISOString()}; store.set("lc-pending", JSON.stringify(pend)); }
+
+// ---------- drawer ----------
+function setActions() {
+  const a = $("#d-actions");
+  if (VIEW.mode === "edit") {
+    a.innerHTML = `<button class="btn" id="d-cancel">Cancel</button><button class="btn primary" id="d-save">Save</button>`;
+    $("#d-cancel").onclick = () => { if (VIEW.isNew) return close(); if (!VIEW.dirty || confirm("Discard your changes?")) showView(VIEW.text); };
+    $("#d-save").onclick = save;
+  } else {
+    const repo = DATA.repo_url || (REPO ? `https://github.com/${REPO}` : "");
+    a.innerHTML = `<button class="btn primary" id="d-edit">Edit</button>${repo ? `<a href="${esc(repo)}/blob/main/${esc(encPath(VIEW.path))}" target="_blank" rel="noopener" class="btn">Source</a>` : ""}<button class="btn" id="d-close">Close</button>`;
+    $("#d-edit").onclick = edit; $("#d-close").onclick = close;
+  }
+}
+function setMeta() {
+  const p = DATA.problems.find(x => x.note === VIEW.path);
+  $("#d-title").textContent = p ? `Day ${p.day} · ${p.num}. ${p.title}` : (DATA.knowledge.find(x => x.path === VIEW.path)?.title || "New knowledge entry");
+  $("#d-meta").innerHTML = p && VIEW.mode === "view" ? [
+      `Status: ${STATUS[p.status]}`, `Scheduled: ${p.scheduled}`,
+      p.date && `Solved: ${p.date}`, p.minutes && `Time: ${esc(p.minutes)} min`, p.rating && `Rating: ${RATING[p.rating] || esc(p.rating)}`,
+      ...p.links.map(l => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} ↗</a>`)
+    ].filter(Boolean).map(x => `<span>${x}</span>`).join("·")
+    : p ? p.links.map(l => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} ↗</a>`).join(" · ") : "";
+}
+function showView(text) {
+  VIEW.mode = "view"; VIEW.dirty = false; VIEW.text = text; setActions(); setMeta();
+  const el = $("#d-body"); el.className = "md";
+  const md = text.replace(/^---\s*\n[\s\S]*?\n---\s*\n/, "").replace(/<!--[\s\S]*?-->/g, "");
+  el.innerHTML = marked.parse(md);
+  el.querySelectorAll("a").forEach(a => { a.target = "_blank"; a.rel = "noopener"; });
+  el.querySelectorAll("pre").forEach(pre => {
+    const code = pre.querySelector("code"); if (!code) return;
+    if (window.hljs) hljs.highlightElement(code);
+    const b = document.createElement("button"); b.className = "btn small copy"; b.textContent = "Copy";
+    b.onclick = () => copyText(code.textContent, b); pre.appendChild(b);
+  });
+  el.scrollTop = 0;
+}
+async function loadText(path) {
+  if (TOKEN && repoName()) {
+    try { const f = await getFile(path); VIEW.sha = f.sha; return f.text; }
+    catch (e) { if (e.status === 401) toast(ghError(e)); }
+  }
+  const r = await fetch(encPath(path), {cache: "no-store"});
+  if (!r.ok) throw new Error(r.status);
+  return r.text();
+}
 async function route() {
   const m = location.hash.match(/^#note=(.+)$/);
-  if (!m) { document.body.classList.remove("open"); return; }
+  if (!m) { document.body.classList.remove("open"); VIEW.path = null; return; }
   const path = decodeURIComponent(m[1]);
-  const p = DATA.problems.find(x => x.note === path);
-  $("#d-title").textContent = p ? `Day ${p.day} · ${p.num}. ${p.title}` : (DATA.knowledge.find(x => x.path === path)?.title || path);
-  $("#d-meta").innerHTML = p ? [
-      `Status: ${STATUS[p.status]}`, `Scheduled: ${p.scheduled}`,
-      p.date && `Solved: ${p.date}`, p.minutes && `Time: ${p.minutes} min`, p.rating && `Rating: ${RATING[p.rating] || p.rating}`,
-      ...p.links.map(l => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} ↗</a>`)
-    ].filter(Boolean).map(x => `<span>${x}</span>`).join("·") : "";
-  const repo = DATA.repo_url; $("#d-gh").hidden = !repo; if (repo) $("#d-gh").href = `${repo}/blob/main/${path}`;
-  $("#d-body").innerHTML = `<div class="empty">Loading…</div>`;
+  if (path === VIEW.path && document.body.classList.contains("open")) return;
+  VIEW = {path, mode: "view", sha: null, dirty: false, isNew: false};
+  setActions(); setMeta();
+  $("#d-body").className = "md"; $("#d-body").innerHTML = `<div class="empty">Loading…</div>`;
   document.body.classList.add("open");
-  try {
-    let md = await (await fetch(path.split("/").map(encodeURIComponent).join("/"), {cache: "no-store"})).text();
-    md = md.replace(/^---\s*\n[\s\S]*?\n---\s*\n/, "").replace(/<!--[\s\S]*?-->/g, "");
-    const el = $("#d-body"); el.innerHTML = marked.parse(md);
-    el.querySelectorAll("a").forEach(a => { a.target = "_blank"; a.rel = "noopener"; });
-    el.querySelectorAll("pre code").forEach(c => window.hljs && hljs.highlightElement(c));
-    el.scrollTop = 0;
-  } catch (e) { $("#d-body").innerHTML = `<div class="empty">Could not load the note</div>`; }
+  try { showView(await loadText(path)); }
+  catch (e) { $("#d-body").innerHTML = `<div class="empty">Could not load the note</div>`; }
 }
+
+async function edit() {
+  if (!TOKEN || !repoName()) { if (!(await openSettings())) return; }
+  const btn = $("#d-edit"); if (btn) { btn.disabled = true; btn.textContent = "Loading…"; }
+  try { const f = await getFile(VIEW.path); VIEW.sha = f.sha; VIEW.text = f.text; }
+  catch (e) { toast(ghError(e)); setActions(); return; }
+  openEditor();
+}
+function openEditor() {
+  VIEW.mode = "edit"; VIEW.dirty = false; setActions(); setMeta();
+  const isProblem = DATA.problems.some(x => x.note === VIEW.path);
+  const n = VIEW.note = isProblem ? parseNote(VIEW.text) : {structured: false, raw: VIEW.text};
+  const el = $("#d-body"); el.className = "form";
+  if (n.structured) {
+    const st = n.fm.status || "todo";
+    el.innerHTML = `
+      <div class="seg" id="f-status" role="group" aria-label="Status">${["todo","done","redo"].map(s => `<button type="button" data-v="${s}" class="${st === s ? "on" : ""}">${STATUS[s]}</button>`).join("")}</div>
+      <div class="grid4">
+        <label>Date solved<input type="date" id="f-date" value="${esc(n.fm.date || "")}"></label>
+        <label>Minutes<input type="number" min="0" inputmode="numeric" id="f-minutes" value="${esc(n.fm.minutes || "")}"></label>
+        <label>Rating<select id="f-rating"><option value="">—</option>${Object.entries(RATING).map(([k, v]) => `<option value="${k}" ${String(n.fm.rating) === k ? "selected" : ""}>${k} · ${v}</option>`).join("")}</select></label>
+        <label>Tags<input id="f-tags" placeholder="two pointers, edge cases" value="${esc((n.fm.tags || []).join(", "))}"></label>
+      </div>
+      <label>Approach<textarea id="f-approach" rows="5" placeholder="What is the key insight, and why does it work?">${esc(n.approach)}</textarea></label>
+      <div class="field"><span class="lab">Code · ${esc(n.lang)}<button type="button" class="btn small" id="f-copy">Copy</button></span>
+        <textarea id="f-code" class="code" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="Paste your solution here">${esc(n.code)}</textarea></div>
+      <div class="grid2">
+        <label>Time complexity<input id="f-time" placeholder="O(log n)" value="${esc(n.time)}"></label>
+        <label>Space complexity<input id="f-space" placeholder="O(1)" value="${esc(n.space)}"></label>
+      </div>
+      <label>Pitfalls / Takeaways<textarea id="f-pitfalls" rows="4" placeholder="- Off-by-one on the right boundary">${esc(n.pitfalls)}</textarea></label>
+      <label>Review log<textarea id="f-review" rows="3" placeholder="2027-01-15: re-solved in 10 min, forgot the boundary again">${esc(n.review)}</textarea></label>`;
+    el.querySelectorAll("#f-status button").forEach(b => b.onclick = () => {
+      el.querySelectorAll("#f-status button").forEach(x => x.classList.toggle("on", x === b)); VIEW.dirty = true;
+      if (b.dataset.v !== "todo" && !$("#f-date").value) $("#f-date").value = iso(new Date());
+    });
+    $("#f-copy").onclick = () => copyText($("#f-code").value, $("#f-copy"));
+  } else {
+    el.innerHTML = `<div class="field"><span class="lab">${VIEW.isNew ? "" : "Markdown"}</span>
+      ${VIEW.isNew ? `<label>Title<input id="f-title" placeholder="Sliding window template"></label>` : ""}
+      <textarea id="f-raw" class="code" style="min-height:60vh" spellcheck="false">${esc(VIEW.text)}</textarea></div>`;
+  }
+  el.querySelectorAll("input,select,textarea").forEach(x => x.addEventListener("input", () => VIEW.dirty = true));
+  el.querySelectorAll("textarea.code").forEach(ta => ta.addEventListener("keydown", e => {
+    if (e.key === "Tab" && !e.shiftKey && !e.metaKey && !e.ctrlKey) {
+      e.preventDefault(); const s = ta.selectionStart;
+      ta.setRangeText("    ", s, ta.selectionEnd, "end"); VIEW.dirty = true;
+    }
+  }));
+  el.scrollTop = 0;
+  (el.querySelector("#f-title") || el.querySelector("#f-code") || el.querySelector("#f-raw"))?.focus({preventScroll: true});
+}
+
+async function save() {
+  const btn = $("#d-save"); const p = DATA.problems.find(x => x.note === VIEW.path);
+  let text, msg, path = VIEW.path;
+  const n = VIEW.note;
+  if (n.structured) {
+    const status = $("#f-status .on").dataset.v;
+    n.fm = {...n.fm, status, date: $("#f-date").value, minutes: $("#f-minutes").value.trim(), rating: $("#f-rating").value,
+      tags: $("#f-tags").value.split(/[,，]/).map(s => s.trim().replace(/[\[\]#]/g, "")).filter(Boolean)};
+    Object.assign(n, {approach: $("#f-approach").value.trim(), code: $("#f-code").value.replace(/\s+$/, ""),
+      time: $("#f-time").value.trim(), space: $("#f-space").value.trim(),
+      pitfalls: $("#f-pitfalls").value.trim(), review: $("#f-review").value.trim()});
+    text = serialize(n);
+    msg = `Day ${p.day}: ${p.num} ${p.title} (${STATUS[status].toLowerCase()})`;
+  } else {
+    text = $("#f-raw").value.replace(/\s*$/, "\n");
+    if (VIEW.isNew) {
+      const title = $("#f-title").value.trim();
+      if (!title) { toast("Give the entry a title"); $("#f-title").focus(); return; }
+      text = text.replace(/^# .*$/m, `# ${title}`);
+      if (!/^# /m.test(text)) text = text.replace(/^(---[\s\S]*?---\s*\n)?/, m => `${m}\n# ${title}\n\n`);
+      path = VIEW.path = `knowledge/${slugify(title)}.md`;
+      if (DATA.knowledge.some(k => k.path === path)) path = VIEW.path = `knowledge/${slugify(title)}-${Date.now().toString(36)}.md`;
+    }
+    const title = (text.match(/^# (.+)$/m) || [])[1] || path;
+    msg = p ? `Day ${p.day}: ${p.num} ${p.title} (edit)` : `Knowledge: ${title.trim()}`;
+  }
+  if (!VIEW.isNew && text === VIEW.text) { toast("No changes to save"); showView(text); return; }
+  btn.disabled = true; btn.textContent = "Saving…";
+  try {
+    VIEW.sha = await putFile(path, text, VIEW.isNew ? null : VIEW.sha, msg);
+  } catch (e) {
+    toast(ghError(e), 6000); btn.disabled = false; btn.textContent = "Save";
+    if (e.status === 401) openSettings();
+    return;
+  }
+  // reflect the change on the dashboard right away
+  if (p) {
+    const fm = parseFM(text).fm, status = ["todo","done","redo"].includes(fm.status) ? fm.status : "todo";
+    const fields = {status, date: status !== "todo" ? (fm.date || iso(new Date())) : (fm.date || null),
+      minutes: fm.minutes || null, rating: fm.rating || null, tags: Array.isArray(fm.tags) ? fm.tags : []};
+    Object.assign(p, fields); remember(path, {fields});
+  } else {
+    const fm = parseFM(text).fm, title = ((text.match(/^# (.+)$/m) || [])[1] || path).trim();
+    const entry = {title, path, tags: Array.isArray(fm.tags) ? fm.tags : []};
+    const i = DATA.knowledge.findIndex(k => k.path === path);
+    i >= 0 ? DATA.knowledge[i] = entry : DATA.knowledge.push(entry);
+    remember(path, {knowledge: entry});
+  }
+  recalc(); render();
+  const wasNew = VIEW.isNew; VIEW.isNew = false;
+  if (wasNew) history.replaceState(null, "", "#note=" + encodeURIComponent(path));
+  showView(text);
+  toast("Saved to GitHub. The public dashboard updates in about a minute.");
+}
+
+$("#kn-new").onclick = async () => {
+  if (!TOKEN || !repoName()) { if (!(await openSettings())) return; }
+  VIEW = {path: "knowledge/new.md", mode: "edit", sha: null, dirty: false, isNew: true,
+    text: "---\ntags: []\n---\n\n# Title\n\nWrite your notes here.\n"};
+  document.body.classList.add("open"); openEditor();
+};
+
 window.addEventListener("hashchange", route);
-const close = () => { history.pushState("", "", location.pathname + location.search); route(); };
-$("#d-close").onclick = close; $("#dbg").onclick = close;
-document.addEventListener("keydown", e => { if (e.key === "Escape") close(); });
+function close() {
+  if (VIEW.mode === "edit" && VIEW.dirty && !confirm("Discard your changes?")) return false;
+  VIEW = {path: null, mode: "view", dirty: false};
+  document.body.classList.remove("open");
+  if (location.hash) history.pushState("", "", location.pathname + location.search);
+  return true;
+}
+$("#dbg").onclick = close;
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape" && !$("#dlg").open && document.body.classList.contains("open")) close();
+  if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "s" && VIEW.mode === "edit") { e.preventDefault(); $("#d-save")?.click(); }
+});
+window.addEventListener("beforeunload", e => { if (VIEW.mode === "edit" && VIEW.dirty) { e.preventDefault(); e.returnValue = ""; } });
 </script>
 </body>
 </html>
