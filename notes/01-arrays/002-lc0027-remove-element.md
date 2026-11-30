@@ -39,8 +39,8 @@ class Solution {
 }
 ```
 
-- Time complexity:
-- Space complexity:
+- Time complexity: O(n)
+- Space complexity: O(1)
 
 ## Pitfalls / Takeaways
 
@@ -48,4 +48,4 @@ class Solution {
 
 ## Review Log
 
-<!-- On each re-solve, append: date + where you got stuck this time -->
+2026-11-30: created a new array instead of changing the original array, needed hints for slow and fast pointers
