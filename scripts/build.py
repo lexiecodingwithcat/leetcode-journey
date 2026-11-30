@@ -71,6 +71,8 @@ for p, sd in zip(plan["problems"], sched):
     problems.append({**p, "scheduled": sd, "status": status, "date": date,
                      "minutes": meta.get("minutes") or None, "rating": meta.get("rating") or None,
                      "tags": meta.get("tags") or [],
+                     "reviews": sorted(d for d in (meta.get("reviews") or []) if isinstance(meta.get("reviews"), list)),
+                     "extras": meta.get("extras") if isinstance(meta.get("extras"), list) else [],
                      "note": f.relative_to(ROOT).as_posix() if f else None})
 
 knowledge = []
@@ -108,6 +110,7 @@ for d in ("notes", "knowledge"):
     if (ROOT / d).exists():
         shutil.copytree(ROOT / d, OUT / d)
 data = {"start_date": plan["start_date"], "rest_weekdays": plan.get("rest_weekdays", [0]),
+        "review_intervals": plan.get("review_intervals", [1, 2, 4, 7, 15, 30]),
         "language": plan.get("language"), "phases": phases, "problems": problems,
         "knowledge": knowledge, "stats": stats,
         "repo_url": f"{os.environ.get('GITHUB_SERVER_URL', 'https://github.com')}/{os.environ['GITHUB_REPOSITORY']}" if os.environ.get("GITHUB_REPOSITORY") else None}

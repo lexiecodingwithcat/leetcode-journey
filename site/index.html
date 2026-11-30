@@ -124,7 +124,27 @@ dialog ol{padding-left:20px;margin:8px 0 16px}
 dialog .dlg-body{display:flex;flex-direction:column;gap:12px}
 .dlg-actions{display:flex;gap:8px;align-items:center;margin-top:4px}
 .hdr-right{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.panel h2 b{font-weight:600}
+.panel h2 .tnav{display:flex;gap:4px;font-size:13px;color:var(--text)}
+.tgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px 28px}
+.tk{font-size:12px;color:var(--muted);font-weight:600;margin:0 0 4px 8px}
+.trow{display:grid;grid-template-columns:22px 1fr auto;gap:10px;align-items:center;padding:6px 8px;border-radius:6px}
+.trow:hover{background:var(--bg)}
+.trow .tt{min-width:0;cursor:pointer}
+.trow .tt b{font-weight:500;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.trow .tt small{display:block;color:var(--muted);font-size:12px}
+.trow.done .tt b{color:var(--muted);text-decoration:line-through}
+.chk{width:20px;height:20px;border-radius:5px;border:1.5px solid var(--border);background:var(--panel);cursor:pointer;display:grid;place-items:center;padding:0;color:#fff;font-size:13px;line-height:1}
+.chk.on{background:var(--accent);border-color:var(--accent)}
+.chk:disabled{cursor:default;opacity:.5}
+.chk.busy{opacity:.5;cursor:progress}
+.tnote{color:var(--muted);font-size:13px;padding:6px 8px}
+.opt{font-size:11px;color:var(--muted);border:1px solid var(--border);border-radius:4px;padding:0 5px;font-weight:400}
+.st.over{color:var(--warn);border:1px solid var(--warn)}
+.extbox{border:1px solid var(--border);border-radius:8px;padding:6px 4px;margin:12px 0 4px}
+.extbox .tk{margin:4px 8px 2px}
 @media (max-width:760px){
+  .tgrid{grid-template-columns:1fr}
   .grid4{grid-template-columns:1fr 1fr}
   .form{padding:12px 16px 40px}
   .cards{grid-template-columns:repeat(2,1fr)}
@@ -148,6 +168,14 @@ dialog .dlg-body{display:flex;flex-direction:column;gap:12px}
     <div class="card"><div class="k">vs. schedule</div><div class="v" id="c-pace">–</div></div>
     <div class="card"><div class="k">Up next</div><a class="today" id="c-next" href="#">–</a><div class="sub" id="c-next-sub"></div></div>
   </div>
+
+  <section class="panel" id="today">
+    <h2><b id="t-title">Today</b><span class="tnav"><button class="btn small" id="t-prev" aria-label="Previous day">‹</button><button class="btn small" id="t-home">Today</button><button class="btn small" id="t-next" aria-label="Next day">›</button></span></h2>
+    <div class="tgrid">
+      <div><div class="tk">New problem</div><div id="t-new"></div></div>
+      <div><div class="tk" id="t-rhead">Review</div><div id="t-reviews"></div></div>
+    </div>
+  </section>
 
   <section class="panel">
     <h2>Activity <span id="heat-range"></span></h2>
@@ -228,6 +256,10 @@ const store = {
 let DATA, filter = store.get("lc-filter") || "all";
 let TOKEN = store.get("lc-token"), REPO = store.get("lc-repo");
 let VIEW = {path: null, mode: "view", note: null, sha: null, dirty: false, isNew: false};
+let DAY = null;            // day shown in the Today panel (null = today)
+const FILES = {};          // path -> {text, sha} last seen on GitHub
+let QUEUE = Promise.resolve();
+const enqueue = fn => { const r = QUEUE.then(fn); QUEUE = r.catch(() => {}); return r; };
 
 fetch("data.json", {cache: "no-store"}).then(r => r.json()).then(d => { DATA = d; applyPending(); recalc(); render(); updateGhBtn(); route(); });
 
@@ -296,7 +328,7 @@ function render() {
       document.querySelectorAll("#filters .chip").forEach(x => x.classList.toggle("on", x === b)); renderList(); };
   });
   $("#q").oninput = renderList;
-  renderList(); renderKnowledge();
+  renderList(); renderKnowledge(); renderToday();
 }
 
 function renderList() {
@@ -364,11 +396,24 @@ async function gh(path, opts = {}) {
   if (!r.ok) { const e = new Error(j.message || `GitHub returned ${r.status}`); e.status = r.status; throw e; }
   return j;
 }
-async function getFile(path) { const j = await gh(`contents/${encPath(path)}?ref=main`); return {text: b64dec(j.content), sha: j.sha}; }
+async function getFile(path) { const j = await gh(`contents/${encPath(path)}?ref=main`); return FILES[path] = {text: b64dec(j.content), sha: j.sha}; }
 async function putFile(path, text, sha, message) {
   const j = await gh(`contents/${encPath(path)}`, {method: "PUT",
     body: JSON.stringify({message, content: b64enc(text), branch: "main", ...(sha ? {sha} : {})})});
+  FILES[path] = {text, sha: j.content.sha};
   return j.content.sha;
+}
+// read-modify-write one note, retrying once if it changed on GitHub in the meantime
+function updateNote(path, mutate, message) {
+  return enqueue(async () => {
+    for (let attempt = 0; ; attempt++) {
+      const f = (attempt === 0 && FILES[path]) || await getFile(path);
+      const text = mutate(f.text);
+      if (text === f.text) return text;
+      try { await putFile(path, text, f.sha, message); return text; }
+      catch (e) { if (attempt === 0 && (e.status === 409 || e.status === 422)) { delete FILES[path]; continue; } throw e; }
+    }
+  });
 }
 function ghError(e) {
   if (e.status === 401) return "GitHub rejected the token. Reconnect with a new one.";
@@ -415,6 +460,8 @@ const FM_HINT = {
   minutes: "# time spent (minutes)",
   rating: "# 1 = solved alone, 2 = needed a hint, 3 = needed the solution",
   tags: "# e.g. [two pointers, edge cases]",
+  reviews: "# dates you reviewed it (spaced repetition), e.g. [2026-12-02]",
+  extras: "# optional extensions you finished, e.g. [lc35, r1]",
 };
 const SECTIONS = ["Approach", "Code", "Pitfalls / Takeaways", "Review Log"];
 const HINT = {
@@ -455,13 +502,24 @@ function parseNote(md) {
   }
   return n;
 }
+// replace (or add) one list-valued key in the front matter, leaving everything else untouched
+function setFmList(text, key, arr) {
+  const m = text.match(/^---[ \t]*\n([\s\S]*?)\n---[ \t]*\n/);
+  const line = fmLine(key, `[${arr.join(", ")}]`);
+  if (!m) return `---\n${line}\n---\n\n` + text;
+  const lines = m[1].split("\n"), i = lines.findIndex(l => new RegExp(`^${key}\\s*:`).test(l));
+  i >= 0 ? lines[i] = line : lines.push(line);
+  return `---\n${lines.join("\n")}\n---\n` + text.slice(m[0].length);
+}
 function fmLine(k, v) { const s = `${k}: ${v}`; return (s.length >= 19 ? s + "  " : s.padEnd(20)) + FM_HINT[k]; }
 function serialize(n) {
   const f = n.fm;
   const t = s => (s || "").replace(/^## /gm, "### ");  // a "## " line in free text would start a new section
   return [
     "---", fmLine("status", f.status || "todo"), fmLine("date", f.date || ""), fmLine("minutes", f.minutes || ""),
-    fmLine("rating", f.rating || ""), fmLine("tags", `[${(f.tags || []).join(", ")}]`), "---", "",
+    fmLine("rating", f.rating || ""), fmLine("tags", `[${(f.tags || []).join(", ")}]`),
+    fmLine("reviews", `[${(Array.isArray(f.reviews) ? f.reviews : []).join(", ")}]`),
+    fmLine("extras", `[${(Array.isArray(f.extras) ? f.extras : []).join(", ")}]`), "---", "",
     n.head, "", "## Approach", "", t(n.approach) || HINT.Approach, "",
     "## Code", "", "```" + n.lang, n.code, "```", "",
     `- Time complexity:${n.time ? " " + n.time : ""}`, `- Space complexity:${n.space ? " " + n.space : ""}`, "",
@@ -483,7 +541,113 @@ function applyPending() {
   }
   store.set("lc-pending", JSON.stringify(keep));
 }
-function remember(path, rec) { const pend = pending(); pend[path] = {...rec, savedAt: new Date().toISOString()}; store.set("lc-pending", JSON.stringify(pend)); }
+function remember(path, rec) {
+  const pend = pending(), old = pend[path] || {};
+  pend[path] = {...old, ...rec, fields: {...(old.fields || {}), ...(rec.fields || {})}, savedAt: new Date().toISOString()};
+  store.set("lc-pending", JSON.stringify(pend));
+}
+
+// ---------- spaced repetition ----------
+// Reviews are anchored to the day you first meet a problem (its scheduled day, or the day you solved it if earlier),
+// whatever its status, then repeat after each interval. One review satisfies every interval that is already due.
+const addDays = (s, n) => { const d = parse(s); d.setDate(d.getDate() + n); return iso(d); };
+const intervals = () => DATA.review_intervals || [1, 2, 4, 7, 15, 30];
+const anchorDay = p => (p.date && p.date < p.scheduled ? p.date : p.scheduled);
+const dues = p => intervals().map(n => addDays(anchorDay(p), n));
+function reviewsOn(day) {
+  const today = iso(new Date()), out = [];
+  for (const p of DATA.problems) {
+    const ds = dues(p), revs = p.reviews || [];
+    if (day === today) {
+      const past = ds.filter(d => d <= day); if (!past.length) continue;
+      const lastDue = past[past.length - 1], last = revs.filter(r => r <= day).sort().pop() || "";
+      const doneToday = revs.includes(day);
+      if (last >= lastDue && !doneToday) continue;          // already reviewed for this interval
+      out.push({p, stage: past.length, due: lastDue, done: last >= lastDue, overdue: lastDue < day});
+    } else {
+      const k = ds.indexOf(day); if (k < 0) continue;
+      out.push({p, stage: k + 1, due: day, done: revs.some(r => r >= day), overdue: false});
+    }
+  }
+  return out.sort((a, b) => (b.overdue - a.overdue) || a.due.localeCompare(b.due) || a.p.day - b.p.day);
+}
+function nextReviewText(p) {
+  const last = (p.reviews || []).slice().sort().pop() || "";
+  const next = dues(p).find(d => !(last >= d));
+  if (!next) return "Reviews: all done";
+  return next <= iso(new Date()) ? `<span style="color:var(--warn)">Review due</span>` : `Next review: ${next}`;
+}
+const statusChip = p => p.status === "done" ? `<span class="st done">Done</span>` : p.status === "redo" ? `<span class="st redo">To redo</span>` : `<span class="st todo">To do</span>`;
+function extRows(p) {
+  return p.extensions.map(e => {
+    const on = (p.extras || []).includes(e.id);
+    return `<div class="trow ${on ? "done" : ""}"><button class="chk ${on ? "on" : ""}" data-act="extra" data-note="${esc(p.note)}" data-id="${esc(e.id)}" aria-label="Mark as done">${on ? "✓" : ""}</button>
+      <a class="tt" href="${esc(e.url)}" target="_blank" rel="noopener"><b>${esc(e.label)}</b></a><span class="opt">optional</span></div>`;
+  }).join("");
+}
+function renderToday() {
+  const today = iso(new Date()), day = DAY || today, isToday = day === today;
+  const d = parse(day);
+  $("#t-title").textContent = isToday ? `Today · ${d.toLocaleDateString("en-US", {weekday: "short", month: "short", day: "numeric"})}`
+    : d.toLocaleDateString("en-US", {weekday: "long", month: "short", day: "numeric"});
+  $("#t-home").hidden = isToday;
+  const np = DATA.problems.find(p => p.scheduled === day);
+  let html = "";
+  if (np) {
+    html += `<div class="trow ${np.status === "done" ? "done" : ""}"><span class="chk ${np.status !== "todo" ? "on" : ""}" aria-hidden="true">${np.status !== "todo" ? "✓" : ""}</span>
+      <span class="tt" data-open="${esc(np.note)}"><b>${np.num}. ${esc(np.title)}</b><small>Day ${np.day} · ${esc(DATA.phases.find(x => x.key === np.phase).name)}</small></span>${statusChip(np)}</div>`;
+    if (np.extensions?.length) html += `<div class="tk" style="margin-top:8px">Optional extensions</div>${extRows(np)}`;
+  } else {
+    html += `<div class="tnote">${day < DATA.start_date ? "Before the plan starts." : day > DATA.problems[DATA.problems.length - 1].scheduled ? "The plan is finished." : "Rest day: no new problem. Catch up or review."}</div>`;
+  }
+  const behind = isToday && DATA.problems.find(p => p.status === "todo" && p.scheduled < today);
+  if (behind) html += `<div class="tnote">Catch-up: <a href="#note=${encodeURIComponent(behind.note)}">Day ${behind.day} · ${behind.num}. ${esc(behind.title)}</a> is overdue.</div>`;
+  $("#t-new").innerHTML = html;
+
+  const rs = reviewsOn(day), left = rs.filter(r => !r.done).length;
+  $("#t-rhead").textContent = rs.length ? `Review · ${rs.length - left}/${rs.length} done` : "Review";
+  $("#t-reviews").innerHTML = rs.length ? rs.map(r => `<div class="trow ${r.done ? "done" : ""}">
+      <button class="chk ${r.done ? "on" : ""}" data-act="review" data-note="${esc(r.p.note)}" ${isToday ? "" : "disabled"} aria-label="Mark reviewed">${r.done ? "✓" : ""}</button>
+      <span class="tt" data-open="${esc(r.p.note)}"><b>${r.p.num}. ${esc(r.p.title)}</b><small>Day ${r.p.day} · review ${r.stage}/${intervals().length} (+${intervals()[r.stage - 1]}d)</small></span>
+      ${r.overdue ? `<span class="st over">${Math.round((parse(day) - parse(r.due)) / 864e5)}d late</span>` : statusChip(r.p)}</div>`).join("")
+    : `<div class="tnote">${isToday ? "Nothing to review today." : "No reviews scheduled."}</div>`;
+  bindRows($("#today"));
+}
+function bindRows(root) {
+  root.querySelectorAll("[data-open]").forEach(x => x.onclick = () => location.hash = "note=" + encodeURIComponent(x.dataset.open));
+  root.querySelectorAll("button[data-act]").forEach(b => b.onclick = e => { e.stopPropagation(); toggle(b); });
+}
+$("#t-prev").onclick = () => { DAY = addDays(DAY || iso(new Date()), -1); renderToday(); };
+$("#t-next").onclick = () => { DAY = addDays(DAY || iso(new Date()), 1); renderToday(); };
+$("#t-home").onclick = () => { DAY = null; renderToday(); };
+
+async function toggle(btn) {
+  if (btn.classList.contains("busy")) return;
+  if (!TOKEN || !repoName()) { if (!(await openSettings())) return; }
+  const p = DATA.problems.find(x => x.note === btn.dataset.note), today = iso(new Date());
+  const isReview = btn.dataset.act === "review", key = isReview ? "reviews" : "extras", val = isReview ? today : btn.dataset.id;
+  const was = (p[key] || []).includes(val);
+  const ext = !isReview && p.extensions.find(e => e.id === val);
+  const msg = isReview ? `Review: Day ${p.day} · ${p.num} ${p.title}${was ? " (undo)" : ""}`
+    : `Extension: Day ${p.day} · ${ext.label.replace(/^Read: /, "read ")}${was ? " (undo)" : " (done)"}`;
+  document.querySelectorAll(`button[data-act="${btn.dataset.act}"][data-note="${CSS.escape(p.note)}"]`).forEach(b => b.classList.add("busy"));
+  try {
+    const text = await updateNote(p.note, t => {
+      const cur = parseFM(t).fm[key], list = Array.isArray(cur) ? cur.filter(x => x !== val) : [];
+      if (!was) list.push(val);
+      return setFmList(t, key, isReview ? list.sort() : list);
+    }, msg);
+    const fm = parseFM(text).fm;
+    p[key] = Array.isArray(fm[key]) ? fm[key] : [];
+    remember(p.note, {fields: {[key]: p[key]}});
+    if (VIEW.path === p.note && VIEW.mode === "view") { VIEW.text = text; showView(text); }
+    renderToday();
+    toast(isReview ? (was ? "Review unmarked" : "Review saved") : (was ? "Extension unmarked" : "Extension marked done"), 2000);
+  } catch (e) {
+    toast(ghError(e), 6000); if (e.status === 401) openSettings();
+    document.querySelectorAll("button.busy").forEach(b => b.classList.remove("busy"));
+  }
+}
 
 // ---------- drawer ----------
 function setActions() {
@@ -504,6 +668,7 @@ function setMeta() {
   $("#d-meta").innerHTML = p && VIEW.mode === "view" ? [
       `Status: ${STATUS[p.status]}`, `Scheduled: ${p.scheduled}`,
       p.date && `Solved: ${p.date}`, p.minutes && `Time: ${esc(p.minutes)} min`, p.rating && `Rating: ${RATING[p.rating] || esc(p.rating)}`,
+      nextReviewText(p),
       ...p.links.map(l => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} ↗</a>`)
     ].filter(Boolean).map(x => `<span>${x}</span>`).join("·")
     : p ? p.links.map(l => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} ↗</a>`).join(" · ") : "";
@@ -512,8 +677,10 @@ function showView(text) {
   VIEW.mode = "view"; VIEW.dirty = false; VIEW.text = text; setActions(); setMeta();
   const el = $("#d-body"); el.className = "md";
   const md = text.replace(/^---\s*\n[\s\S]*?\n---\s*\n/, "").replace(/<!--[\s\S]*?-->/g, "");
-  el.innerHTML = marked.parse(md);
+  const p = DATA.problems.find(x => x.note === VIEW.path);
+  el.innerHTML = (p && p.extensions?.length ? `<div class="extbox"><div class="tk">Optional extensions</div>${extRows(p)}</div>` : "") + marked.parse(md);
   el.querySelectorAll("a").forEach(a => { a.target = "_blank"; a.rel = "noopener"; });
+  bindRows(el);
   el.querySelectorAll("pre").forEach(pre => {
     const code = pre.querySelector("code"); if (!code) return;
     if (window.hljs) hljs.highlightElement(code);
@@ -635,7 +802,8 @@ async function save() {
   if (p) {
     const fm = parseFM(text).fm, status = ["todo","done","redo"].includes(fm.status) ? fm.status : "todo";
     const fields = {status, date: status !== "todo" ? (fm.date || iso(new Date())) : (fm.date || null),
-      minutes: fm.minutes || null, rating: fm.rating || null, tags: Array.isArray(fm.tags) ? fm.tags : []};
+      minutes: fm.minutes || null, rating: fm.rating || null, tags: Array.isArray(fm.tags) ? fm.tags : [],
+      reviews: Array.isArray(fm.reviews) ? fm.reviews : [], extras: Array.isArray(fm.extras) ? fm.extras : []};
     Object.assign(p, fields); remember(path, {fields});
   } else {
     const fm = parseFM(text).fm, title = ((text.match(/^# (.+)$/m) || [])[1] || path).trim();

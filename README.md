@@ -25,6 +25,14 @@ Code blocks have a **Copy** button, both in the editor and when reading a note. 
 
 Set an expiration you're comfortable with; when it expires, the page asks for a new one.
 
+### Daily reviews (spaced repetition)
+
+The **Today** panel lists today's new problem and the old problems due for review. Each problem comes back for review **1, 2, 4, 7, 15 and 30 days** after you first meet it: its scheduled day, or the day you solved it if that was earlier. Reviews are scheduled **whatever the problem's status**, even if you haven't solved it yet. Tick the box after reviewing; the date is saved to the note's `reviews:` list. A missed review stays on the list (marked "late") until you do it, and one late review counts for every interval already due. Use ‹ › to preview other days. Change the intervals with `review_intervals` in `plan.json`.
+
+### Optional extensions
+
+Where Carl's article recommends related problems or has an "extension" discussion section, the problem shows **Optional extensions**, both in the Today panel and at the top of the note. Tick them off as you finish; they're saved to the note's `extras:` list and don't affect your progress.
+
 ### Or locally with git
 
 Edit the note under `notes/`, change `status: todo` to `done` (or `redo` if it needs another pass), then:
@@ -43,6 +51,8 @@ date:             # completion date; leave empty to use the date of the commit t
 minutes: 30       # time spent (minutes)
 rating: 2         # 1 = solved alone, 2 = needed a hint, 3 = needed the solution
 tags: [binary search, edge cases]
+reviews: [2026-12-02, 2026-12-03]   # filled in by the Today panel
+extras: [lc35, r1]                 # optional extensions you finished
 ```
 
 ## Layout
