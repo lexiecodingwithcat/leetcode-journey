@@ -15,6 +15,7 @@ tags: [two pointers]  # e.g. [two pointers, edge cases]
 ## Approach
 
 tow pointers的题目要记得while(left<=right)
+
 原来的nums 数组左右两边比较，谁的平方大谁就放进去新的array
 
 ## Code
