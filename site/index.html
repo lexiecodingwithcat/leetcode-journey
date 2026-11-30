@@ -139,6 +139,7 @@ dialog .dlg-body{display:flex;flex-direction:column;gap:12px}
 .chk:disabled{cursor:default;opacity:.5}
 .chk.busy{opacity:.5;cursor:progress}
 .tnote{color:var(--muted);font-size:13px;padding:6px 8px}
+.secret{-webkit-text-security:disc;text-security:disc;font-family:ui-monospace,monospace}
 .opt{font-size:11px;color:var(--muted);border:1px solid var(--border);border-radius:4px;padding:0 5px;font-weight:400}
 .st.over{color:var(--warn);border:1px solid var(--warn)}
 .extbox{border:1px solid var(--border);border-radius:8px;padding:6px 4px;margin:12px 0 4px}
@@ -197,7 +198,7 @@ dialog .dlg-body{display:flex;flex-direction:column;gap:12px}
         <button class="chip" data-f="todo">To do</button>
         <button class="chip" data-f="done">Done</button>
         <button class="chip" data-f="redo">To redo</button>
-        <input type="search" id="q" placeholder="Search number, title, tag…">
+        <input type="search" id="q" name="problem-filter" placeholder="Search number, title, tag…" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-1p-ignore data-lpignore="true" data-form-type="other">
       </div>
       <div id="list"></div>
     </div>
@@ -228,8 +229,8 @@ dialog .dlg-body{display:flex;flex-direction:column;gap:12px}
       <li>Under <b>Permissions</b>, click <b>+ Add permissions</b>, pick <b>Contents</b>, then set it to <b>Read and write</b>.</li>
       <li>Generate the token and paste it below.</li>
     </ol>
-    <label>Repository<input id="dlg-repo" placeholder="owner/repo" autocomplete="off"></label>
-    <label>Token<input id="dlg-token" type="password" placeholder="github_pat_…" autocomplete="off"></label>
+    <label>Repository<input id="dlg-repo" name="gh-repo" placeholder="owner/repo" autocomplete="off" spellcheck="false" data-1p-ignore data-lpignore="true" data-form-type="other"></label>
+    <label>Token<input id="dlg-token" name="gh-pat" class="secret" placeholder="github_pat_…" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-1p-ignore data-lpignore="true" data-form-type="other"></label>
     <div id="dlg-msg" class="sub"></div>
     <div class="dlg-actions">
       <button type="button" class="btn" id="dlg-forget">Disconnect</button><span style="flex:1"></span>
@@ -349,7 +350,8 @@ function renderList() {
         <span class="t">${p.source === "Kamacoder" ? "KC " : ""}${p.num}. ${esc(p.title)}${p.tags.length ? `<small>${p.tags.map(esc).join(" · ")}</small>` : ""}</span>${st}</div>`;
     }).join("") + "</div>";
   }
-  $("#list").innerHTML = html || `<div class="empty">No matching problems</div>`;
+  $("#list").innerHTML = html || `<div class="empty">No matching problems${q ? ` for “${esc(q)}”. <button class="btn small" id="q-clear">Clear search</button>` : ""}</div>`;
+  $("#q-clear") && ($("#q-clear").onclick = () => { $("#q").value = ""; renderList(); });
   document.querySelectorAll(".row").forEach(r => r.onclick = () => location.hash = "note=" + encodeURIComponent(r.dataset.note));
 }
 
