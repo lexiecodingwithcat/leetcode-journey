@@ -1,9 +1,9 @@
 ---
-status: todo        # todo / done / redo (solved, but needs another pass)
-date:               # completion date YYYY-MM-DD; leave empty to use the date of the commit that changed status
+status: redo        # todo / done / redo (solved, but needs another pass)
+date: 2026-11-30    # completion date YYYY-MM-DD; leave empty to use the date of the commit that changed status
 minutes:            # time spent (minutes)
-rating:             # 1 = solved alone, 2 = needed a hint, 3 = needed the solution
-tags: []            # e.g. [two pointers, edge cases]
+rating: 3           # 1 = solved alone, 2 = needed a hint, 3 = needed the solution
+tags: [two pointers]  # e.g. [two pointers, edge cases]
 ---
 
 # Day 3 · LeetCode 977 · Squares of a Sorted Array
@@ -14,16 +14,36 @@ tags: []            # e.g. [two pointers, edge cases]
 
 ## Approach
 
-<!-- In your own words: what is the key insight, and why does it work? -->
+tow pointers的题目要记得while(left<=right)
+原来的nums 数组左右两边比较，谁的平方大谁就放进去新的array
 
 ## Code
 
 ```java
-
+class Solution {
+    public int[] sortedSquares(int[] nums) {
+        int left = 0;
+        int right = nums.length - 1;
+        int[] sorted = new int[nums.length];
+        int k = nums.length - 1;
+        while (left <= right) {
+            if (nums[right] * nums[right] > nums[left] * nums[left]) {
+                sorted[k] = nums[right] * nums[right];
+                right--;
+            }else{
+                sorted[k] = nums[left] * nums[left];
+                left++;
+            }
+            k--;
+        }
+        return sorted;
+    
+}
+}
 ```
 
-- Time complexity:
-- Space complexity:
+- Time complexity: O(n)
+- Space complexity: O(n)
 
 ## Pitfalls / Takeaways
 
@@ -31,4 +51,4 @@ tags: []            # e.g. [two pointers, edge cases]
 
 ## Review Log
 
-<!-- On each re-solve, append: date + where you got stuck this time -->
+2026-11-30：thought about insertion sort, but should always look for the max
