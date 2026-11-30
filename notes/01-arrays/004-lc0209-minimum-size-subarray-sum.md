@@ -1,9 +1,9 @@
 ---
-status: todo        # todo / done / redo (solved, but needs another pass)
-date:               # completion date YYYY-MM-DD; leave empty to use the date of the commit that changed status
+status: redo        # todo / done / redo (solved, but needs another pass)
+date: 2026-11-30    # completion date YYYY-MM-DD; leave empty to use the date of the commit that changed status
 minutes:            # time spent (minutes)
-rating:             # 1 = solved alone, 2 = needed a hint, 3 = needed the solution
-tags: []            # e.g. [two pointers, edge cases]
+rating: 3           # 1 = solved alone, 2 = needed a hint, 3 = needed the solution
+tags: [two pointers, sliding window]  # e.g. [two pointers, edge cases]
 ---
 
 # Day 4 · LeetCode 209 · Minimum Size Subarray Sum
@@ -14,16 +14,31 @@ tags: []            # e.g. [two pointers, edge cases]
 
 ## Approach
 
-<!-- In your own words: what is the key insight, and why does it work? -->
+滑动窗口右边稳定加1，左边根据target和sum的值来滑动
 
 ## Code
 
 ```java
-
+class Solution {
+    public int minSubArrayLen(int target, int[] nums) {
+        int left = 0;
+        int sum = 0;
+        int result = Integer.MAX_VALUE;
+        for(int right = 0; right < nums.length; right++){
+            sum += nums[right];
+            while(sum >= target){
+                result = Math.min(result, right - left + 1);
+                sum-=nums[left];
+                left++;
+            }
+        }
+        return result == Integer.MAX_VALUE ? 0: result;
+    }
+}
 ```
 
-- Time complexity:
-- Space complexity:
+- Time complexity: O(n)
+- Space complexity: O(n)
 
 ## Pitfalls / Takeaways
 
