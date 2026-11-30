@@ -1,0 +1,33 @@
+---
+status: todo        # todo / done / redo (solved, but needs another pass)
+date:               # completion date YYYY-MM-DD; leave empty to use the date of the commit that changed status
+minutes:            # time spent (minutes)
+rating:             # 1 = solved alone, 2 = needed a hint, 3 = needed the solution
+tags: []            # e.g. [two pointers, edge cases]
+---
+
+# Day 149 · Kamacoder 105 · Full Reachability in a Directed Graph
+
+- [Carl's article](https://programmercarl.com/kamacoder/0105.有向图的完全可达性.html)
+- [Article on GitHub](https://github.com/youngyangyang04/leetcode-master/blob/master/problems/kamacoder/0105.有向图的完全可达性.md)
+
+## Approach
+
+<!-- In your own words: what is the key insight, and why does it work? -->
+
+## Code
+
+```java
+
+```
+
+- Time complexity:
+- Space complexity:
+
+## Pitfalls / Takeaways
+
+-
+
+## Review Log
+
+<!-- On each re-solve, append: date + where you got stuck this time -->

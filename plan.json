@@ -1,0 +1,3583 @@
+{
+ "start_date": "2026-12-01",
+ "rest_weekdays": [
+  0
+ ],
+ "language": "Java",
+ "phases": [
+  {
+   "key": "array",
+   "name": "Arrays"
+  },
+  {
+   "key": "linkedlist",
+   "name": "Linked Lists"
+  },
+  {
+   "key": "hash",
+   "name": "Hash Tables"
+  },
+  {
+   "key": "string",
+   "name": "Strings"
+  },
+  {
+   "key": "stackqueue",
+   "name": "Stacks & Queues"
+  },
+  {
+   "key": "tree",
+   "name": "Binary Trees"
+  },
+  {
+   "key": "backtracking",
+   "name": "Backtracking"
+  },
+  {
+   "key": "greedy",
+   "name": "Greedy"
+  },
+  {
+   "key": "dp",
+   "name": "Dynamic Programming"
+  },
+  {
+   "key": "monostack",
+   "name": "Monotonic Stack"
+  },
+  {
+   "key": "graph",
+   "name": "Graphs"
+  }
+ ],
+ "problems": [
+  {
+   "day": 1,
+   "id": "001-lc0704",
+   "phase": "array",
+   "source": "LeetCode",
+   "num": 704,
+   "title": "Binary Search",
+   "links": [
+    {
+     "label": "LeetCode 704",
+     "url": "https://leetcode.com/problems/binary-search/"
+    },
+    {
+     "label": "Carl's article",
+     "url": "https://programmercarl.com/0704.二分查找.html"
+    },
+    {
+     "label": "Article on GitHub",
+     "url": "https://github.com/youngyangyang04/leetcode-master/blob/master/problems/0704.二分查找.md"
+    }
+   ]
+  },
+  {
+   "day": 2,
+   "id": "002-lc0027",
+   "phase": "array",
+   "source": "LeetCode",
+   "num": 27,
+   "title": "Remove Element",
+   "links": [
+    {
+     "label": "LeetCode 27",
+     "url": "https://leetcode.com/problems/remove-element/"
+    },
+    {
+     "label": "Carl's article",
+     "url": "https://programmercarl.com/0027.移除元素.html"
+    },
+    {
+     "label": "Article on GitHub",
+     "url": "https://github.com/youngyangyang04/leetcode-master/blob/master/problems/0027.移除元素.md"
+    }
+   ]
+  },
+  {
+   "day": 3,
+   "id": "003-lc0977",
+   "phase": "array",
+   "source": "LeetCode",
+   "num": 977,
+   "title": "Squares of a Sorted Array",
+   "links": [
+    {
+     "label": "LeetCode 977",
+     "url": "https://leetcode.com/problems/squares-of-a-sorted-array/"
+    },
+    {
+     "label": "Carl's article",
+     "url": "https://programmercarl.com/0977.有序数组的平方.html"
+    },
+    {
+     "label": "Article on GitHub",
+     "url": "https://github.com/youngyangyang04/leetcode-master/blob/master/problems/0977.有序数组的平方.md"
+    }
+   ]
+  },
+  {
+   "day": 4,
+   "id": "004-lc0209",
+   "phase": "array",
+   "source": "LeetCode",
+   "num": 209,
+   "title": "Minimum Size Subarray Sum",
+   "links": [
+    {
+     "label": "LeetCode 209",
+     "url": "https://leetcode.com/problems/minimum-size-subarray-sum/"
+    },
+    {
+     "label": "Carl's article",
+     "url": "https://programmercarl.com/0209.长度最小的子数组.html"
+    },
+    {
+     "label": "Article on GitHub",
+     "url": "https://github.com/youngyangyang04/leetcode-master/blob/master/problems/0209.长度最小的子数组.md"
+    }
+   ]
+  },
+  {
+   "day": 5,
+   "id": "005-lc0059",
+   "phase": "array",
+   "source": "LeetCode",
+   "num": 59,
+   "title": "Spiral Matrix II",
+   "links": [
+    {
+     "label": "LeetCode 59",
+     "url": "https://leetcode.com/problems/spiral-matrix-ii/"
+    },
+    {
+     "label": "Carl's article",
+     "url": "https://programmercarl.com/0059.螺旋矩阵II.html"
+    },
+    {
+     "label": "Article on GitHub",
+     "url": "https://github.com/youngyangyang04/leetcode-master/blob/master/problems/0059.螺旋矩阵II.md"
+    }
+   ]
+  },
+  {
+   "day": 6,
+   "id": "006-lc0203",
+   "phase": "linkedlist",
+   "source": "LeetCode",
+   "num": 203,
+   "title": "Remove Linked List Elements",
+   "links": [
+    {
+     "label": "LeetCode 203",
+     "url": "https://leetcode.com/problems/remove-linked-list-elements/"
+    },
+    {
+     "label": "Carl's article",
+     "url": "https://programmercarl.com/0203.移除链表元素.html"
+    },
+    {
+     "label": "Article on GitHub",
+     "url": "https://github.com/youngyangyang04/leetcode-master/blob/master/problems/0203.移除链表元素.md"
+    }
+   ]
+  },
+  {
+   "day": 7,
+   "id": "007-lc0707",
+   "phase": "linkedlist",
+   "source": "LeetCode",
+   "num": 707,
+   "title": "Design Linked List",
+   "links": [
+    {
+     "label": "LeetCode 707",
+     "url": "https://leetcode.com/problems/design-linked-list/"
+    },
+    {
+     "label": "Carl's article",
+     "url": "https://programmercarl.com/0707.设计链表.html"
+    },
+    {
+     "label": "Article on GitHub",
+     "url": "https://github.com/youngyangyang04/leetcode-master/blob/master/problems/0707.设计链表.md"
+    }
+   ]
+  },
+  {
+   "day": 8,
+   "id": "008-lc0206",
+   "phase": "linkedlist",
+   "source": "LeetCode",
+   "num": 206,
+   "title": "Reverse Linked List",
+   "links": [
+    {
+     "label": "LeetCode 206",
+     "url": "https://leetcode.com/problems/reverse-linked-list/"
+    },
+    {
+     "label": "Carl's article",
+     "url": "https://programmercarl.com/0206.翻转链表.html"
+    },
+    {
+     "label": "Article on GitHub",
+     "url": "https://github.com/youngyangyang04/leetcode-master/blob/master/problems/0206.翻转链表.md"
+    }
+   ]
+  },
+  {
+   "day": 9,
+   "id": "009-lc0024",
+   "phase": "linkedlist",
+   "source": "LeetCode",
+   "num": 24,
+   "title": "Swap Nodes in Pairs",
+   "links": [
+    {
+     "label": "LeetCode 24",
+     "url": "https://leetcode.com/problems/swap-nodes-in-pairs/"
+    },
+    {
+     "label": "Carl's article",
+     "url": "https://programmercarl.com/0024.两两交换链表中的节点.html"
+    },
+    {
+     "label": "Article on GitHub",
+     "url": "https://github.com/youngyangyang04/leetcode-master/blob/master/problems/0024.两两交换链表中的节点.md"
+    }
+   ]
+  },
+  {
+   "day": 10,
+   "id": "010-lc0019",
+   "phase": "linkedlist",
+   "source": "LeetCode",
+   "num": 19,
+   "title": "Remove Nth Node From End of List",
+   "links": [
+    {
+     "label": "LeetCode 19",
+     "url": "https://leetcode.com/problems/remove-nth-node-from-end-of-list/"
+    },
+    {
+     "label": "Carl's article",
+     "url": "https://programmercarl.com/0019.删除链表的倒数第N个节点.html"
+    },
+    {
+     "label": "Article on GitHub",
+     "url": "https://github.com/youngyangyang04/leetcode-master/blob/master/problems/0019.删除链表的倒数第N个节点.md"
+    }
+   ]
+  },
+  {
+   "day": 11,
+   "id": "011-lc0160",
+   "phase": "linkedlist",
+   "source": "LeetCode",
+   "num": 160,
+   "title": "Intersection of Two Linked Lists",
+   "links": [
+    {
+     "label": "LeetCode 160",
+     "url": "https://leetcode.com/problems/intersection-of-two-linked-lists/"
+    },
+    {
+     "label": "Carl's article",
+     "url": "https://programmercarl.com/面试题02.07.链表相交.html"
+    },
+    {
+     "label": "Article on GitHub",
+     "url": "https://github.com/youngyangyang04/leetcode-master/blob/master/problems/面试题02.07.链表相交.md"
+    }
+   ]
+  },
+  {
+   "day": 12,
+   "id": "012-lc0142",
+   "phase": "linkedlist",
+   "source": "LeetCode",
+   "num": 142,
+   "title": "Linked List Cycle II",
+   "links": [
+    {
+     "label": "LeetCode 142",
+     "url": "https://leetcode.com/problems/linked-list-cycle-ii/"
+    },
+    {
+     "label": "Carl's article",
+     "url": "https://programmercarl.com/0142.环形链表II.html"
+    },
+    {
+     "label": "Article on GitHub",
+     "url": "https://github.com/youngyangyang04/leetcode-master/blob/master/problems/0142.环形链表II.md"
+    }
+   ]
+  },
+  {
+   "day": 13,
+   "id": "013-lc0242",
+   "phase": "hash",
+   "source": "LeetCode",
+   "num": 242,
+   "title": "Valid Anagram",
+   "links": [
+    {
+     "label": "LeetCode 242",
+     "url": "https://leetcode.com/problems/valid-anagram/"
+    },
+    {
+     "label": "Carl's article",
+     "url": "https://programmercarl.com/0242.有效的字母异位词.html"
+    },
+    {
+     "label": "Article on GitHub",
+     "url": "https://github.com/youngyangyang04/leetcode-master/blob/master/problems/0242.有效的字母异位词.md"
+    }
+   ]
+  },
+  {
+   "day": 14,
+   "id": "014-lc0349",
+   "phase": "hash",
+   "source": "LeetCode",
+   "num": 349,
+   "title": "Intersection of Two Arrays",
+   "links": [
+    {
+     "label": "LeetCode 349",
+     "url": "https://leetcode.com/problems/intersection-of-two-arrays/"
+    },
+    {
+     "label": "Carl's article",
+     "url": "https://programmercarl.com/0349.两个数组的交集.html"
+    },
+    {
+     "label": "Article on GitHub",
+     "url": "https://github.com/youngyangyang04/leetcode-master/blob/master/problems/0349.两个数组的交集.md"
+    }
+   ]
+  },
+  {
+   "day": 15,
+   "id": "015-lc0202",
+   "phase": "hash",
+   "source": "LeetCode",
+   "num": 202,
+   "title": "Happy Number",
+   "links": [
+    {
+     "label": "LeetCode 202",
+     "url": "https://leetcode.com/problems/happy-number/"
+    },
+    {
+     "label": "Carl's article",
+     "url": "https://programmercarl.com/0202.快乐数.html"
+    },
+    {
+     "label": "Article on GitHub",
+     "url": "https://github.com/youngyangyang04/leetcode-master/blob/master/problems/0202.快乐数.md"
+    }
+   ]
+  },
+  {
+   "day": 16,
+   "id": "016-lc0001",
+   "phase": "hash",
+   "source": "LeetCode",
+   "num": 1,
+   "title": "Two Sum",
+   "links": [
+    {
+     "label": "LeetCode 1",
+     "url": "https://leetcode.com/problems/two-sum/"
+    },
+    {
+     "label": "Carl's article",
+     "url": "https://programmercarl.com/0001.两数之和.html"
+    },
+    {
+     "label": "Article on GitHub",
+     "url": "https://github.com/youngyangyang04/leetcode-master/blob/master/problems/0001.两数之和.md"
+    }
+   ]
+  },
+  {
+   "day": 17,
+   "id": "017-lc0454",
+   "phase": "hash",
+   "source": "LeetCode",
+   "num": 454,
+   "title": "4Sum II",
+   "links": [
+    {
+     "label": "LeetCode 454",
+     "url": "https://leetcode.com/problems/4sum-ii/"
+    },
+    {
+     "label": "Carl's article",
+     "url": "https://programmercarl.com/0454.四数相加II.html"
+    },
+    {
+     "label": "Article on GitHub",
+     "url": "https://github.com/youngyangyang04/leetcode-master/blob/master/problems/0454.四数相加II.md"
+    }
+   ]
+  },
+  {
+   "day": 18,
+   "id": "018-lc0383",
+   "phase": "hash",
+   "source": "LeetCode",
+   "num": 383,
+   "title": "Ransom Note",
+   "links": [
+    {
+     "label": "LeetCode 383",
+     "url": "https://leetcode.com/problems/ransom-note/"
+    },
+    {
+     "label": "Carl's article",
+     "url": "https://programmercarl.com/0383.赎金信.html"
+    },
+    {
+     "label": "Article on GitHub",
+     "url": "https://github.com/youngyangyang04/leetcode-master/blob/master/problems/0383.赎金信.md"
+    }
+   ]
+  },
+  {
+   "day": 19,
+   "id": "019-lc0015",
+   "phase": "hash",
+   "source": "LeetCode",
+   "num": 15,
+   "title": "3Sum",
+   "links": [
+    {
+     "label": "LeetCode 15",
+     "url": "https://leetcode.com/problems/3sum/"
+    },
+    {
+     "label": "Carl's article",
+     "url": "https://programmercarl.com/0015.三数之和.html"
+    },
+    {
+     "label": "Article on GitHub",
+     "url": "https://github.com/youngyangyang04/leetcode-master/blob/master/problems/0015.三数之和.md"
+    }
+   ]
+  },
+  {
+   "day": 20,
+   "id": "020-lc0018",
+   "phase": "hash",
+   "source": "LeetCode",
+   "num": 18,
+   "title": "4Sum",
+   "links": [
+    {
+     "label": "LeetCode 18",
+     "url": "https://leetcode.com/problems/4sum/"
+    },
+    {
+     "label": "Carl's article",
+     "url": "https://programmercarl.com/0018.四数之和.html"
+    },
+    {
+     "label": "Article on GitHub",
+     "url": "https://github.com/youngyangyang04/leetcode-master/blob/master/problems/0018.四数之和.md"
+    }
+   ]
+  },
+  {
+   "day": 21,
+   "id": "021-lc0344",
+   "phase": "string",
+   "source": "LeetCode",
+   "num": 344,
+   "title": "Reverse String",
+   "links": [
+    {
+     "label": "LeetCode 344",
+     "url": "https://leetcode.com/problems/reverse-string/"
+    },
+    {
+     "label": "Carl's article",
+     "url": "https://programmercarl.com/0344.反转字符串.html"
+    },
+    {
+     "label": "Article on GitHub",
+     "url": "https://github.com/youngyangyang04/leetcode-master/blob/master/problems/0344.反转字符串.md"
+    }
+   ]
+  },
+  {
+   "day": 22,
+   "id": "022-lc0541",
+   "phase": "string",
+   "source": "LeetCode",
+   "num": 541,
+   "title": "Reverse String II",
+   "links": [
+    {
+     "label": "LeetCode 541",
+     "url": "https://leetcode.com/problems/reverse-string-ii/"
+    },
+    {
+     "label": "Carl's article",
+     "url": "https://programmercarl.com/0541.反转字符串II.html"
+    },
+    {
+     "label": "Article on GitHub",
+     "url": "https://github.com/youngyangyang04/leetcode-master/blob/master/problems/0541.反转字符串II.md"
+    }
+   ]
+  },
+  {
+   "day": 23,
+   "id": "023-km0054",
+   "phase": "string",
+   "source": "Kamacoder",
+   "num": 54,
+   "title": "Replace Digits",
+   "links": [
+    {
+     "label": "Carl's article",
+     "url": "https://programmercarl.com/kamacoder/0054.替换数字.html"
+    },
+    {
+     "label": "Article on GitHub",
+     "url": "https://github.com/youngyangyang04/leetcode-master/blob/master/problems/kamacoder/0054.替换数字.md"
+    }
+   ]
+  },
+  {
+   "day": 24,
+   "id": "024-lc0151",
+   "phase": "string",
+   "source": "LeetCode",
+   "num": 151,
+   "title": "Reverse Words in a String",
+   "links": [
+    {
+     "label": "LeetCode 151",
+     "url": "https://leetcode.com/problems/reverse-words-in-a-string/"
+    },
+    {
+     "label": "Carl's article",
+     "url": "https://programmercarl.com/0151.翻转字符串里的单词.html"
+    },
+    {
+     "label": "Article on GitHub",
+     "url": "https://github.com/youngyangyang04/leetcode-master/blob/master/problems/0151.翻转字符串里的单词.md"
+    }
+   ]
+  },
+  {
+   "day": 25,
+   "id": "025-km0055",
+   "phase": "string",
+   "source": "Kamacoder",
+   "num": 55,
+   "title": "Right-Rotate String",
+   "links": [
+    {
+     "label": "Carl's article",
+     "url": "https://programmercarl.com/kamacoder/0055.右旋字符串.html"
+    },
+    {
+     "label": "Article on GitHub",
+     "url": "https://github.com/youngyangyang04/leetcode-master/blob/master/problems/kamacoder/0055.右旋字符串.md"
+    }
+   ]
+  },
+  {
+   "day": 26,
+   "id": "026-lc0028",
+   "phase": "string",
+   "source": "LeetCode",
+   "num": 28,
+   "title": "Find the Index of the First Occurrence in a String (KMP)",
+   "links": [
+    {
+     "label": "LeetCode 28",
+     "url": "https://leetcode.com/problems/find-the-index-of-the-first-occurrence-in-a-string/"
+    },
+    {
+     "label": "Carl's article",
+     "url": "https://programmercarl.com/0028.实现strStr.html"
+    },
+    {
+     "label": "Article on GitHub",
+     "url": "https://github.com/youngyangyang04/leetcode-master/blob/master/problems/0028.实现strStr.md"
+    }
+   ]
+  },
+  {
+   "day": 27,
+   "id": "027-lc0459",
+   "phase": "string",
+   "source": "LeetCode",
+   "num": 459,
+   "title": "Repeated Substring Pattern",
+   "links": [
+    {
+     "label": "LeetCode 459",
+     "url": "https://leetcode.com/problems/repeated-substring-pattern/"
+    },
+    {
+     "label": "Carl's article",
+     "url": "https://programmercarl.com/0459.重复的子字符串.html"
+    },
+    {
+     "label": "Article on GitHub",
+     "url": "https://github.com/youngyangyang04/leetcode-master/blob/master/problems/0459.重复的子字符串.md"
+    }
+   ]
+  },
+  {
+   "day": 28,
+   "id": "028-lc0232",
+   "phase": "stackqueue",
+   "source": "LeetCode",
+   "num": 232,
+   "title": "Implement Queue Using Stacks",
+   "links": [
+    {
+     "label": "LeetCode 232",
+     "url": "https://leetcode.com/problems/implement-queue-using-stacks/"
+    },
+    {
+     "label": "Carl's article",
+     "url": "https://programmercarl.com/0232.用栈实现队列.html"
+    },
+    {
+     "label": "Article on GitHub",
+     "url": "https://github.com/youngyangyang04/leetcode-master/blob/master/problems/0232.用栈实现队列.md"
+    }
+   ]
+  },
+  {
+   "day": 29,
+   "id": "029-lc0225",
+   "phase": "stackqueue",
+   "source": "LeetCode",
+   "num": 225,
+   "title": "Implement Stack Using Queues",
+   "links": [
+    {
+     "label": "LeetCode 225",
+     "url": "https://leetcode.com/problems/implement-stack-using-queues/"
+    },
+    {
+     "label": "Carl's article",
+     "url": "https://programmercarl.com/0225.用队列实现栈.html"
+    },
+    {
+     "label": "Article on GitHub",
+     "url": "https://github.com/youngyangyang04/leetcode-master/blob/master/problems/0225.用队列实现栈.md"
+    }
+   ]
+  },
+  {
+   "day": 30,
+   "id": "030-lc0020",
+   "phase": "stackqueue",
+   "source": "LeetCode",
+   "num": 20,
+   "title": "Valid Parentheses",
+   "links": [
+    {
+     "label": "LeetCode 20",
+     "url": "https://leetcode.com/problems/valid-parentheses/"
+    },
+    {
+     "label": "Carl's article",
+     "url": "https://programmercarl.com/0020.有效的括号.html"
+    },
+    {
+     "label": "Article on GitHub",
+     "url": "https://github.com/youngyangyang04/leetcode-master/blob/master/problems/0020.有效的括号.md"
+    }
+   ]
+  },
+  {
+   "day": 31,
+   "id": "031-lc1047",
+   "phase": "stackqueue",
+   "source": "LeetCode",
+   "num": 1047,
+   "title": "Remove All Adjacent Duplicates in String",
+   "links": [
+    {
+     "label": "LeetCode 1047",
+     "url": "https://leetcode.com/problems/remove-all-adjacent-duplicates-in-string/"
+    },
+    {
+     "label": "Carl's article",
+     "url": "https://programmercarl.com/1047.删除字符串中的所有相邻重复项.html"
+    },
+    {
+     "label": "Article on GitHub",
+     "url": "https://github.com/youngyangyang04/leetcode-master/blob/master/problems/1047.删除字符串中的所有相邻重复项.md"
+    }
+   ]
+  },
+  {
+   "day": 32,
+   "id": "032-lc0150",
+   "phase": "stackqueue",
+   "source": "LeetCode",
+   "num": 150,
+   "title": "Evaluate Reverse Polish Notation",
+   "links": [
+    {
+     "label": "LeetCode 150",
+     "url": "https://leetcode.com/problems/evaluate-reverse-polish-notation/"
+    },
+    {
+     "label": "Carl's article",
+     "url": "https://programmercarl.com/0150.逆波兰表达式求值.html"
+    },
+    {
+     "label": "Article on GitHub",
+     "url": "https://github.com/youngyangyang04/leetcode-master/blob/master/problems/0150.逆波兰表达式求值.md"
+    }
+   ]
+  },
+  {
+   "day": 33,
+   "id": "033-lc0239",
+   "phase": "stackqueue",
+   "source": "LeetCode",
+   "num": 239,
+   "title": "Sliding Window Maximum",
+   "links": [
+    {
+     "label": "LeetCode 239",
+     "url": "https://leetcode.com/problems/sliding-window-maximum/"
+    },
+    {
+     "label": "Carl's article",
+     "url": "https://programmercarl.com/0239.滑动窗口最大值.html"
+    },
+    {
+     "label": "Article on GitHub",
+     "url": "https://github.com/youngyangyang04/leetcode-master/blob/master/problems/0239.滑动窗口最大值.md"
+    }
+   ]
+  },
+  {
+   "day": 34,
+   "id": "034-lc0347",
+   "phase": "stackqueue",
+   "source": "LeetCode",
+   "num": 347,
+   "title": "Top K Frequent Elements",
+   "links": [
+    {
+     "label": "LeetCode 347",
+     "url": "https://leetcode.com/problems/top-k-frequent-elements/"
+    },
+    {
+     "label": "Carl's article",
+     "url": "https://programmercarl.com/0347.前K个高频元素.html"
+    },
+    {
+     "label": "Article on GitHub",
+     "url": "https://github.com/youngyangyang04/leetcode-master/blob/master/problems/0347.前K个高频元素.md"
+    }
+   ]
+  },
+  {
+   "day": 35,
+   "id": "035-lc0144",
+   "phase": "tree",
+   "source": "LeetCode",
+   "num": 144,
+   "title": "Binary Tree Traversal — Recursive (Pre/In/Post-order)",
+   "links": [
+    {
+     "label": "LeetCode 144",
+     "url": "https://leetcode.com/problems/binary-tree-preorder-traversal/"
+    },
+    {
+     "label": "LeetCode 145",
+     "url": "https://leetcode.com/problems/binary-tree-postorder-traversal/"
+    },
+    {
+     "label": "LeetCode 94",
+     "url": "https://leetcode.com/problems/binary-tree-inorder-traversal/"
+    },
+    {
+     "label": "Carl's article",
+     "url": "https://programmercarl.com/二叉树的递归遍历.html"
+    },
+    {
+     "label": "Article on GitHub",
+     "url": "https://github.com/youngyangyang04/leetcode-master/blob/master/problems/二叉树的递归遍历.md"
+    }
+   ]
+  },
+  {
+   "day": 36,
+   "id": "036-lc0144",
+   "phase": "tree",
+   "source": "LeetCode",
+   "num": 144,
+   "title": "Binary Tree Traversal — Iterative + Unified Iteration",
+   "links": [
+    {
+     "label": "LeetCode 144",
+     "url": "https://leetcode.com/problems/binary-tree-preorder-traversal/"
+    },
+    {
+     "label": "LeetCode 145",
+     "url": "https://leetcode.com/problems/binary-tree-postorder-traversal/"
+    },
+    {
+     "label": "LeetCode 94",
+     "url": "https://leetcode.com/problems/binary-tree-inorder-traversal/"
+    },
+    {
+     "label": "Carl's article",
+     "url": "https://programmercarl.com/二叉树的迭代遍历.html"
+    },
+    {
+     "label": "Article on GitHub",
+     "url": "https://github.com/youngyangyang04/leetcode-master/blob/master/problems/二叉树的迭代遍历.md"
+    }
+   ]
+  },
+  {
+   "day": 37,
+   "id": "037-lc0102",
+   "phase": "tree",
+   "source": "LeetCode",
+   "num": 102,
+   "title": "Level Order Traversal (1/2): 102/107/199/637/429",
+   "links": [
+    {
+     "label": "LeetCode 102",
+     "url": "https://leetcode.com/problems/binary-tree-level-order-traversal/"
+    },
+    {
+     "label": "LeetCode 107",
+     "url": "https://leetcode.com/problems/binary-tree-level-order-traversal-ii/"
+    },
+    {
+     "label": "LeetCode 199",
+     "url": "https://leetcode.com/problems/binary-tree-right-side-view/"
+    },
+    {
+     "label": "LeetCode 637",
+     "url": "https://leetcode.com/problems/average-of-levels-in-binary-tree/"
+    },
+    {
+     "label": "LeetCode 429",
+     "url": "https://leetcode.com/problems/n-ary-tree-level-order-traversal/"
+    },
+    {
+     "label": "Carl's article",
+     "url": "https://programmercarl.com/0102.二叉树的层序遍历.html"
+    },
+    {
+     "label": "Article on GitHub",
+     "url": "https://github.com/youngyangyang04/leetcode-master/blob/master/problems/0102.二叉树的层序遍历.md"
+    }
+   ]
+  },
+  {
+   "day": 38,
+   "id": "038-lc0515",
+   "phase": "tree",
+   "source": "LeetCode",
+   "num": 515,
+   "title": "Level Order Traversal (2/2): 515/116/117",
+   "links": [
+    {
+     "label": "LeetCode 515",
+     "url": "https://leetcode.com/problems/find-largest-value-in-each-tree-row/"
+    },
+    {
+     "label": "LeetCode 116",
+     "url": "https://leetcode.com/problems/populating-next-right-pointers-in-each-node/"
+    },
+    {
+     "label": "LeetCode 117",
+     "url": "https://leetcode.com/problems/populating-next-right-pointers-in-each-node-ii/"
+    },
+    {
+     "label": "Carl's article",
+     "url": "https://programmercarl.com/0102.二叉树的层序遍历.html"
+    },
+    {
+     "label": "Article on GitHub",
+     "url": "https://github.com/youngyangyang04/leetcode-master/blob/master/problems/0102.二叉树的层序遍历.md"
+    }
+   ]
+  },
+  {
+   "day": 39,
+   "id": "039-lc0226",
+   "phase": "tree",
+   "source": "LeetCode",
+   "num": 226,
+   "title": "Invert Binary Tree",
+   "links": [
+    {
+     "label": "LeetCode 226",
+     "url": "https://leetcode.com/problems/invert-binary-tree/"
+    },
+    {
+     "label": "Carl's article",
+     "url": "https://programmercarl.com/0226.翻转二叉树.html"
+    },
+    {
+     "label": "Article on GitHub",
+     "url": "https://github.com/youngyangyang04/leetcode-master/blob/master/problems/0226.翻转二叉树.md"
+    }
+   ]
+  },
+  {
+   "day": 40,
+   "id": "040-lc0101",
+   "phase": "tree",
+   "source": "LeetCode",
+   "num": 101,
+   "title": "Symmetric Tree",
+   "links": [
+    {
+     "label": "LeetCode 101",
+     "url": "https://leetcode.com/problems/symmetric-tree/"
+    },
+    {
+     "label": "Carl's article",
+     "url": "https://programmercarl.com/0101.对称二叉树.html"
+    },
+    {
+     "label": "Article on GitHub",
+     "url": "https://github.com/youngyangyang04/leetcode-master/blob/master/problems/0101.对称二叉树.md"
+    }
+   ]
+  },
+  {
+   "day": 41,
+   "id": "041-lc0104",
+   "phase": "tree",
+   "source": "LeetCode",
+   "num": 104,
+   "title": "Maximum Depth of Binary Tree",
+   "links": [
+    {
+     "label": "LeetCode 104",
+     "url": "https://leetcode.com/problems/maximum-depth-of-binary-tree/"
+    },
+    {
+     "label": "Carl's article",
+     "url": "https://programmercarl.com/0104.二叉树的最大深度.html"
+    },
+    {
+     "label": "Article on GitHub",
+     "url": "https://github.com/youngyangyang04/leetcode-master/blob/master/problems/0104.二叉树的最大深度.md"
+    }
+   ]
+  },
+  {
+   "day": 42,
+   "id": "042-lc0111",
+   "phase": "tree",
+   "source": "LeetCode",
+   "num": 111,
+   "title": "Minimum Depth of Binary Tree",
+   "links": [
+    {
+     "label": "LeetCode 111",
+     "url": "https://leetcode.com/problems/minimum-depth-of-binary-tree/"
+    },
+    {
+     "label": "Carl's article",
+     "url": "https://programmercarl.com/0111.二叉树的最小深度.html"
+    },
+    {
+     "label": "Article on GitHub",
+     "url": "https://github.com/youngyangyang04/leetcode-master/blob/master/problems/0111.二叉树的最小深度.md"
+    }
+   ]
+  },
+  {
+   "day": 43,
+   "id": "043-lc0222",
+   "phase": "tree",
+   "source": "LeetCode",
+   "num": 222,
+   "title": "Count Complete Tree Nodes",
+   "links": [
+    {
+     "label": "LeetCode 222",
+     "url": "https://leetcode.com/problems/count-complete-tree-nodes/"
+    },
+    {
+     "label": "Carl's article",
+     "url": "https://programmercarl.com/0222.完全二叉树的节点个数.html"
+    },
+    {
+     "label": "Article on GitHub",
+     "url": "https://github.com/youngyangyang04/leetcode-master/blob/master/problems/0222.完全二叉树的节点个数.md"
+    }
+   ]
+  },
+  {
+   "day": 44,
+   "id": "044-lc0110",
+   "phase": "tree",
+   "source": "LeetCode",
+   "num": 110,
+   "title": "Balanced Binary Tree",
+   "links": [
+    {
+     "label": "LeetCode 110",
+     "url": "https://leetcode.com/problems/balanced-binary-tree/"
+    },
+    {
+     "label": "Carl's article",
+     "url": "https://programmercarl.com/0110.平衡二叉树.html"
+    },
+    {
+     "label": "Article on GitHub",
+     "url": "https://github.com/youngyangyang04/leetcode-master/blob/master/problems/0110.平衡二叉树.md"
+    }
+   ]
+  },
+  {
+   "day": 45,
+   "id": "045-lc0257",
+   "phase": "tree",
+   "source": "LeetCode",
+   "num": 257,
+   "title": "Binary Tree Paths",
+   "links": [
+    {
+     "label": "LeetCode 257",
+     "url": "https://leetcode.com/problems/binary-tree-paths/"
+    },
+    {
+     "label": "Carl's article",
+     "url": "https://programmercarl.com/0257.二叉树的所有路径.html"
+    },
+    {
+     "label": "Article on GitHub",
+     "url": "https://github.com/youngyangyang04/leetcode-master/blob/master/problems/0257.二叉树的所有路径.md"
+    }
+   ]
+  },
+  {
+   "day": 46,
+   "id": "046-lc0404",
+   "phase": "tree",
+   "source": "LeetCode",
+   "num": 404,
+   "title": "Sum of Left Leaves",
+   "links": [
+    {
+     "label": "LeetCode 404",
+     "url": "https://leetcode.com/problems/sum-of-left-leaves/"
+    },
+    {
+     "label": "Carl's article",
+     "url": "https://programmercarl.com/0404.左叶子之和.html"
+    },
+    {
+     "label": "Article on GitHub",
+     "url": "https://github.com/youngyangyang04/leetcode-master/blob/master/problems/0404.左叶子之和.md"
+    }
+   ]
+  },
+  {
+   "day": 47,
+   "id": "047-lc0513",
+   "phase": "tree",
+   "source": "LeetCode",
+   "num": 513,
+   "title": "Find Bottom Left Tree Value",
+   "links": [
+    {
+     "label": "LeetCode 513",
+     "url": "https://leetcode.com/problems/find-bottom-left-tree-value/"
+    },
+    {
+     "label": "Carl's article",
+     "url": "https://programmercarl.com/0513.找树左下角的值.html"
+    },
+    {
+     "label": "Article on GitHub",
+     "url": "https://github.com/youngyangyang04/leetcode-master/blob/master/problems/0513.找树左下角的值.md"
+    }
+   ]
+  },
+  {
+   "day": 48,
+   "id": "048-lc0112",
+   "phase": "tree",
+   "source": "LeetCode",
+   "num": 112,
+   "title": "Path Sum",
+   "links": [
+    {
+     "label": "LeetCode 112",
+     "url": "https://leetcode.com/problems/path-sum/"
+    },
+    {
+     "label": "Carl's article",
+     "url": "https://programmercarl.com/0112.路径总和.html"
+    },
+    {
+     "label": "Article on GitHub",
+     "url": "https://github.com/youngyangyang04/leetcode-master/blob/master/problems/0112.路径总和.md"
+    }
+   ]
+  },
+  {
+   "day": 49,
+   "id": "049-lc0106",
+   "phase": "tree",
+   "source": "LeetCode",
+   "num": 106,
+   "title": "Construct Binary Tree from Inorder and Postorder Traversal",
+   "links": [
+    {
+     "label": "LeetCode 106",
+     "url": "https://leetcode.com/problems/construct-binary-tree-from-inorder-and-postorder-traversal/"
+    },
+    {
+     "label": "Carl's article",
+     "url": "https://programmercarl.com/0106.从中序与后序遍历序列构造二叉树.html"
+    },
+    {
+     "label": "Article on GitHub",
+     "url": "https://github.com/youngyangyang04/leetcode-master/blob/master/problems/0106.从中序与后序遍历序列构造二叉树.md"
+    }
+   ]
+  },
+  {
+   "day": 50,
+   "id": "050-lc0654",
+   "phase": "tree",
+   "source": "LeetCode",
+   "num": 654,
+   "title": "Maximum Binary Tree",
+   "links": [
+    {
+     "label": "LeetCode 654",
+     "url": "https://leetcode.com/problems/maximum-binary-tree/"
+    },
+    {
+     "label": "Carl's article",
+     "url": "https://programmercarl.com/0654.最大二叉树.html"
+    },
+    {
+     "label": "Article on GitHub",
+     "url": "https://github.com/youngyangyang04/leetcode-master/blob/master/problems/0654.最大二叉树.md"
+    }
+   ]
+  },
+  {
+   "day": 51,
+   "id": "051-lc0617",
+   "phase": "tree",
+   "source": "LeetCode",
+   "num": 617,
+   "title": "Merge Two Binary Trees",
+   "links": [
+    {
+     "label": "LeetCode 617",
+     "url": "https://leetcode.com/problems/merge-two-binary-trees/"
+    },
+    {
+     "label": "Carl's article",
+     "url": "https://programmercarl.com/0617.合并二叉树.html"
+    },
+    {
+     "label": "Article on GitHub",
+     "url": "https://github.com/youngyangyang04/leetcode-master/blob/master/problems/0617.合并二叉树.md"
+    }
+   ]
+  },
+  {
+   "day": 52,
+   "id": "052-lc0700",
+   "phase": "tree",
+   "source": "LeetCode",
+   "num": 700,
+   "title": "Search in a Binary Search Tree",
+   "links": [
+    {
+     "label": "LeetCode 700",
+     "url": "https://leetcode.com/problems/search-in-a-binary-search-tree/"
+    },
+    {
+     "label": "Carl's article",
+     "url": "https://programmercarl.com/0700.二叉搜索树中的搜索.html"
+    },
+    {
+     "label": "Article on GitHub",
+     "url": "https://github.com/youngyangyang04/leetcode-master/blob/master/problems/0700.二叉搜索树中的搜索.md"
+    }
+   ]
+  },
+  {
+   "day": 53,
+   "id": "053-lc0098",
+   "phase": "tree",
+   "source": "LeetCode",
+   "num": 98,
+   "title": "Validate Binary Search Tree",
+   "links": [
+    {
+     "label": "LeetCode 98",
+     "url": "https://leetcode.com/problems/validate-binary-search-tree/"
+    },
+    {
+     "label": "Carl's article",
+     "url": "https://programmercarl.com/0098.验证二叉搜索树.html"
+    },
+    {
+     "label": "Article on GitHub",
+     "url": "https://github.com/youngyangyang04/leetcode-master/blob/master/problems/0098.验证二叉搜索树.md"
+    }
+   ]
+  },
+  {
+   "day": 54,
+   "id": "054-lc0530",
+   "phase": "tree",
+   "source": "LeetCode",
+   "num": 530,
+   "title": "Minimum Absolute Difference in BST",
+   "links": [
+    {
+     "label": "LeetCode 530",
+     "url": "https://leetcode.com/problems/minimum-absolute-difference-in-bst/"
+    },
+    {
+     "label": "Carl's article",
+     "url": "https://programmercarl.com/0530.二叉搜索树的最小绝对差.html"
+    },
+    {
+     "label": "Article on GitHub",
+     "url": "https://github.com/youngyangyang04/leetcode-master/blob/master/problems/0530.二叉搜索树的最小绝对差.md"
+    }
+   ]
+  },
+  {
+   "day": 55,
+   "id": "055-lc0501",
+   "phase": "tree",
+   "source": "LeetCode",
+   "num": 501,
+   "title": "Find Mode in Binary Search Tree",
+   "links": [
+    {
+     "label": "LeetCode 501",
+     "url": "https://leetcode.com/problems/find-mode-in-binary-search-tree/"
+    },
+    {
+     "label": "Carl's article",
+     "url": "https://programmercarl.com/0501.二叉搜索树中的众数.html"
+    },
+    {
+     "label": "Article on GitHub",
+     "url": "https://github.com/youngyangyang04/leetcode-master/blob/master/problems/0501.二叉搜索树中的众数.md"
+    }
+   ]
+  },
+  {
+   "day": 56,
+   "id": "056-lc0236",
+   "phase": "tree",
+   "source": "LeetCode",
+   "num": 236,
+   "title": "Lowest Common Ancestor of a Binary Tree",
+   "links": [
+    {
+     "label": "LeetCode 236",
+     "url": "https://leetcode.com/problems/lowest-common-ancestor-of-a-binary-tree/"
+    },
+    {
+     "label": "Carl's article",
+     "url": "https://programmercarl.com/0236.二叉树的最近公共祖先.html"
+    },
+    {
+     "label": "Article on GitHub",
+     "url": "https://github.com/youngyangyang04/leetcode-master/blob/master/problems/0236.二叉树的最近公共祖先.md"
+    }
+   ]
+  },
+  {
+   "day": 57,
+   "id": "057-lc0235",
+   "phase": "tree",
+   "source": "LeetCode",
+   "num": 235,
+   "title": "Lowest Common Ancestor of a Binary Search Tree",
+   "links": [
+    {
+     "label": "LeetCode 235",
+     "url": "https://leetcode.com/problems/lowest-common-ancestor-of-a-binary-search-tree/"
+    },
+    {
+     "label": "Carl's article",
+     "url": "https://programmercarl.com/0235.二叉搜索树的最近公共祖先.html"
+    },
+    {
+     "label": "Article on GitHub",
+     "url": "https://github.com/youngyangyang04/leetcode-master/blob/master/problems/0235.二叉搜索树的最近公共祖先.md"
+    }
+   ]
+  },
+  {
+   "day": 58,
+   "id": "058-lc0701",
+   "phase": "tree",
+   "source": "LeetCode",
+   "num": 701,
+   "title": "Insert into a Binary Search Tree",
+   "links": [
+    {
+     "label": "LeetCode 701",
+     "url": "https://leetcode.com/problems/insert-into-a-binary-search-tree/"
+    },
+    {
+     "label": "Carl's article",
+     "url": "https://programmercarl.com/0701.二叉搜索树中的插入操作.html"
+    },
+    {
+     "label": "Article on GitHub",
+     "url": "https://github.com/youngyangyang04/leetcode-master/blob/master/problems/0701.二叉搜索树中的插入操作.md"
+    }
+   ]
+  },
+  {
+   "day": 59,
+   "id": "059-lc0450",
+   "phase": "tree",
+   "source": "LeetCode",
+   "num": 450,
+   "title": "Delete Node in a BST",
+   "links": [
+    {
+     "label": "LeetCode 450",
+     "url": "https://leetcode.com/problems/delete-node-in-a-bst/"
+    },
+    {
+     "label": "Carl's article",
+     "url": "https://programmercarl.com/0450.删除二叉搜索树中的节点.html"
+    },
+    {
+     "label": "Article on GitHub",
+     "url": "https://github.com/youngyangyang04/leetcode-master/blob/master/problems/0450.删除二叉搜索树中的节点.md"
+    }
+   ]
+  },
+  {
+   "day": 60,
+   "id": "060-lc0669",
+   "phase": "tree",
+   "source": "LeetCode",
+   "num": 669,
+   "title": "Trim a Binary Search Tree",
+   "links": [
+    {
+     "label": "LeetCode 669",
+     "url": "https://leetcode.com/problems/trim-a-binary-search-tree/"
+    },
+    {
+     "label": "Carl's article",
+     "url": "https://programmercarl.com/0669.修剪二叉搜索树.html"
+    },
+    {
+     "label": "Article on GitHub",
+     "url": "https://github.com/youngyangyang04/leetcode-master/blob/master/problems/0669.修剪二叉搜索树.md"
+    }
+   ]
+  },
+  {
+   "day": 61,
+   "id": "061-lc0108",
+   "phase": "tree",
+   "source": "LeetCode",
+   "num": 108,
+   "title": "Convert Sorted Array to Binary Search Tree",
+   "links": [
+    {
+     "label": "LeetCode 108",
+     "url": "https://leetcode.com/problems/convert-sorted-array-to-binary-search-tree/"
+    },
+    {
+     "label": "Carl's article",
+     "url": "https://programmercarl.com/0108.将有序数组转换为二叉搜索树.html"
+    },
+    {
+     "label": "Article on GitHub",
+     "url": "https://github.com/youngyangyang04/leetcode-master/blob/master/problems/0108.将有序数组转换为二叉搜索树.md"
+    }
+   ]
+  },
+  {
+   "day": 62,
+   "id": "062-lc0538",
+   "phase": "tree",
+   "source": "LeetCode",
+   "num": 538,
+   "title": "Convert BST to Greater Tree",
+   "links": [
+    {
+     "label": "LeetCode 538",
+     "url": "https://leetcode.com/problems/convert-bst-to-greater-tree/"
+    },
+    {
+     "label": "Carl's article",
+     "url": "https://programmercarl.com/0538.把二叉搜索树转换为累加树.html"
+    },
+    {
+     "label": "Article on GitHub",
+     "url": "https://github.com/youngyangyang04/leetcode-master/blob/master/problems/0538.把二叉搜索树转换为累加树.md"
+    }
+   ]
+  },
+  {
+   "day": 63,
+   "id": "063-lc0077",
+   "phase": "backtracking",
+   "source": "LeetCode",
+   "num": 77,
+   "title": "Combinations",
+   "links": [
+    {
+     "label": "LeetCode 77",
+     "url": "https://leetcode.com/problems/combinations/"
+    },
+    {
+     "label": "Carl's article",
+     "url": "https://programmercarl.com/0077.组合.html"
+    },
+    {
+     "label": "Article on GitHub",
+     "url": "https://github.com/youngyangyang04/leetcode-master/blob/master/problems/0077.组合.md"
+    }
+   ]
+  },
+  {
+   "day": 64,
+   "id": "064-lc0216",
+   "phase": "backtracking",
+   "source": "LeetCode",
+   "num": 216,
+   "title": "Combination Sum III",
+   "links": [
+    {
+     "label": "LeetCode 216",
+     "url": "https://leetcode.com/problems/combination-sum-iii/"
+    },
+    {
+     "label": "Carl's article",
+     "url": "https://programmercarl.com/0216.组合总和III.html"
+    },
+    {
+     "label": "Article on GitHub",
+     "url": "https://github.com/youngyangyang04/leetcode-master/blob/master/problems/0216.组合总和III.md"
+    }
+   ]
+  },
+  {
+   "day": 65,
+   "id": "065-lc0017",
+   "phase": "backtracking",
+   "source": "LeetCode",
+   "num": 17,
+   "title": "Letter Combinations of a Phone Number",
+   "links": [
+    {
+     "label": "LeetCode 17",
+     "url": "https://leetcode.com/problems/letter-combinations-of-a-phone-number/"
+    },
+    {
+     "label": "Carl's article",
+     "url": "https://programmercarl.com/0017.电话号码的字母组合.html"
+    },
+    {
+     "label": "Article on GitHub",
+     "url": "https://github.com/youngyangyang04/leetcode-master/blob/master/problems/0017.电话号码的字母组合.md"
+    }
+   ]
+  },
+  {
+   "day": 66,
+   "id": "066-lc0039",
+   "phase": "backtracking",
+   "source": "LeetCode",
+   "num": 39,
+   "title": "Combination Sum",
+   "links": [
+    {
+     "label": "LeetCode 39",
+     "url": "https://leetcode.com/problems/combination-sum/"
+    },
+    {
+     "label": "Carl's article",
+     "url": "https://programmercarl.com/0039.组合总和.html"
+    },
+    {
+     "label": "Article on GitHub",
+     "url": "https://github.com/youngyangyang04/leetcode-master/blob/master/problems/0039.组合总和.md"
+    }
+   ]
+  },
+  {
+   "day": 67,
+   "id": "067-lc0040",
+   "phase": "backtracking",
+   "source": "LeetCode",
+   "num": 40,
+   "title": "Combination Sum II",
+   "links": [
+    {
+     "label": "LeetCode 40",
+     "url": "https://leetcode.com/problems/combination-sum-ii/"
+    },
+    {
+     "label": "Carl's article",
+     "url": "https://programmercarl.com/0040.组合总和II.html"
+    },
+    {
+     "label": "Article on GitHub",
+     "url": "https://github.com/youngyangyang04/leetcode-master/blob/master/problems/0040.组合总和II.md"
+    }
+   ]
+  },
+  {
+   "day": 68,
+   "id": "068-lc0131",
+   "phase": "backtracking",
+   "source": "LeetCode",
+   "num": 131,
+   "title": "Palindrome Partitioning",
+   "links": [
+    {
+     "label": "LeetCode 131",
+     "url": "https://leetcode.com/problems/palindrome-partitioning/"
+    },
+    {
+     "label": "Carl's article",
+     "url": "https://programmercarl.com/0131.分割回文串.html"
+    },
+    {
+     "label": "Article on GitHub",
+     "url": "https://github.com/youngyangyang04/leetcode-master/blob/master/problems/0131.分割回文串.md"
+    }
+   ]
+  },
+  {
+   "day": 69,
+   "id": "069-lc0093",
+   "phase": "backtracking",
+   "source": "LeetCode",
+   "num": 93,
+   "title": "Restore IP Addresses",
+   "links": [
+    {
+     "label": "LeetCode 93",
+     "url": "https://leetcode.com/problems/restore-ip-addresses/"
+    },
+    {
+     "label": "Carl's article",
+     "url": "https://programmercarl.com/0093.复原IP地址.html"
+    },
+    {
+     "label": "Article on GitHub",
+     "url": "https://github.com/youngyangyang04/leetcode-master/blob/master/problems/0093.复原IP地址.md"
+    }
+   ]
+  },
+  {
+   "day": 70,
+   "id": "070-lc0078",
+   "phase": "backtracking",
+   "source": "LeetCode",
+   "num": 78,
+   "title": "Subsets",
+   "links": [
+    {
+     "label": "LeetCode 78",
+     "url": "https://leetcode.com/problems/subsets/"
+    },
+    {
+     "label": "Carl's article",
+     "url": "https://programmercarl.com/0078.子集.html"
+    },
+    {
+     "label": "Article on GitHub",
+     "url": "https://github.com/youngyangyang04/leetcode-master/blob/master/problems/0078.子集.md"
+    }
+   ]
+  },
+  {
+   "day": 71,
+   "id": "071-lc0090",
+   "phase": "backtracking",
+   "source": "LeetCode",
+   "num": 90,
+   "title": "Subsets II",
+   "links": [
+    {
+     "label": "LeetCode 90",
+     "url": "https://leetcode.com/problems/subsets-ii/"
+    },
+    {
+     "label": "Carl's article",
+     "url": "https://programmercarl.com/0090.子集II.html"
+    },
+    {
+     "label": "Article on GitHub",
+     "url": "https://github.com/youngyangyang04/leetcode-master/blob/master/problems/0090.子集II.md"
+    }
+   ]
+  },
+  {
+   "day": 72,
+   "id": "072-lc0491",
+   "phase": "backtracking",
+   "source": "LeetCode",
+   "num": 491,
+   "title": "Non-decreasing Subsequences",
+   "links": [
+    {
+     "label": "LeetCode 491",
+     "url": "https://leetcode.com/problems/non-decreasing-subsequences/"
+    },
+    {
+     "label": "Carl's article",
+     "url": "https://programmercarl.com/0491.递增子序列.html"
+    },
+    {
+     "label": "Article on GitHub",
+     "url": "https://github.com/youngyangyang04/leetcode-master/blob/master/problems/0491.递增子序列.md"
+    }
+   ]
+  },
+  {
+   "day": 73,
+   "id": "073-lc0046",
+   "phase": "backtracking",
+   "source": "LeetCode",
+   "num": 46,
+   "title": "Permutations",
+   "links": [
+    {
+     "label": "LeetCode 46",
+     "url": "https://leetcode.com/problems/permutations/"
+    },
+    {
+     "label": "Carl's article",
+     "url": "https://programmercarl.com/0046.全排列.html"
+    },
+    {
+     "label": "Article on GitHub",
+     "url": "https://github.com/youngyangyang04/leetcode-master/blob/master/problems/0046.全排列.md"
+    }
+   ]
+  },
+  {
+   "day": 74,
+   "id": "074-lc0047",
+   "phase": "backtracking",
+   "source": "LeetCode",
+   "num": 47,
+   "title": "Permutations II",
+   "links": [
+    {
+     "label": "LeetCode 47",
+     "url": "https://leetcode.com/problems/permutations-ii/"
+    },
+    {
+     "label": "Carl's article",
+     "url": "https://programmercarl.com/0047.全排列II.html"
+    },
+    {
+     "label": "Article on GitHub",
+     "url": "https://github.com/youngyangyang04/leetcode-master/blob/master/problems/0047.全排列II.md"
+    }
+   ]
+  },
+  {
+   "day": 75,
+   "id": "075-lc0332",
+   "phase": "backtracking",
+   "source": "LeetCode",
+   "num": 332,
+   "title": "Reconstruct Itinerary",
+   "links": [
+    {
+     "label": "LeetCode 332",
+     "url": "https://leetcode.com/problems/reconstruct-itinerary/"
+    },
+    {
+     "label": "Carl's article",
+     "url": "https://programmercarl.com/0332.重新安排行程.html"
+    },
+    {
+     "label": "Article on GitHub",
+     "url": "https://github.com/youngyangyang04/leetcode-master/blob/master/problems/0332.重新安排行程.md"
+    }
+   ]
+  },
+  {
+   "day": 76,
+   "id": "076-lc0051",
+   "phase": "backtracking",
+   "source": "LeetCode",
+   "num": 51,
+   "title": "N-Queens",
+   "links": [
+    {
+     "label": "LeetCode 51",
+     "url": "https://leetcode.com/problems/n-queens/"
+    },
+    {
+     "label": "Carl's article",
+     "url": "https://programmercarl.com/0051.N皇后.html"
+    },
+    {
+     "label": "Article on GitHub",
+     "url": "https://github.com/youngyangyang04/leetcode-master/blob/master/problems/0051.N皇后.md"
+    }
+   ]
+  },
+  {
+   "day": 77,
+   "id": "077-lc0037",
+   "phase": "backtracking",
+   "source": "LeetCode",
+   "num": 37,
+   "title": "Sudoku Solver",
+   "links": [
+    {
+     "label": "LeetCode 37",
+     "url": "https://leetcode.com/problems/sudoku-solver/"
+    },
+    {
+     "label": "Carl's article",
+     "url": "https://programmercarl.com/0037.解数独.html"
+    },
+    {
+     "label": "Article on GitHub",
+     "url": "https://github.com/youngyangyang04/leetcode-master/blob/master/problems/0037.解数独.md"
+    }
+   ]
+  },
+  {
+   "day": 78,
+   "id": "078-lc0455",
+   "phase": "greedy",
+   "source": "LeetCode",
+   "num": 455,
+   "title": "Assign Cookies",
+   "links": [
+    {
+     "label": "LeetCode 455",
+     "url": "https://leetcode.com/problems/assign-cookies/"
+    },
+    {
+     "label": "Carl's article",
+     "url": "https://programmercarl.com/0455.分发饼干.html"
+    },
+    {
+     "label": "Article on GitHub",
+     "url": "https://github.com/youngyangyang04/leetcode-master/blob/master/problems/0455.分发饼干.md"
+    }
+   ]
+  },
+  {
+   "day": 79,
+   "id": "079-lc0376",
+   "phase": "greedy",
+   "source": "LeetCode",
+   "num": 376,
+   "title": "Wiggle Subsequence",
+   "links": [
+    {
+     "label": "LeetCode 376",
+     "url": "https://leetcode.com/problems/wiggle-subsequence/"
+    },
+    {
+     "label": "Carl's article",
+     "url": "https://programmercarl.com/0376.摆动序列.html"
+    },
+    {
+     "label": "Article on GitHub",
+     "url": "https://github.com/youngyangyang04/leetcode-master/blob/master/problems/0376.摆动序列.md"
+    }
+   ]
+  },
+  {
+   "day": 80,
+   "id": "080-lc0053",
+   "phase": "greedy",
+   "source": "LeetCode",
+   "num": 53,
+   "title": "Maximum Subarray",
+   "links": [
+    {
+     "label": "LeetCode 53",
+     "url": "https://leetcode.com/problems/maximum-subarray/"
+    },
+    {
+     "label": "Carl's article",
+     "url": "https://programmercarl.com/0053.最大子序和.html"
+    },
+    {
+     "label": "Article on GitHub",
+     "url": "https://github.com/youngyangyang04/leetcode-master/blob/master/problems/0053.最大子序和.md"
+    }
+   ]
+  },
+  {
+   "day": 81,
+   "id": "081-lc0122",
+   "phase": "greedy",
+   "source": "LeetCode",
+   "num": 122,
+   "title": "Best Time to Buy and Sell Stock II",
+   "links": [
+    {
+     "label": "LeetCode 122",
+     "url": "https://leetcode.com/problems/best-time-to-buy-and-sell-stock-ii/"
+    },
+    {
+     "label": "Carl's article",
+     "url": "https://programmercarl.com/0122.买卖股票的最佳时机II.html"
+    },
+    {
+     "label": "Article on GitHub",
+     "url": "https://github.com/youngyangyang04/leetcode-master/blob/master/problems/0122.买卖股票的最佳时机II.md"
+    }
+   ]
+  },
+  {
+   "day": 82,
+   "id": "082-lc0055",
+   "phase": "greedy",
+   "source": "LeetCode",
+   "num": 55,
+   "title": "Jump Game",
+   "links": [
+    {
+     "label": "LeetCode 55",
+     "url": "https://leetcode.com/problems/jump-game/"
+    },
+    {
+     "label": "Carl's article",
+     "url": "https://programmercarl.com/0055.跳跃游戏.html"
+    },
+    {
+     "label": "Article on GitHub",
+     "url": "https://github.com/youngyangyang04/leetcode-master/blob/master/problems/0055.跳跃游戏.md"
+    }
+   ]
+  },
+  {
+   "day": 83,
+   "id": "083-lc0045",
+   "phase": "greedy",
+   "source": "LeetCode",
+   "num": 45,
+   "title": "Jump Game II",
+   "links": [
+    {
+     "label": "LeetCode 45",
+     "url": "https://leetcode.com/problems/jump-game-ii/"
+    },
+    {
+     "label": "Carl's article",
+     "url": "https://programmercarl.com/0045.跳跃游戏II.html"
+    },
+    {
+     "label": "Article on GitHub",
+     "url": "https://github.com/youngyangyang04/leetcode-master/blob/master/problems/0045.跳跃游戏II.md"
+    }
+   ]
+  },
+  {
+   "day": 84,
+   "id": "084-lc1005",
+   "phase": "greedy",
+   "source": "LeetCode",
+   "num": 1005,
+   "title": "Maximize Sum of Array After K Negations",
+   "links": [
+    {
+     "label": "LeetCode 1005",
+     "url": "https://leetcode.com/problems/maximize-sum-of-array-after-k-negations/"
+    },
+    {
+     "label": "Carl's article",
+     "url": "https://programmercarl.com/1005.K次取反后最大化的数组和.html"
+    },
+    {
+     "label": "Article on GitHub",
+     "url": "https://github.com/youngyangyang04/leetcode-master/blob/master/problems/1005.K次取反后最大化的数组和.md"
+    }
+   ]
+  },
+  {
+   "day": 85,
+   "id": "085-lc0134",
+   "phase": "greedy",
+   "source": "LeetCode",
+   "num": 134,
+   "title": "Gas Station",
+   "links": [
+    {
+     "label": "LeetCode 134",
+     "url": "https://leetcode.com/problems/gas-station/"
+    },
+    {
+     "label": "Carl's article",
+     "url": "https://programmercarl.com/0134.加油站.html"
+    },
+    {
+     "label": "Article on GitHub",
+     "url": "https://github.com/youngyangyang04/leetcode-master/blob/master/problems/0134.加油站.md"
+    }
+   ]
+  },
+  {
+   "day": 86,
+   "id": "086-lc0135",
+   "phase": "greedy",
+   "source": "LeetCode",
+   "num": 135,
+   "title": "Candy",
+   "links": [
+    {
+     "label": "LeetCode 135",
+     "url": "https://leetcode.com/problems/candy/"
+    },
+    {
+     "label": "Carl's article",
+     "url": "https://programmercarl.com/0135.分发糖果.html"
+    },
+    {
+     "label": "Article on GitHub",
+     "url": "https://github.com/youngyangyang04/leetcode-master/blob/master/problems/0135.分发糖果.md"
+    }
+   ]
+  },
+  {
+   "day": 87,
+   "id": "087-lc0860",
+   "phase": "greedy",
+   "source": "LeetCode",
+   "num": 860,
+   "title": "Lemonade Change",
+   "links": [
+    {
+     "label": "LeetCode 860",
+     "url": "https://leetcode.com/problems/lemonade-change/"
+    },
+    {
+     "label": "Carl's article",
+     "url": "https://programmercarl.com/0860.柠檬水找零.html"
+    },
+    {
+     "label": "Article on GitHub",
+     "url": "https://github.com/youngyangyang04/leetcode-master/blob/master/problems/0860.柠檬水找零.md"
+    }
+   ]
+  },
+  {
+   "day": 88,
+   "id": "088-lc0406",
+   "phase": "greedy",
+   "source": "LeetCode",
+   "num": 406,
+   "title": "Queue Reconstruction by Height",
+   "links": [
+    {
+     "label": "LeetCode 406",
+     "url": "https://leetcode.com/problems/queue-reconstruction-by-height/"
+    },
+    {
+     "label": "Carl's article",
+     "url": "https://programmercarl.com/0406.根据身高重建队列.html"
+    },
+    {
+     "label": "Article on GitHub",
+     "url": "https://github.com/youngyangyang04/leetcode-master/blob/master/problems/0406.根据身高重建队列.md"
+    }
+   ]
+  },
+  {
+   "day": 89,
+   "id": "089-lc0452",
+   "phase": "greedy",
+   "source": "LeetCode",
+   "num": 452,
+   "title": "Minimum Number of Arrows to Burst Balloons",
+   "links": [
+    {
+     "label": "LeetCode 452",
+     "url": "https://leetcode.com/problems/minimum-number-of-arrows-to-burst-balloons/"
+    },
+    {
+     "label": "Carl's article",
+     "url": "https://programmercarl.com/0452.用最少数量的箭引爆气球.html"
+    },
+    {
+     "label": "Article on GitHub",
+     "url": "https://github.com/youngyangyang04/leetcode-master/blob/master/problems/0452.用最少数量的箭引爆气球.md"
+    }
+   ]
+  },
+  {
+   "day": 90,
+   "id": "090-lc0435",
+   "phase": "greedy",
+   "source": "LeetCode",
+   "num": 435,
+   "title": "Non-overlapping Intervals",
+   "links": [
+    {
+     "label": "LeetCode 435",
+     "url": "https://leetcode.com/problems/non-overlapping-intervals/"
+    },
+    {
+     "label": "Carl's article",
+     "url": "https://programmercarl.com/0435.无重叠区间.html"
+    },
+    {
+     "label": "Article on GitHub",
+     "url": "https://github.com/youngyangyang04/leetcode-master/blob/master/problems/0435.无重叠区间.md"
+    }
+   ]
+  },
+  {
+   "day": 91,
+   "id": "091-lc0763",
+   "phase": "greedy",
+   "source": "LeetCode",
+   "num": 763,
+   "title": "Partition Labels",
+   "links": [
+    {
+     "label": "LeetCode 763",
+     "url": "https://leetcode.com/problems/partition-labels/"
+    },
+    {
+     "label": "Carl's article",
+     "url": "https://programmercarl.com/0763.划分字母区间.html"
+    },
+    {
+     "label": "Article on GitHub",
+     "url": "https://github.com/youngyangyang04/leetcode-master/blob/master/problems/0763.划分字母区间.md"
+    }
+   ]
+  },
+  {
+   "day": 92,
+   "id": "092-lc0056",
+   "phase": "greedy",
+   "source": "LeetCode",
+   "num": 56,
+   "title": "Merge Intervals",
+   "links": [
+    {
+     "label": "LeetCode 56",
+     "url": "https://leetcode.com/problems/merge-intervals/"
+    },
+    {
+     "label": "Carl's article",
+     "url": "https://programmercarl.com/0056.合并区间.html"
+    },
+    {
+     "label": "Article on GitHub",
+     "url": "https://github.com/youngyangyang04/leetcode-master/blob/master/problems/0056.合并区间.md"
+    }
+   ]
+  },
+  {
+   "day": 93,
+   "id": "093-lc0738",
+   "phase": "greedy",
+   "source": "LeetCode",
+   "num": 738,
+   "title": "Monotone Increasing Digits",
+   "links": [
+    {
+     "label": "LeetCode 738",
+     "url": "https://leetcode.com/problems/monotone-increasing-digits/"
+    },
+    {
+     "label": "Carl's article",
+     "url": "https://programmercarl.com/0738.单调递增的数字.html"
+    },
+    {
+     "label": "Article on GitHub",
+     "url": "https://github.com/youngyangyang04/leetcode-master/blob/master/problems/0738.单调递增的数字.md"
+    }
+   ]
+  },
+  {
+   "day": 94,
+   "id": "094-lc0968",
+   "phase": "greedy",
+   "source": "LeetCode",
+   "num": 968,
+   "title": "Binary Tree Cameras",
+   "links": [
+    {
+     "label": "LeetCode 968",
+     "url": "https://leetcode.com/problems/binary-tree-cameras/"
+    },
+    {
+     "label": "Carl's article",
+     "url": "https://programmercarl.com/0968.监控二叉树.html"
+    },
+    {
+     "label": "Article on GitHub",
+     "url": "https://github.com/youngyangyang04/leetcode-master/blob/master/problems/0968.监控二叉树.md"
+    }
+   ]
+  },
+  {
+   "day": 95,
+   "id": "095-lc0509",
+   "phase": "dp",
+   "source": "LeetCode",
+   "num": 509,
+   "title": "Fibonacci Number",
+   "links": [
+    {
+     "label": "LeetCode 509",
+     "url": "https://leetcode.com/problems/fibonacci-number/"
+    },
+    {
+     "label": "Carl's article",
+     "url": "https://programmercarl.com/0509.斐波那契数.html"
+    },
+    {
+     "label": "Article on GitHub",
+     "url": "https://github.com/youngyangyang04/leetcode-master/blob/master/problems/0509.斐波那契数.md"
+    }
+   ]
+  },
+  {
+   "day": 96,
+   "id": "096-lc0070",
+   "phase": "dp",
+   "source": "LeetCode",
+   "num": 70,
+   "title": "Climbing Stairs",
+   "links": [
+    {
+     "label": "LeetCode 70",
+     "url": "https://leetcode.com/problems/climbing-stairs/"
+    },
+    {
+     "label": "Carl's article",
+     "url": "https://programmercarl.com/0070.爬楼梯.html"
+    },
+    {
+     "label": "Article on GitHub",
+     "url": "https://github.com/youngyangyang04/leetcode-master/blob/master/problems/0070.爬楼梯.md"
+    }
+   ]
+  },
+  {
+   "day": 97,
+   "id": "097-lc0746",
+   "phase": "dp",
+   "source": "LeetCode",
+   "num": 746,
+   "title": "Min Cost Climbing Stairs",
+   "links": [
+    {
+     "label": "LeetCode 746",
+     "url": "https://leetcode.com/problems/min-cost-climbing-stairs/"
+    },
+    {
+     "label": "Carl's article",
+     "url": "https://programmercarl.com/0746.使用最小花费爬楼梯.html"
+    },
+    {
+     "label": "Article on GitHub",
+     "url": "https://github.com/youngyangyang04/leetcode-master/blob/master/problems/0746.使用最小花费爬楼梯.md"
+    }
+   ]
+  },
+  {
+   "day": 98,
+   "id": "098-lc0062",
+   "phase": "dp",
+   "source": "LeetCode",
+   "num": 62,
+   "title": "Unique Paths",
+   "links": [
+    {
+     "label": "LeetCode 62",
+     "url": "https://leetcode.com/problems/unique-paths/"
+    },
+    {
+     "label": "Carl's article",
+     "url": "https://programmercarl.com/0062.不同路径.html"
+    },
+    {
+     "label": "Article on GitHub",
+     "url": "https://github.com/youngyangyang04/leetcode-master/blob/master/problems/0062.不同路径.md"
+    }
+   ]
+  },
+  {
+   "day": 99,
+   "id": "099-lc0063",
+   "phase": "dp",
+   "source": "LeetCode",
+   "num": 63,
+   "title": "Unique Paths II",
+   "links": [
+    {
+     "label": "LeetCode 63",
+     "url": "https://leetcode.com/problems/unique-paths-ii/"
+    },
+    {
+     "label": "Carl's article",
+     "url": "https://programmercarl.com/0063.不同路径II.html"
+    },
+    {
+     "label": "Article on GitHub",
+     "url": "https://github.com/youngyangyang04/leetcode-master/blob/master/problems/0063.不同路径II.md"
+    }
+   ]
+  },
+  {
+   "day": 100,
+   "id": "100-lc0343",
+   "phase": "dp",
+   "source": "LeetCode",
+   "num": 343,
+   "title": "Integer Break",
+   "links": [
+    {
+     "label": "LeetCode 343",
+     "url": "https://leetcode.com/problems/integer-break/"
+    },
+    {
+     "label": "Carl's article",
+     "url": "https://programmercarl.com/0343.整数拆分.html"
+    },
+    {
+     "label": "Article on GitHub",
+     "url": "https://github.com/youngyangyang04/leetcode-master/blob/master/problems/0343.整数拆分.md"
+    }
+   ]
+  },
+  {
+   "day": 101,
+   "id": "101-lc0096",
+   "phase": "dp",
+   "source": "LeetCode",
+   "num": 96,
+   "title": "Unique Binary Search Trees",
+   "links": [
+    {
+     "label": "LeetCode 96",
+     "url": "https://leetcode.com/problems/unique-binary-search-trees/"
+    },
+    {
+     "label": "Carl's article",
+     "url": "https://programmercarl.com/0096.不同的二叉搜索树.html"
+    },
+    {
+     "label": "Article on GitHub",
+     "url": "https://github.com/youngyangyang04/leetcode-master/blob/master/problems/0096.不同的二叉搜索树.md"
+    }
+   ]
+  },
+  {
+   "day": 102,
+   "id": "102-km0046",
+   "phase": "dp",
+   "source": "Kamacoder",
+   "num": 46,
+   "title": "0/1 Knapsack Basics (Research Materials)",
+   "links": [
+    {
+     "label": "Carl's article",
+     "url": "https://programmercarl.com/背包理论基础01背包-1.html"
+    },
+    {
+     "label": "Article on GitHub",
+     "url": "https://github.com/youngyangyang04/leetcode-master/blob/master/problems/背包理论基础01背包-1.md"
+    }
+   ]
+  },
+  {
+   "day": 103,
+   "id": "103-lc0416",
+   "phase": "dp",
+   "source": "LeetCode",
+   "num": 416,
+   "title": "Partition Equal Subset Sum",
+   "links": [
+    {
+     "label": "LeetCode 416",
+     "url": "https://leetcode.com/problems/partition-equal-subset-sum/"
+    },
+    {
+     "label": "Carl's article",
+     "url": "https://programmercarl.com/0416.分割等和子集.html"
+    },
+    {
+     "label": "Article on GitHub",
+     "url": "https://github.com/youngyangyang04/leetcode-master/blob/master/problems/0416.分割等和子集.md"
+    }
+   ]
+  },
+  {
+   "day": 104,
+   "id": "104-lc1049",
+   "phase": "dp",
+   "source": "LeetCode",
+   "num": 1049,
+   "title": "Last Stone Weight II",
+   "links": [
+    {
+     "label": "LeetCode 1049",
+     "url": "https://leetcode.com/problems/last-stone-weight-ii/"
+    },
+    {
+     "label": "Carl's article",
+     "url": "https://programmercarl.com/1049.最后一块石头的重量II.html"
+    },
+    {
+     "label": "Article on GitHub",
+     "url": "https://github.com/youngyangyang04/leetcode-master/blob/master/problems/1049.最后一块石头的重量II.md"
+    }
+   ]
+  },
+  {
+   "day": 105,
+   "id": "105-lc0494",
+   "phase": "dp",
+   "source": "LeetCode",
+   "num": 494,
+   "title": "Target Sum",
+   "links": [
+    {
+     "label": "LeetCode 494",
+     "url": "https://leetcode.com/problems/target-sum/"
+    },
+    {
+     "label": "Carl's article",
+     "url": "https://programmercarl.com/0494.目标和.html"
+    },
+    {
+     "label": "Article on GitHub",
+     "url": "https://github.com/youngyangyang04/leetcode-master/blob/master/problems/0494.目标和.md"
+    }
+   ]
+  },
+  {
+   "day": 106,
+   "id": "106-lc0474",
+   "phase": "dp",
+   "source": "LeetCode",
+   "num": 474,
+   "title": "Ones and Zeroes",
+   "links": [
+    {
+     "label": "LeetCode 474",
+     "url": "https://leetcode.com/problems/ones-and-zeroes/"
+    },
+    {
+     "label": "Carl's article",
+     "url": "https://programmercarl.com/0474.一和零.html"
+    },
+    {
+     "label": "Article on GitHub",
+     "url": "https://github.com/youngyangyang04/leetcode-master/blob/master/problems/0474.一和零.md"
+    }
+   ]
+  },
+  {
+   "day": 107,
+   "id": "107-km0052",
+   "phase": "dp",
+   "source": "Kamacoder",
+   "num": 52,
+   "title": "Unbounded Knapsack Basics (Research Materials)",
+   "links": [
+    {
+     "label": "Carl's article",
+     "url": "https://programmercarl.com/背包问题理论基础完全背包.html"
+    },
+    {
+     "label": "Article on GitHub",
+     "url": "https://github.com/youngyangyang04/leetcode-master/blob/master/problems/背包问题理论基础完全背包.md"
+    }
+   ]
+  },
+  {
+   "day": 108,
+   "id": "108-lc0518",
+   "phase": "dp",
+   "source": "LeetCode",
+   "num": 518,
+   "title": "Coin Change II",
+   "links": [
+    {
+     "label": "LeetCode 518",
+     "url": "https://leetcode.com/problems/coin-change-ii/"
+    },
+    {
+     "label": "Carl's article",
+     "url": "https://programmercarl.com/0518.零钱兑换II.html"
+    },
+    {
+     "label": "Article on GitHub",
+     "url": "https://github.com/youngyangyang04/leetcode-master/blob/master/problems/0518.零钱兑换II.md"
+    }
+   ]
+  },
+  {
+   "day": 109,
+   "id": "109-lc0377",
+   "phase": "dp",
+   "source": "LeetCode",
+   "num": 377,
+   "title": "Combination Sum IV",
+   "links": [
+    {
+     "label": "LeetCode 377",
+     "url": "https://leetcode.com/problems/combination-sum-iv/"
+    },
+    {
+     "label": "Carl's article",
+     "url": "https://programmercarl.com/0377.组合总和Ⅳ.html"
+    },
+    {
+     "label": "Article on GitHub",
+     "url": "https://github.com/youngyangyang04/leetcode-master/blob/master/problems/0377.组合总和Ⅳ.md"
+    }
+   ]
+  },
+  {
+   "day": 110,
+   "id": "110-km0057",
+   "phase": "dp",
+   "source": "Kamacoder",
+   "num": 57,
+   "title": "Climbing Stairs (Unbounded Knapsack Version)",
+   "links": [
+    {
+     "label": "Carl's article",
+     "url": "https://programmercarl.com/0070.爬楼梯完全背包版本.html"
+    },
+    {
+     "label": "Article on GitHub",
+     "url": "https://github.com/youngyangyang04/leetcode-master/blob/master/problems/0070.爬楼梯完全背包版本.md"
+    }
+   ]
+  },
+  {
+   "day": 111,
+   "id": "111-lc0322",
+   "phase": "dp",
+   "source": "LeetCode",
+   "num": 322,
+   "title": "Coin Change",
+   "links": [
+    {
+     "label": "LeetCode 322",
+     "url": "https://leetcode.com/problems/coin-change/"
+    },
+    {
+     "label": "Carl's article",
+     "url": "https://programmercarl.com/0322.零钱兑换.html"
+    },
+    {
+     "label": "Article on GitHub",
+     "url": "https://github.com/youngyangyang04/leetcode-master/blob/master/problems/0322.零钱兑换.md"
+    }
+   ]
+  },
+  {
+   "day": 112,
+   "id": "112-lc0279",
+   "phase": "dp",
+   "source": "LeetCode",
+   "num": 279,
+   "title": "Perfect Squares",
+   "links": [
+    {
+     "label": "LeetCode 279",
+     "url": "https://leetcode.com/problems/perfect-squares/"
+    },
+    {
+     "label": "Carl's article",
+     "url": "https://programmercarl.com/0279.完全平方数.html"
+    },
+    {
+     "label": "Article on GitHub",
+     "url": "https://github.com/youngyangyang04/leetcode-master/blob/master/problems/0279.完全平方数.md"
+    }
+   ]
+  },
+  {
+   "day": 113,
+   "id": "113-lc0139",
+   "phase": "dp",
+   "source": "LeetCode",
+   "num": 139,
+   "title": "Word Break",
+   "links": [
+    {
+     "label": "LeetCode 139",
+     "url": "https://leetcode.com/problems/word-break/"
+    },
+    {
+     "label": "Carl's article",
+     "url": "https://programmercarl.com/0139.单词拆分.html"
+    },
+    {
+     "label": "Article on GitHub",
+     "url": "https://github.com/youngyangyang04/leetcode-master/blob/master/problems/0139.单词拆分.md"
+    }
+   ]
+  },
+  {
+   "day": 114,
+   "id": "114-lc0198",
+   "phase": "dp",
+   "source": "LeetCode",
+   "num": 198,
+   "title": "House Robber",
+   "links": [
+    {
+     "label": "LeetCode 198",
+     "url": "https://leetcode.com/problems/house-robber/"
+    },
+    {
+     "label": "Carl's article",
+     "url": "https://programmercarl.com/0198.打家劫舍.html"
+    },
+    {
+     "label": "Article on GitHub",
+     "url": "https://github.com/youngyangyang04/leetcode-master/blob/master/problems/0198.打家劫舍.md"
+    }
+   ]
+  },
+  {
+   "day": 115,
+   "id": "115-lc0213",
+   "phase": "dp",
+   "source": "LeetCode",
+   "num": 213,
+   "title": "House Robber II",
+   "links": [
+    {
+     "label": "LeetCode 213",
+     "url": "https://leetcode.com/problems/house-robber-ii/"
+    },
+    {
+     "label": "Carl's article",
+     "url": "https://programmercarl.com/0213.打家劫舍II.html"
+    },
+    {
+     "label": "Article on GitHub",
+     "url": "https://github.com/youngyangyang04/leetcode-master/blob/master/problems/0213.打家劫舍II.md"
+    }
+   ]
+  },
+  {
+   "day": 116,
+   "id": "116-lc0337",
+   "phase": "dp",
+   "source": "LeetCode",
+   "num": 337,
+   "title": "House Robber III",
+   "links": [
+    {
+     "label": "LeetCode 337",
+     "url": "https://leetcode.com/problems/house-robber-iii/"
+    },
+    {
+     "label": "Carl's article",
+     "url": "https://programmercarl.com/0337.打家劫舍III.html"
+    },
+    {
+     "label": "Article on GitHub",
+     "url": "https://github.com/youngyangyang04/leetcode-master/blob/master/problems/0337.打家劫舍III.md"
+    }
+   ]
+  },
+  {
+   "day": 117,
+   "id": "117-lc0121",
+   "phase": "dp",
+   "source": "LeetCode",
+   "num": 121,
+   "title": "Best Time to Buy and Sell Stock",
+   "links": [
+    {
+     "label": "LeetCode 121",
+     "url": "https://leetcode.com/problems/best-time-to-buy-and-sell-stock/"
+    },
+    {
+     "label": "Carl's article",
+     "url": "https://programmercarl.com/0121.买卖股票的最佳时机.html"
+    },
+    {
+     "label": "Article on GitHub",
+     "url": "https://github.com/youngyangyang04/leetcode-master/blob/master/problems/0121.买卖股票的最佳时机.md"
+    }
+   ]
+  },
+  {
+   "day": 118,
+   "id": "118-lc0122",
+   "phase": "dp",
+   "source": "LeetCode",
+   "num": 122,
+   "title": "Best Time to Buy and Sell Stock II (DP)",
+   "links": [
+    {
+     "label": "LeetCode 122",
+     "url": "https://leetcode.com/problems/best-time-to-buy-and-sell-stock-ii/"
+    },
+    {
+     "label": "Carl's article",
+     "url": "https://programmercarl.com/0122.买卖股票的最佳时机II（动态规划）.html"
+    },
+    {
+     "label": "Article on GitHub",
+     "url": "https://github.com/youngyangyang04/leetcode-master/blob/master/problems/0122.买卖股票的最佳时机II（动态规划）.md"
+    }
+   ]
+  },
+  {
+   "day": 119,
+   "id": "119-lc0123",
+   "phase": "dp",
+   "source": "LeetCode",
+   "num": 123,
+   "title": "Best Time to Buy and Sell Stock III",
+   "links": [
+    {
+     "label": "LeetCode 123",
+     "url": "https://leetcode.com/problems/best-time-to-buy-and-sell-stock-iii/"
+    },
+    {
+     "label": "Carl's article",
+     "url": "https://programmercarl.com/0123.买卖股票的最佳时机III.html"
+    },
+    {
+     "label": "Article on GitHub",
+     "url": "https://github.com/youngyangyang04/leetcode-master/blob/master/problems/0123.买卖股票的最佳时机III.md"
+    }
+   ]
+  },
+  {
+   "day": 120,
+   "id": "120-lc0188",
+   "phase": "dp",
+   "source": "LeetCode",
+   "num": 188,
+   "title": "Best Time to Buy and Sell Stock IV",
+   "links": [
+    {
+     "label": "LeetCode 188",
+     "url": "https://leetcode.com/problems/best-time-to-buy-and-sell-stock-iv/"
+    },
+    {
+     "label": "Carl's article",
+     "url": "https://programmercarl.com/0188.买卖股票的最佳时机IV.html"
+    },
+    {
+     "label": "Article on GitHub",
+     "url": "https://github.com/youngyangyang04/leetcode-master/blob/master/problems/0188.买卖股票的最佳时机IV.md"
+    }
+   ]
+  },
+  {
+   "day": 121,
+   "id": "121-lc0309",
+   "phase": "dp",
+   "source": "LeetCode",
+   "num": 309,
+   "title": "Best Time to Buy and Sell Stock with Cooldown",
+   "links": [
+    {
+     "label": "LeetCode 309",
+     "url": "https://leetcode.com/problems/best-time-to-buy-and-sell-stock-with-cooldown/"
+    },
+    {
+     "label": "Carl's article",
+     "url": "https://programmercarl.com/0309.最佳买卖股票时机含冷冻期.html"
+    },
+    {
+     "label": "Article on GitHub",
+     "url": "https://github.com/youngyangyang04/leetcode-master/blob/master/problems/0309.最佳买卖股票时机含冷冻期.md"
+    }
+   ]
+  },
+  {
+   "day": 122,
+   "id": "122-lc0714",
+   "phase": "dp",
+   "source": "LeetCode",
+   "num": 714,
+   "title": "Best Time to Buy and Sell Stock with Transaction Fee (DP)",
+   "links": [
+    {
+     "label": "LeetCode 714",
+     "url": "https://leetcode.com/problems/best-time-to-buy-and-sell-stock-with-transaction-fee/"
+    },
+    {
+     "label": "Carl's article",
+     "url": "https://programmercarl.com/0714.买卖股票的最佳时机含手续费（动态规划）.html"
+    },
+    {
+     "label": "Article on GitHub",
+     "url": "https://github.com/youngyangyang04/leetcode-master/blob/master/problems/0714.买卖股票的最佳时机含手续费（动态规划）.md"
+    }
+   ]
+  },
+  {
+   "day": 123,
+   "id": "123-lc0300",
+   "phase": "dp",
+   "source": "LeetCode",
+   "num": 300,
+   "title": "Longest Increasing Subsequence",
+   "links": [
+    {
+     "label": "LeetCode 300",
+     "url": "https://leetcode.com/problems/longest-increasing-subsequence/"
+    },
+    {
+     "label": "Carl's article",
+     "url": "https://programmercarl.com/0300.最长上升子序列.html"
+    },
+    {
+     "label": "Article on GitHub",
+     "url": "https://github.com/youngyangyang04/leetcode-master/blob/master/problems/0300.最长上升子序列.md"
+    }
+   ]
+  },
+  {
+   "day": 124,
+   "id": "124-lc0674",
+   "phase": "dp",
+   "source": "LeetCode",
+   "num": 674,
+   "title": "Longest Continuous Increasing Subsequence",
+   "links": [
+    {
+     "label": "LeetCode 674",
+     "url": "https://leetcode.com/problems/longest-continuous-increasing-subsequence/"
+    },
+    {
+     "label": "Carl's article",
+     "url": "https://programmercarl.com/0674.最长连续递增序列.html"
+    },
+    {
+     "label": "Article on GitHub",
+     "url": "https://github.com/youngyangyang04/leetcode-master/blob/master/problems/0674.最长连续递增序列.md"
+    }
+   ]
+  },
+  {
+   "day": 125,
+   "id": "125-lc0718",
+   "phase": "dp",
+   "source": "LeetCode",
+   "num": 718,
+   "title": "Maximum Length of Repeated Subarray",
+   "links": [
+    {
+     "label": "LeetCode 718",
+     "url": "https://leetcode.com/problems/maximum-length-of-repeated-subarray/"
+    },
+    {
+     "label": "Carl's article",
+     "url": "https://programmercarl.com/0718.最长重复子数组.html"
+    },
+    {
+     "label": "Article on GitHub",
+     "url": "https://github.com/youngyangyang04/leetcode-master/blob/master/problems/0718.最长重复子数组.md"
+    }
+   ]
+  },
+  {
+   "day": 126,
+   "id": "126-lc1143",
+   "phase": "dp",
+   "source": "LeetCode",
+   "num": 1143,
+   "title": "Longest Common Subsequence",
+   "links": [
+    {
+     "label": "LeetCode 1143",
+     "url": "https://leetcode.com/problems/longest-common-subsequence/"
+    },
+    {
+     "label": "Carl's article",
+     "url": "https://programmercarl.com/1143.最长公共子序列.html"
+    },
+    {
+     "label": "Article on GitHub",
+     "url": "https://github.com/youngyangyang04/leetcode-master/blob/master/problems/1143.最长公共子序列.md"
+    }
+   ]
+  },
+  {
+   "day": 127,
+   "id": "127-lc1035",
+   "phase": "dp",
+   "source": "LeetCode",
+   "num": 1035,
+   "title": "Uncrossed Lines",
+   "links": [
+    {
+     "label": "LeetCode 1035",
+     "url": "https://leetcode.com/problems/uncrossed-lines/"
+    },
+    {
+     "label": "Carl's article",
+     "url": "https://programmercarl.com/1035.不相交的线.html"
+    },
+    {
+     "label": "Article on GitHub",
+     "url": "https://github.com/youngyangyang04/leetcode-master/blob/master/problems/1035.不相交的线.md"
+    }
+   ]
+  },
+  {
+   "day": 128,
+   "id": "128-lc0053",
+   "phase": "dp",
+   "source": "LeetCode",
+   "num": 53,
+   "title": "Maximum Subarray (DP)",
+   "links": [
+    {
+     "label": "LeetCode 53",
+     "url": "https://leetcode.com/problems/maximum-subarray/"
+    },
+    {
+     "label": "Carl's article",
+     "url": "https://programmercarl.com/0053.最大子序和（动态规划）.html"
+    },
+    {
+     "label": "Article on GitHub",
+     "url": "https://github.com/youngyangyang04/leetcode-master/blob/master/problems/0053.最大子序和（动态规划）.md"
+    }
+   ]
+  },
+  {
+   "day": 129,
+   "id": "129-lc0392",
+   "phase": "dp",
+   "source": "LeetCode",
+   "num": 392,
+   "title": "Is Subsequence",
+   "links": [
+    {
+     "label": "LeetCode 392",
+     "url": "https://leetcode.com/problems/is-subsequence/"
+    },
+    {
+     "label": "Carl's article",
+     "url": "https://programmercarl.com/0392.判断子序列.html"
+    },
+    {
+     "label": "Article on GitHub",
+     "url": "https://github.com/youngyangyang04/leetcode-master/blob/master/problems/0392.判断子序列.md"
+    }
+   ]
+  },
+  {
+   "day": 130,
+   "id": "130-lc0115",
+   "phase": "dp",
+   "source": "LeetCode",
+   "num": 115,
+   "title": "Distinct Subsequences",
+   "links": [
+    {
+     "label": "LeetCode 115",
+     "url": "https://leetcode.com/problems/distinct-subsequences/"
+    },
+    {
+     "label": "Carl's article",
+     "url": "https://programmercarl.com/0115.不同的子序列.html"
+    },
+    {
+     "label": "Article on GitHub",
+     "url": "https://github.com/youngyangyang04/leetcode-master/blob/master/problems/0115.不同的子序列.md"
+    }
+   ]
+  },
+  {
+   "day": 131,
+   "id": "131-lc0583",
+   "phase": "dp",
+   "source": "LeetCode",
+   "num": 583,
+   "title": "Delete Operation for Two Strings",
+   "links": [
+    {
+     "label": "LeetCode 583",
+     "url": "https://leetcode.com/problems/delete-operation-for-two-strings/"
+    },
+    {
+     "label": "Carl's article",
+     "url": "https://programmercarl.com/0583.两个字符串的删除操作.html"
+    },
+    {
+     "label": "Article on GitHub",
+     "url": "https://github.com/youngyangyang04/leetcode-master/blob/master/problems/0583.两个字符串的删除操作.md"
+    }
+   ]
+  },
+  {
+   "day": 132,
+   "id": "132-lc0072",
+   "phase": "dp",
+   "source": "LeetCode",
+   "num": 72,
+   "title": "Edit Distance",
+   "links": [
+    {
+     "label": "LeetCode 72",
+     "url": "https://leetcode.com/problems/edit-distance/"
+    },
+    {
+     "label": "Carl's article",
+     "url": "https://programmercarl.com/0072.编辑距离.html"
+    },
+    {
+     "label": "Article on GitHub",
+     "url": "https://github.com/youngyangyang04/leetcode-master/blob/master/problems/0072.编辑距离.md"
+    }
+   ]
+  },
+  {
+   "day": 133,
+   "id": "133-lc0647",
+   "phase": "dp",
+   "source": "LeetCode",
+   "num": 647,
+   "title": "Palindromic Substrings",
+   "links": [
+    {
+     "label": "LeetCode 647",
+     "url": "https://leetcode.com/problems/palindromic-substrings/"
+    },
+    {
+     "label": "Carl's article",
+     "url": "https://programmercarl.com/0647.回文子串.html"
+    },
+    {
+     "label": "Article on GitHub",
+     "url": "https://github.com/youngyangyang04/leetcode-master/blob/master/problems/0647.回文子串.md"
+    }
+   ]
+  },
+  {
+   "day": 134,
+   "id": "134-lc0516",
+   "phase": "dp",
+   "source": "LeetCode",
+   "num": 516,
+   "title": "Longest Palindromic Subsequence",
+   "links": [
+    {
+     "label": "LeetCode 516",
+     "url": "https://leetcode.com/problems/longest-palindromic-subsequence/"
+    },
+    {
+     "label": "Carl's article",
+     "url": "https://programmercarl.com/0516.最长回文子序列.html"
+    },
+    {
+     "label": "Article on GitHub",
+     "url": "https://github.com/youngyangyang04/leetcode-master/blob/master/problems/0516.最长回文子序列.md"
+    }
+   ]
+  },
+  {
+   "day": 135,
+   "id": "135-lc0739",
+   "phase": "monostack",
+   "source": "LeetCode",
+   "num": 739,
+   "title": "Daily Temperatures",
+   "links": [
+    {
+     "label": "LeetCode 739",
+     "url": "https://leetcode.com/problems/daily-temperatures/"
+    },
+    {
+     "label": "Carl's article",
+     "url": "https://programmercarl.com/0739.每日温度.html"
+    },
+    {
+     "label": "Article on GitHub",
+     "url": "https://github.com/youngyangyang04/leetcode-master/blob/master/problems/0739.每日温度.md"
+    }
+   ]
+  },
+  {
+   "day": 136,
+   "id": "136-lc0496",
+   "phase": "monostack",
+   "source": "LeetCode",
+   "num": 496,
+   "title": "Next Greater Element I",
+   "links": [
+    {
+     "label": "LeetCode 496",
+     "url": "https://leetcode.com/problems/next-greater-element-i/"
+    },
+    {
+     "label": "Carl's article",
+     "url": "https://programmercarl.com/0496.下一个更大元素I.html"
+    },
+    {
+     "label": "Article on GitHub",
+     "url": "https://github.com/youngyangyang04/leetcode-master/blob/master/problems/0496.下一个更大元素I.md"
+    }
+   ]
+  },
+  {
+   "day": 137,
+   "id": "137-lc0503",
+   "phase": "monostack",
+   "source": "LeetCode",
+   "num": 503,
+   "title": "Next Greater Element II",
+   "links": [
+    {
+     "label": "LeetCode 503",
+     "url": "https://leetcode.com/problems/next-greater-element-ii/"
+    },
+    {
+     "label": "Carl's article",
+     "url": "https://programmercarl.com/0503.下一个更大元素II.html"
+    },
+    {
+     "label": "Article on GitHub",
+     "url": "https://github.com/youngyangyang04/leetcode-master/blob/master/problems/0503.下一个更大元素II.md"
+    }
+   ]
+  },
+  {
+   "day": 138,
+   "id": "138-lc0042",
+   "phase": "monostack",
+   "source": "LeetCode",
+   "num": 42,
+   "title": "Trapping Rain Water",
+   "links": [
+    {
+     "label": "LeetCode 42",
+     "url": "https://leetcode.com/problems/trapping-rain-water/"
+    },
+    {
+     "label": "Carl's article",
+     "url": "https://programmercarl.com/0042.接雨水.html"
+    },
+    {
+     "label": "Article on GitHub",
+     "url": "https://github.com/youngyangyang04/leetcode-master/blob/master/problems/0042.接雨水.md"
+    }
+   ]
+  },
+  {
+   "day": 139,
+   "id": "139-lc0084",
+   "phase": "monostack",
+   "source": "LeetCode",
+   "num": 84,
+   "title": "Largest Rectangle in Histogram",
+   "links": [
+    {
+     "label": "LeetCode 84",
+     "url": "https://leetcode.com/problems/largest-rectangle-in-histogram/"
+    },
+    {
+     "label": "Carl's article",
+     "url": "https://programmercarl.com/0084.柱状图中最大的矩形.html"
+    },
+    {
+     "label": "Article on GitHub",
+     "url": "https://github.com/youngyangyang04/leetcode-master/blob/master/problems/0084.柱状图中最大的矩形.md"
+    }
+   ]
+  },
+  {
+   "day": 140,
+   "id": "140-km0098",
+   "phase": "graph",
+   "source": "Kamacoder",
+   "num": 98,
+   "title": "All Reachable Paths",
+   "links": [
+    {
+     "label": "Carl's article",
+     "url": "https://programmercarl.com/kamacoder/0098.所有可达路径.html"
+    },
+    {
+     "label": "Article on GitHub",
+     "url": "https://github.com/youngyangyang04/leetcode-master/blob/master/problems/kamacoder/0098.所有可达路径.md"
+    }
+   ]
+  },
+  {
+   "day": 141,
+   "id": "141-km0099",
+   "phase": "graph",
+   "source": "Kamacoder",
+   "num": 99,
+   "title": "Number of Islands (DFS)",
+   "links": [
+    {
+     "label": "Carl's article",
+     "url": "https://programmercarl.com/kamacoder/0099.岛屿的数量深搜.html"
+    },
+    {
+     "label": "Article on GitHub",
+     "url": "https://github.com/youngyangyang04/leetcode-master/blob/master/problems/kamacoder/0099.岛屿的数量深搜.md"
+    }
+   ]
+  },
+  {
+   "day": 142,
+   "id": "142-km0099",
+   "phase": "graph",
+   "source": "Kamacoder",
+   "num": 99,
+   "title": "Number of Islands (BFS)",
+   "links": [
+    {
+     "label": "Carl's article",
+     "url": "https://programmercarl.com/kamacoder/0099.岛屿的数量广搜.html"
+    },
+    {
+     "label": "Article on GitHub",
+     "url": "https://github.com/youngyangyang04/leetcode-master/blob/master/problems/kamacoder/0099.岛屿的数量广搜.md"
+    }
+   ]
+  },
+  {
+   "day": 143,
+   "id": "143-km0100",
+   "phase": "graph",
+   "source": "Kamacoder",
+   "num": 100,
+   "title": "Max Area of Island",
+   "links": [
+    {
+     "label": "Carl's article",
+     "url": "https://programmercarl.com/kamacoder/0100.岛屿的最大面积.html"
+    },
+    {
+     "label": "Article on GitHub",
+     "url": "https://github.com/youngyangyang04/leetcode-master/blob/master/problems/kamacoder/0100.岛屿的最大面积.md"
+    }
+   ]
+  },
+  {
+   "day": 144,
+   "id": "144-km0101",
+   "phase": "graph",
+   "source": "Kamacoder",
+   "num": 101,
+   "title": "Total Area of Enclosed Islands",
+   "links": [
+    {
+     "label": "Carl's article",
+     "url": "https://programmercarl.com/kamacoder/0101.孤岛的总面积.html"
+    },
+    {
+     "label": "Article on GitHub",
+     "url": "https://github.com/youngyangyang04/leetcode-master/blob/master/problems/kamacoder/0101.孤岛的总面积.md"
+    }
+   ]
+  },
+  {
+   "day": 145,
+   "id": "145-km0102",
+   "phase": "graph",
+   "source": "Kamacoder",
+   "num": 102,
+   "title": "Sink Enclosed Islands",
+   "links": [
+    {
+     "label": "Carl's article",
+     "url": "https://programmercarl.com/kamacoder/0102.沉没孤岛.html"
+    },
+    {
+     "label": "Article on GitHub",
+     "url": "https://github.com/youngyangyang04/leetcode-master/blob/master/problems/kamacoder/0102.沉没孤岛.md"
+    }
+   ]
+  },
+  {
+   "day": 146,
+   "id": "146-km0103",
+   "phase": "graph",
+   "source": "Kamacoder",
+   "num": 103,
+   "title": "Water Flow",
+   "links": [
+    {
+     "label": "Carl's article",
+     "url": "https://programmercarl.com/kamacoder/0103.水流问题.html"
+    },
+    {
+     "label": "Article on GitHub",
+     "url": "https://github.com/youngyangyang04/leetcode-master/blob/master/problems/kamacoder/0103.水流问题.md"
+    }
+   ]
+  },
+  {
+   "day": 147,
+   "id": "147-km0104",
+   "phase": "graph",
+   "source": "Kamacoder",
+   "num": 104,
+   "title": "Making a Large Island",
+   "links": [
+    {
+     "label": "Carl's article",
+     "url": "https://programmercarl.com/kamacoder/0104.建造最大岛屿.html"
+    },
+    {
+     "label": "Article on GitHub",
+     "url": "https://github.com/youngyangyang04/leetcode-master/blob/master/problems/kamacoder/0104.建造最大岛屿.md"
+    }
+   ]
+  },
+  {
+   "day": 148,
+   "id": "148-km0110",
+   "phase": "graph",
+   "source": "Kamacoder",
+   "num": 110,
+   "title": "Word Ladder",
+   "links": [
+    {
+     "label": "Carl's article",
+     "url": "https://programmercarl.com/kamacoder/0110.字符串接龙.html"
+    },
+    {
+     "label": "Article on GitHub",
+     "url": "https://github.com/youngyangyang04/leetcode-master/blob/master/problems/kamacoder/0110.字符串接龙.md"
+    }
+   ]
+  },
+  {
+   "day": 149,
+   "id": "149-km0105",
+   "phase": "graph",
+   "source": "Kamacoder",
+   "num": 105,
+   "title": "Full Reachability in a Directed Graph",
+   "links": [
+    {
+     "label": "Carl's article",
+     "url": "https://programmercarl.com/kamacoder/0105.有向图的完全可达性.html"
+    },
+    {
+     "label": "Article on GitHub",
+     "url": "https://github.com/youngyangyang04/leetcode-master/blob/master/problems/kamacoder/0105.有向图的完全可达性.md"
+    }
+   ]
+  },
+  {
+   "day": 150,
+   "id": "150-km0106",
+   "phase": "graph",
+   "source": "Kamacoder",
+   "num": 106,
+   "title": "Island Perimeter",
+   "links": [
+    {
+     "label": "Carl's article",
+     "url": "https://programmercarl.com/kamacoder/0106.岛屿的周长.html"
+    },
+    {
+     "label": "Article on GitHub",
+     "url": "https://github.com/youngyangyang04/leetcode-master/blob/master/problems/kamacoder/0106.岛屿的周长.md"
+    }
+   ]
+  },
+  {
+   "day": 151,
+   "id": "151-km0107",
+   "phase": "graph",
+   "source": "Kamacoder",
+   "num": 107,
+   "title": "Find if Path Exists (Union-Find)",
+   "links": [
+    {
+     "label": "Carl's article",
+     "url": "https://programmercarl.com/kamacoder/0107.寻找存在的路径.html"
+    },
+    {
+     "label": "Article on GitHub",
+     "url": "https://github.com/youngyangyang04/leetcode-master/blob/master/problems/kamacoder/0107.寻找存在的路径.md"
+    }
+   ]
+  },
+  {
+   "day": 152,
+   "id": "152-km0108",
+   "phase": "graph",
+   "source": "Kamacoder",
+   "num": 108,
+   "title": "Redundant Connection",
+   "links": [
+    {
+     "label": "Carl's article",
+     "url": "https://programmercarl.com/kamacoder/0108.冗余连接.html"
+    },
+    {
+     "label": "Article on GitHub",
+     "url": "https://github.com/youngyangyang04/leetcode-master/blob/master/problems/kamacoder/0108.冗余连接.md"
+    }
+   ]
+  },
+  {
+   "day": 153,
+   "id": "153-km0109",
+   "phase": "graph",
+   "source": "Kamacoder",
+   "num": 109,
+   "title": "Redundant Connection II",
+   "links": [
+    {
+     "label": "Carl's article",
+     "url": "https://programmercarl.com/kamacoder/0109.冗余连接II.html"
+    },
+    {
+     "label": "Article on GitHub",
+     "url": "https://github.com/youngyangyang04/leetcode-master/blob/master/problems/kamacoder/0109.冗余连接II.md"
+    }
+   ]
+  },
+  {
+   "day": 154,
+   "id": "154-km0053",
+   "phase": "graph",
+   "source": "Kamacoder",
+   "num": 53,
+   "title": "Treasure Hunt (Prim)",
+   "links": [
+    {
+     "label": "Carl's article",
+     "url": "https://programmercarl.com/kamacoder/0053.寻宝-prim.html"
+    },
+    {
+     "label": "Article on GitHub",
+     "url": "https://github.com/youngyangyang04/leetcode-master/blob/master/problems/kamacoder/0053.寻宝-prim.md"
+    }
+   ]
+  },
+  {
+   "day": 155,
+   "id": "155-km0053",
+   "phase": "graph",
+   "source": "Kamacoder",
+   "num": 53,
+   "title": "Treasure Hunt (Kruskal)",
+   "links": [
+    {
+     "label": "Carl's article",
+     "url": "https://programmercarl.com/kamacoder/0053.寻宝-Kruskal.html"
+    },
+    {
+     "label": "Article on GitHub",
+     "url": "https://github.com/youngyangyang04/leetcode-master/blob/master/problems/kamacoder/0053.寻宝-Kruskal.md"
+    }
+   ]
+  },
+  {
+   "day": 156,
+   "id": "156-km0117",
+   "phase": "graph",
+   "source": "Kamacoder",
+   "num": 117,
+   "title": "Software Build Order (Topological Sort)",
+   "links": [
+    {
+     "label": "Carl's article",
+     "url": "https://programmercarl.com/kamacoder/0117.软件构建.html"
+    },
+    {
+     "label": "Article on GitHub",
+     "url": "https://github.com/youngyangyang04/leetcode-master/blob/master/problems/kamacoder/0117.软件构建.md"
+    }
+   ]
+  },
+  {
+   "day": 157,
+   "id": "157-km0047",
+   "phase": "graph",
+   "source": "Kamacoder",
+   "num": 47,
+   "title": "Science Conference (Naive Dijkstra)",
+   "links": [
+    {
+     "label": "Carl's article",
+     "url": "https://programmercarl.com/kamacoder/0047.参会dijkstra朴素.html"
+    },
+    {
+     "label": "Article on GitHub",
+     "url": "https://github.com/youngyangyang04/leetcode-master/blob/master/problems/kamacoder/0047.参会dijkstra朴素.md"
+    }
+   ]
+  },
+  {
+   "day": 158,
+   "id": "158-km0047",
+   "phase": "graph",
+   "source": "Kamacoder",
+   "num": 47,
+   "title": "Science Conference (Heap-Optimized Dijkstra)",
+   "links": [
+    {
+     "label": "Carl's article",
+     "url": "https://programmercarl.com/kamacoder/0047.参会dijkstra堆.html"
+    },
+    {
+     "label": "Article on GitHub",
+     "url": "https://github.com/youngyangyang04/leetcode-master/blob/master/problems/kamacoder/0047.参会dijkstra堆.md"
+    }
+   ]
+  },
+  {
+   "day": 159,
+   "id": "159-km0094",
+   "phase": "graph",
+   "source": "Kamacoder",
+   "num": 94,
+   "title": "Inter-City Freight I (Bellman-Ford)",
+   "links": [
+    {
+     "label": "Carl's article",
+     "url": "https://programmercarl.com/kamacoder/0094.城市间货物运输I.html"
+    },
+    {
+     "label": "Article on GitHub",
+     "url": "https://github.com/youngyangyang04/leetcode-master/blob/master/problems/kamacoder/0094.城市间货物运输I.md"
+    }
+   ]
+  },
+  {
+   "day": 160,
+   "id": "160-km0094",
+   "phase": "graph",
+   "source": "Kamacoder",
+   "num": 94,
+   "title": "Inter-City Freight I (SPFA)",
+   "links": [
+    {
+     "label": "Carl's article",
+     "url": "https://programmercarl.com/kamacoder/0094.城市间货物运输I-SPFA.html"
+    },
+    {
+     "label": "Article on GitHub",
+     "url": "https://github.com/youngyangyang04/leetcode-master/blob/master/problems/kamacoder/0094.城市间货物运输I-SPFA.md"
+    }
+   ]
+  },
+  {
+   "day": 161,
+   "id": "161-km0095",
+   "phase": "graph",
+   "source": "Kamacoder",
+   "num": 95,
+   "title": "Inter-City Freight II (Negative Cycles)",
+   "links": [
+    {
+     "label": "Carl's article",
+     "url": "https://programmercarl.com/kamacoder/0095.城市间货物运输II.html"
+    },
+    {
+     "label": "Article on GitHub",
+     "url": "https://github.com/youngyangyang04/leetcode-master/blob/master/problems/kamacoder/0095.城市间货物运输II.md"
+    }
+   ]
+  },
+  {
+   "day": 162,
+   "id": "162-km0096",
+   "phase": "graph",
+   "source": "Kamacoder",
+   "num": 96,
+   "title": "Inter-City Freight III (At Most K Stops)",
+   "links": [
+    {
+     "label": "Carl's article",
+     "url": "https://programmercarl.com/kamacoder/0096.城市间货物运输III.html"
+    },
+    {
+     "label": "Article on GitHub",
+     "url": "https://github.com/youngyangyang04/leetcode-master/blob/master/problems/kamacoder/0096.城市间货物运输III.md"
+    }
+   ]
+  },
+  {
+   "day": 163,
+   "id": "163-km0097",
+   "phase": "graph",
+   "source": "Kamacoder",
+   "num": 97,
+   "title": "Park Visits (Floyd-Warshall)",
+   "links": [
+    {
+     "label": "Carl's article",
+     "url": "https://programmercarl.com/kamacoder/0097.小明逛公园.html"
+    },
+    {
+     "label": "Article on GitHub",
+     "url": "https://github.com/youngyangyang04/leetcode-master/blob/master/problems/kamacoder/0097.小明逛公园.md"
+    }
+   ]
+  },
+  {
+   "day": 164,
+   "id": "164-km0126",
+   "phase": "graph",
+   "source": "Kamacoder",
+   "num": 126,
+   "title": "Knight Attacks (A*)",
+   "links": [
+    {
+     "label": "Carl's article",
+     "url": "https://programmercarl.com/kamacoder/0126.骑士的攻击astar.html"
+    },
+    {
+     "label": "Article on GitHub",
+     "url": "https://github.com/youngyangyang04/leetcode-master/blob/master/problems/kamacoder/0126.骑士的攻击astar.md"
+    }
+   ]
+  }
+ ]
+}
