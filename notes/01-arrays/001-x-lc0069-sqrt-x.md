@@ -17,8 +17,8 @@ extras: []          # optional extensions you finished, e.g. [lc35, r1]
 
 找最大的整数 k，满足 k * k <= x
 
-所以当k*k<=x，要暂时记录答案，然后左指针继续向右探，让k*k无线接近x
-注意x*x要做type casting (long)x*x
+所以当 k*k<=x，要暂时记录答案，然后左指针继续向右探，让 k*k 无线接近x
+注意x*x要做type casting (long) x*x
 
 ## Code
 
