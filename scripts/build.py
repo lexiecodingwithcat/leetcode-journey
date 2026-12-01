@@ -114,7 +114,9 @@ while d.isoformat() in dset:
 phases = []
 for ph in plan["phases"]:
     items = [p for p in problems if p["phase"] == ph["key"]]
-    phases.append({**ph, "total": len(items), "done": sum(p["status"] != "todo" for p in items)})
+    opt = [o for o in optional if o["phase"] == ph["key"]]
+    phases.append({**ph, "total": len(items), "done": sum(p["status"] != "todo" for p in items),
+                   "opt_total": len(opt), "opt_done": sum(o["status"] != "todo" for o in opt)})
 stats = {"total": len(problems), "done": len(done), "redo": sum(p["status"] == "redo" for p in problems),
          "optional_total": len(optional), "optional_done": sum(o["status"] != "todo" for o in optional),
          "streak": streak, "generated": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")}
@@ -141,8 +143,8 @@ pct = round(100 * stats["done"] / stats["total"])
 W, row, top = 640, 26, 74
 H = top + row * len(phases) + 16
 s = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">',
-     "<style>.t{fill:#1f2328}.m{fill:#59636e}.tr{fill:#d1d9e0}.f{fill:#2da44e}"
-     "@media (prefers-color-scheme:dark){.t{fill:#f0f6fc}.m{fill:#9198a1}.tr{fill:#3d444d}.f{fill:#3fb950}}</style>",
+     "<style>.t{fill:#1f2328}.m{fill:#59636e}.tr{fill:#d1d9e0}.f{fill:#2da44e}.o{fill:#9be9a8}"
+     "@media (prefers-color-scheme:dark){.t{fill:#f0f6fc}.m{fill:#9198a1}.tr{fill:#3d444d}.f{fill:#3fb950}.o{fill:#1f6f35}}</style>",
      f'<text class="t" x="0" y="22" font-size="18" font-weight="600">Progress {stats["done"]}/{stats["total"]} ({pct}%)</text>',
      f'<text class="m" x="{W}" y="22" font-size="13" text-anchor="end">{streak}-day streak · {stats["redo"]} to redo · optional {stats["optional_done"]}/{stats["optional_total"]}</text>',
      f'<rect class="tr" x="0" y="36" width="{W}" height="10" rx="5"/>',
@@ -150,11 +152,14 @@ s = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox=
 bx, bw = 150, W - 150 - 70
 for i, ph in enumerate(phases):
     y = top + i * row
-    w = bw * ph["done"] / ph["total"]
+    all_ = ph["total"] + ph["opt_total"]
+    w = bw * ph["done"] / all_
+    wo = bw * ph["opt_done"] / all_
     s += [f'<text class="t" x="0" y="{y + 9}" font-size="13">{escape(ph["name"])}</text>',
           f'<rect class="tr" x="{bx}" y="{y}" width="{bw}" height="10" rx="5"/>',
+          f'<rect class="o" x="{bx}" y="{y}" width="{w + wo:.1f}" height="10" rx="5"/>' if wo else "",
           f'<rect class="f" x="{bx}" y="{y}" width="{w:.1f}" height="10" rx="5"/>' if w else "",
-          f'<text class="m" x="{W}" y="{y + 9}" font-size="12" text-anchor="end">{ph["done"]}/{ph["total"]}</text>']
+          f'<text class="m" x="{W}" y="{y + 9}" font-size="12" text-anchor="end">{ph["done"] + ph["opt_done"]}/{all_}</text>']
 s.append("</svg>")
 (OUT / "progress.svg").write_text("\n".join(s), encoding="utf-8")
 print(f"built _site: {stats['done']}/{stats['total']} done, streak {streak}")

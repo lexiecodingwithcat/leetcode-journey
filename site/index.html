@@ -10,13 +10,13 @@
 <style>
 :root{
   --bg:#f6f8fa;--panel:#ffffff;--text:#1f2328;--muted:#59636e;--border:#d1d9e0;--track:#e6eaef;
-  --accent:#2da44e;--accent-soft:#dafbe1;--warn:#bf8700;--warn-soft:#fff8c5;--link:#0969da;
+  --accent:#2da44e;--accent-2:#9be9a8;--accent-soft:#dafbe1;--warn:#bf8700;--warn-soft:#fff8c5;--link:#0969da;
   --h0:#ebedf0;--h1:#9be9a8;--h2:#40c463;--h3:#30a14e;--h4:#216e39;
   color-scheme:light;
 }
 @media (prefers-color-scheme:dark){:root{
   --bg:#0d1117;--panel:#151b23;--text:#f0f6fc;--muted:#9198a1;--border:#3d444d;--track:#262c36;
-  --accent:#3fb950;--accent-soft:#12261e;--warn:#d29922;--warn-soft:#272115;--link:#4493f8;
+  --accent:#3fb950;--accent-2:#1f6f35;--accent-soft:#12261e;--warn:#d29922;--warn-soft:#272115;--link:#4493f8;
   --h0:#1f252e;--h1:#0e4429;--h2:#006d32;--h3:#26a641;--h4:#39d353;
   color-scheme:dark;
 }}
@@ -52,8 +52,11 @@ h1{font-size:22px;margin:0}
 .ph{display:grid;grid-template-columns:140px 1fr 52px;align-items:center;gap:10px;cursor:pointer;border-radius:6px;padding:2px 4px}
 .ph:hover{background:var(--track)}
 .ph .n{font-size:13px}.ph .c{font-size:12px;color:var(--muted);text-align:right;font-variant-numeric:tabular-nums}
-.bar{height:8px;background:var(--track);border-radius:4px;overflow:hidden}
-.bar b{display:block;height:100%;background:var(--accent);border-radius:4px}
+.bar{height:8px;background:var(--track);border-radius:4px;overflow:hidden;display:flex}
+.bar b{display:block;height:100%;background:var(--accent)}
+.bar b.o{background:var(--accent-2)}
+.key{display:inline-flex;align-items:center;gap:4px;margin-left:10px}
+.key i{width:10px;height:10px;border-radius:2px;display:inline-block}
 .tabs{display:flex;gap:4px;border-bottom:1px solid var(--border);margin-bottom:12px}
 .tabs button{background:none;border:0;border-bottom:2px solid transparent;padding:8px 12px;color:var(--muted);font:inherit;cursor:pointer}
 .tabs button.on{color:var(--text);border-color:var(--accent);font-weight:600}
@@ -189,7 +192,7 @@ dialog .dlg-body{display:flex;flex-direction:column;gap:12px}
   </section>
 
   <section class="panel">
-    <h2>Progress by topic <span>Click to jump to the problems</span></h2>
+    <h2>Progress by topic <span><span class="key"><i style="background:var(--accent)"></i>Plan</span><span class="key"><i style="background:var(--accent-2)"></i>Optional</span></span></h2>
     <div class="phases" id="phases"></div>
   </section>
 
@@ -277,7 +280,11 @@ function recalc() {
   const ps = DATA.problems;
   DATA.stats.done = ps.filter(p => p.status !== "todo").length;
   DATA.stats.redo = ps.filter(p => p.status === "redo").length;
-  DATA.phases.forEach(ph => ph.done = ps.filter(p => p.phase === ph.key && p.status !== "todo").length);
+  DATA.phases.forEach(ph => {
+    const opt = (DATA.optional || []).filter(o => o.phase === ph.key);
+    ph.done = ps.filter(p => p.phase === ph.key && p.status !== "todo").length;
+    ph.opt_total = opt.length; ph.opt_done = opt.filter(o => o.status !== "todo").length;
+  });
   DATA.stats.optional_total = (DATA.optional || []).length;
   DATA.stats.optional_done = (DATA.optional || []).filter(o => o.status !== "todo").length;
 }
@@ -328,8 +335,14 @@ function render() {
   const hs = $(".heat-scroll"); const col = Math.floor((parse(today) - start) / 864e5 / 7);
   hs.scrollLeft = Math.max(0, col * 15 - hs.clientWidth / 2);
 
-  $("#phases").innerHTML = phases.map(ph => `<div class="ph" data-ph="${ph.key}"><span class="n">${esc(ph.name)}</span>
-    <div class="bar"><b style="width:${100*ph.done/ph.total}%"></b></div><span class="c">${ph.done}/${ph.total}</span></div>`).join("");
+  // plan + optional problems together; the optional share is the lighter segment
+  $("#phases").innerHTML = phases.map(ph => {
+    const all = ph.total + ph.opt_total;
+    const tip = `Plan ${ph.done}/${ph.total}` + (ph.opt_total ? ` · Optional ${ph.opt_done}/${ph.opt_total}` : "") + " · click to jump to the problems";
+    return `<div class="ph" data-ph="${ph.key}" title="${tip}"><span class="n">${esc(ph.name)}</span>
+      <div class="bar"><b style="width:${100*ph.done/all}%"></b><b class="o" style="width:${100*ph.opt_done/all}%"></b></div>
+      <span class="c">${ph.done + ph.opt_done}/${all}</span></div>`;
+  }).join("");
   document.querySelectorAll(".ph").forEach(el => el.onclick = () => {
     switchTab("problems"); document.getElementById("g-" + el.dataset.ph)?.scrollIntoView({behavior: "smooth"});
   });
@@ -367,7 +380,7 @@ function renderList() {
           <span class="d">↳</span><span class="d sd">${match(p) ? "" : `Day ${p.day}`}</span>
           <span class="t"><span class="opt">optional</span> ${o.num}. ${esc(o.title)}${tags(o)}</span>${chip(o)}</div>`;
     }
-    if (rows) html += `<div class="group" id="g-${ph.key}"><h3>${esc(ph.name)} · ${ph.done}/${ph.total}</h3>${rows}</div>`;
+    if (rows) html += `<div class="group" id="g-${ph.key}"><h3>${esc(ph.name)} · ${ph.done}/${ph.total}${ph.opt_total ? ` · optional ${ph.opt_done}/${ph.opt_total}` : ""}</h3>${rows}</div>`;
   }
   $("#list").innerHTML = html || `<div class="empty">No matching problems${q ? ` for “${esc(q)}”. <button class="btn small" id="q-clear">Clear search</button>` : ""}</div>`;
   $("#q-clear") && ($("#q-clear").onclick = () => { $("#q").value = ""; renderList(); });
