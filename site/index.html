@@ -142,6 +142,9 @@ dialog .dlg-body{display:flex;flex-direction:column;gap:12px}
 .secret{-webkit-text-security:disc;text-security:disc;font-family:ui-monospace,monospace}
 .opt{font-size:11px;color:var(--muted);border:1px solid var(--border);border-radius:4px;padding:0 5px;font-weight:400}
 .st.over{color:var(--warn);border:1px solid var(--warn)}
+.row.sub .t{padding-left:14px}
+.row.sub .d:first-child{text-align:right}
+.opt{white-space:nowrap}
 .extbox{border:1px solid var(--border);border-radius:8px;padding:6px 4px;margin:12px 0 4px}
 .extbox .tk{margin:4px 8px 2px}
 @media (max-width:760px){
@@ -198,6 +201,7 @@ dialog .dlg-body{display:flex;flex-direction:column;gap:12px}
         <button class="chip" data-f="todo">To do</button>
         <button class="chip" data-f="done">Done</button>
         <button class="chip" data-f="redo">To redo</button>
+        <button class="chip" data-f="optional">Optional</button>
         <input type="search" id="q" name="problem-filter" placeholder="Search number, title, tag…" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-1p-ignore data-lpignore="true" data-form-type="other">
       </div>
       <div id="list"></div>
@@ -265,20 +269,27 @@ const enqueue = fn => { const r = QUEUE.then(fn); QUEUE = r.catch(() => {}); ret
 fetch("data.json", {cache: "no-store"}).then(r => r.json()).then(d => { DATA = d; applyPending(); recalc(); render(); updateGhBtn(); route(); });
 
 // ---------- dashboard ----------
+// main plan problems + optional extension problems (each has its own note)
+const ALL = () => [...DATA.problems, ...(DATA.optional || [])];
+const findItem = path => path ? ALL().find(x => x.note === path) : undefined;
+const parentOf = o => DATA.problems.find(p => p.day === o.parent_day);
 function recalc() {
   const ps = DATA.problems;
   DATA.stats.done = ps.filter(p => p.status !== "todo").length;
   DATA.stats.redo = ps.filter(p => p.status === "redo").length;
   DATA.phases.forEach(ph => ph.done = ps.filter(p => p.phase === ph.key && p.status !== "todo").length);
+  DATA.stats.optional_total = (DATA.optional || []).length;
+  DATA.stats.optional_done = (DATA.optional || []).filter(o => o.status !== "todo").length;
 }
 
 function render() {
   const {problems, phases, stats} = DATA;
   const today = iso(new Date());
   $("#sub").textContent = `${DATA.language} · started ${DATA.start_date} · ${stats.total} problems`;
-  $("#c-done").innerHTML = `${stats.done}<small> / ${stats.total}</small>`;
+  $("#c-done").innerHTML = `${stats.done}<small> / ${stats.total}</small>` +
+    (stats.optional_total ? `<div class="sub" style="font-size:12px;font-weight:400">+ ${stats.optional_done}/${stats.optional_total} optional</div>` : "");
   // recompute the streak from the browser's local date
-  const days = new Set(problems.filter(p => p.status !== "todo" && p.date).map(p => p.date));
+  const days = new Set(ALL().filter(p => p.status !== "todo" && p.date).map(p => p.date));
   let s = 0, cur = new Date(); if (!days.has(iso(cur))) cur.setDate(cur.getDate()-1);
   while (days.has(iso(cur))) { s++; cur.setDate(cur.getDate()-1); }
   $("#c-streak").innerHTML = `${s}<small> ${s === 1 ? "day" : "days"}</small>`;
@@ -295,7 +306,7 @@ function render() {
   } else { $("#c-next").textContent = "All done 🎉"; $("#c-next").removeAttribute("href"); $("#c-next-sub").textContent = ""; }
 
   // heatmap: from the Sunday of the start week to the last scheduled (or solved) day
-  const count = {}; problems.forEach(p => { if (p.status !== "todo" && p.date) count[p.date] = (count[p.date]||0) + 1; });
+  const count = {}; ALL().forEach(p => { if (p.status !== "todo" && p.date) count[p.date] = (count[p.date]||0) + 1; });
   const planned = new Set(problems.map(p => p.scheduled));
   const allDates = [DATA.start_date, ...Object.keys(count)].sort();
   const lastDates = [problems[problems.length-1].scheduled, ...Object.keys(count), today].sort();
@@ -335,20 +346,28 @@ function render() {
 function renderList() {
   const today = iso(new Date()), q = $("#q").value.trim().toLowerCase();
   const next = DATA.problems.find(p => p.status === "todo");
+  const match = p => (filter === "optional" ? p.optional : (filter === "all" || p.status === filter)) &&
+    (!q || `${p.num} ${p.title} ${p.tags.join(" ")} ${p.source} ${p.optional ? "optional" : ""}`.toLowerCase().includes(q));
+  const chip = p => {
+    const late = !p.optional && p.status === "todo" && p.scheduled < today;
+    return p.status === "done" ? `<span class="st done">✓ ${p.date ? p.date.slice(5) : ""}</span>`
+      : p.status === "redo" ? `<span class="st redo">To redo</span>`
+      : late ? `<span class="st late">Overdue</span>` : `<span class="st todo">To do</span>`;
+  };
+  const tags = p => p.tags.length ? `<small>${p.tags.map(esc).join(" · ")}</small>` : "";
   let html = "";
   for (const ph of DATA.phases) {
-    const items = DATA.problems.filter(p => p.phase === ph.key && (filter === "all" || p.status === filter) &&
-      (!q || `${p.num} ${p.title} ${p.tags.join(" ")} ${p.source}`.toLowerCase().includes(q)));
-    if (!items.length) continue;
-    html += `<div class="group" id="g-${ph.key}"><h3>${esc(ph.name)} · ${ph.done}/${ph.total}</h3>` + items.map(p => {
-      const late = p.status === "todo" && p.scheduled < today;
-      const st = p.status === "done" ? `<span class="st done">✓ ${p.date ? p.date.slice(5) : ""}</span>`
-        : p.status === "redo" ? `<span class="st redo">To redo</span>`
-        : late ? `<span class="st late">Overdue</span>` : `<span class="st todo">To do</span>`;
-      return `<div class="row ${p === next ? "next" : ""}" data-note="${esc(p.note)}">
+    let rows = "";
+    for (const p of DATA.problems.filter(p => p.phase === ph.key)) {
+      if (match(p)) rows += `<div class="row ${p === next ? "next" : ""}" data-note="${esc(p.note)}">
         <span class="d">Day ${p.day}</span><span class="d sd">${p.scheduled.slice(5)}</span>
-        <span class="t">${p.source === "Kamacoder" ? "KC " : ""}${p.num}. ${esc(p.title)}${p.tags.length ? `<small>${p.tags.map(esc).join(" · ")}</small>` : ""}</span>${st}</div>`;
-    }).join("") + "</div>";
+        <span class="t">${p.source === "Kamacoder" ? "KC " : ""}${p.num}. ${esc(p.title)}${tags(p)}</span>${chip(p)}</div>`;
+      for (const o of (DATA.optional || []).filter(o => o.parent_day === p.day && match(o)))
+        rows += `<div class="row sub" data-note="${esc(o.note)}">
+          <span class="d">↳</span><span class="d sd">${match(p) ? "" : `Day ${p.day}`}</span>
+          <span class="t"><span class="opt">optional</span> ${o.num}. ${esc(o.title)}${tags(o)}</span>${chip(o)}</div>`;
+    }
+    if (rows) html += `<div class="group" id="g-${ph.key}"><h3>${esc(ph.name)} · ${ph.done}/${ph.total}</h3>${rows}</div>`;
   }
   $("#list").innerHTML = html || `<div class="empty">No matching problems${q ? ` for “${esc(q)}”. <button class="btn small" id="q-clear">Clear search</button>` : ""}</div>`;
   $("#q-clear") && ($("#q-clear").onclick = () => { $("#q").value = ""; renderList(); });
@@ -537,7 +556,7 @@ function applyPending() {
   for (const [path, v] of Object.entries(pend)) {
     if (v.savedAt <= gen) continue;
     keep[path] = v;
-    const p = DATA.problems.find(x => x.note === path);
+    const p = findItem(path);
     if (p) Object.assign(p, v.fields);
     else if (v.knowledge && !DATA.knowledge.some(k => k.path === path)) DATA.knowledge.push(v.knowledge);
   }
@@ -554,11 +573,11 @@ function remember(path, rec) {
 // whatever its status, then repeat after each interval. One review satisfies every interval that is already due.
 const addDays = (s, n) => { const d = parse(s); d.setDate(d.getDate() + n); return iso(d); };
 const intervals = () => DATA.review_intervals || [1, 2, 4, 7, 15, 30];
-const anchorDay = p => (p.date && p.date < p.scheduled ? p.date : p.scheduled);
+const anchorDay = p => p.optional ? p.date : (p.date && p.date < p.scheduled ? p.date : p.scheduled);
 const dues = p => intervals().map(n => addDays(anchorDay(p), n));
 function reviewsOn(day) {
   const today = iso(new Date()), out = [];
-  for (const p of DATA.problems) {
+  for (const p of [...DATA.problems, ...(DATA.optional || []).filter(o => o.status !== "todo" && o.date)]) {
     const ds = dues(p), revs = p.reviews || [];
     if (day === today) {
       const past = ds.filter(d => d <= day); if (!past.length) continue;
@@ -574,6 +593,7 @@ function reviewsOn(day) {
   return out.sort((a, b) => (b.overdue - a.overdue) || a.due.localeCompare(b.due) || a.p.day - b.p.day);
 }
 function nextReviewText(p) {
+  if (p.optional && (p.status === "todo" || !p.date)) return "Reviews start once solved";
   const last = (p.reviews || []).slice().sort().pop() || "";
   const next = dues(p).find(d => !(last >= d));
   if (!next) return "Reviews: all done";
@@ -582,6 +602,12 @@ function nextReviewText(p) {
 const statusChip = p => p.status === "done" ? `<span class="st done">Done</span>` : p.status === "redo" ? `<span class="st redo">To redo</span>` : `<span class="st todo">To do</span>`;
 function extRows(p) {
   return p.extensions.map(e => {
+    if (e.type === "problem") {
+      const o = (DATA.optional || []).find(x => x.parent_day === p.day && x.ext_id === e.id);
+      if (!o) return "";
+      return `<div class="trow ${o.status === "done" ? "done" : ""}"><span class="chk ${o.status !== "todo" ? "on" : ""}" data-open="${esc(o.note)}" aria-hidden="true">${o.status !== "todo" ? "✓" : ""}</span>
+        <span class="tt" data-open="${esc(o.note)}"><b>${esc(e.label)}</b><small>Optional problem · click to open notes</small></span>${statusChip(o)}</div>`;
+    }
     const on = (p.extras || []).includes(e.id);
     return `<div class="trow ${on ? "done" : ""}"><button class="chk ${on ? "on" : ""}" data-act="extra" data-note="${esc(p.note)}" data-id="${esc(e.id)}" aria-label="Mark as done">${on ? "✓" : ""}</button>
       <a class="tt" href="${esc(e.url)}" target="_blank" rel="noopener"><b>${esc(e.label)}</b></a><span class="opt">optional</span></div>`;
@@ -596,7 +622,7 @@ function renderToday() {
   const np = DATA.problems.find(p => p.scheduled === day);
   let html = "";
   if (np) {
-    html += `<div class="trow ${np.status === "done" ? "done" : ""}"><span class="chk ${np.status !== "todo" ? "on" : ""}" aria-hidden="true">${np.status !== "todo" ? "✓" : ""}</span>
+    html += `<div class="trow ${np.status === "done" ? "done" : ""}"><span class="chk ${np.status !== "todo" ? "on" : ""}" data-open="${esc(np.note)}" aria-hidden="true">${np.status !== "todo" ? "✓" : ""}</span>
       <span class="tt" data-open="${esc(np.note)}"><b>${np.num}. ${esc(np.title)}</b><small>Day ${np.day} · ${esc(DATA.phases.find(x => x.key === np.phase).name)}</small></span>${statusChip(np)}</div>`;
     if (np.extensions?.length) html += `<div class="tk" style="margin-top:8px">Optional extensions</div>${extRows(np)}`;
   } else {
@@ -610,7 +636,7 @@ function renderToday() {
   $("#t-rhead").textContent = rs.length ? `Review · ${rs.length - left}/${rs.length} done` : "Review";
   $("#t-reviews").innerHTML = rs.length ? rs.map(r => `<div class="trow ${r.done ? "done" : ""}">
       <button class="chk ${r.done ? "on" : ""}" data-act="review" data-note="${esc(r.p.note)}" ${isToday ? "" : "disabled"} aria-label="Mark reviewed">${r.done ? "✓" : ""}</button>
-      <span class="tt" data-open="${esc(r.p.note)}"><b>${r.p.num}. ${esc(r.p.title)}</b><small>Day ${r.p.day} · review ${r.stage}/${intervals().length} (+${intervals()[r.stage - 1]}d)</small></span>
+      <span class="tt" data-open="${esc(r.p.note)}"><b>${r.p.num}. ${esc(r.p.title)}</b><small>${r.p.optional ? "Optional · " : ""}Day ${r.p.day} · review ${r.stage}/${intervals().length} (+${intervals()[r.stage - 1]}d)</small></span>
       ${r.overdue ? `<span class="st over">${Math.round((parse(day) - parse(r.due)) / 864e5)}d late</span>` : statusChip(r.p)}</div>`).join("")
     : `<div class="tnote">${isToday ? "Nothing to review today." : "No reviews scheduled."}</div>`;
   bindRows($("#today"));
@@ -626,7 +652,7 @@ $("#t-home").onclick = () => { DAY = null; renderToday(); };
 async function toggle(btn) {
   if (btn.classList.contains("busy")) return;
   if (!TOKEN || !repoName()) { if (!(await openSettings())) return; }
-  const p = DATA.problems.find(x => x.note === btn.dataset.note), today = iso(new Date());
+  const p = findItem(btn.dataset.note), today = iso(new Date());
   const isReview = btn.dataset.act === "review", key = isReview ? "reviews" : "extras", val = isReview ? today : btn.dataset.id;
   const was = (p[key] || []).includes(val);
   const ext = !isReview && p.extensions.find(e => e.id === val);
@@ -665,10 +691,12 @@ function setActions() {
   }
 }
 function setMeta() {
-  const p = DATA.problems.find(x => x.note === VIEW.path);
-  $("#d-title").textContent = p ? `Day ${p.day} · ${p.num}. ${p.title}` : (DATA.knowledge.find(x => x.path === VIEW.path)?.title || "New knowledge entry");
+  const p = findItem(VIEW.path), par = p?.optional && parentOf(p);
+  $("#d-title").textContent = p ? (p.optional ? `Optional · ${p.num}. ${p.title}` : `Day ${p.day} · ${p.num}. ${p.title}`)
+    : (DATA.knowledge.find(x => x.path === VIEW.path)?.title || "New knowledge entry");
   $("#d-meta").innerHTML = p && VIEW.mode === "view" ? [
-      `Status: ${STATUS[p.status]}`, `Scheduled: ${p.scheduled}`,
+      `Status: ${STATUS[p.status]}`,
+      par ? `Extension of <a href="#note=${encodeURIComponent(par.note)}">Day ${par.day} · ${par.num}. ${esc(par.title)}</a>` : `Scheduled: ${p.scheduled}`,
       p.date && `Solved: ${p.date}`, p.minutes && `Time: ${esc(p.minutes)} min`, p.rating && `Rating: ${RATING[p.rating] || esc(p.rating)}`,
       nextReviewText(p),
       ...p.links.map(l => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} ↗</a>`)
@@ -679,7 +707,7 @@ function showView(text) {
   VIEW.mode = "view"; VIEW.dirty = false; VIEW.text = text; setActions(); setMeta();
   const el = $("#d-body"); el.className = "md";
   const md = text.replace(/^---\s*\n[\s\S]*?\n---\s*\n/, "").replace(/<!--[\s\S]*?-->/g, "");
-  const p = DATA.problems.find(x => x.note === VIEW.path);
+  const p = findItem(VIEW.path);
   el.innerHTML = (p && p.extensions?.length ? `<div class="extbox"><div class="tk">Optional extensions</div>${extRows(p)}</div>` : "") + marked.parse(md);
   el.querySelectorAll("a").forEach(a => { a.target = "_blank"; a.rel = "noopener"; });
   bindRows(el);
@@ -722,7 +750,7 @@ async function edit() {
 }
 function openEditor() {
   VIEW.mode = "edit"; VIEW.dirty = false; setActions(); setMeta();
-  const isProblem = DATA.problems.some(x => x.note === VIEW.path);
+  const isProblem = !!findItem(VIEW.path);
   const n = VIEW.note = isProblem ? parseNote(VIEW.text) : {structured: false, raw: VIEW.text};
   const el = $("#d-body"); el.className = "form";
   if (n.structured) {
@@ -766,7 +794,8 @@ function openEditor() {
 }
 
 async function save() {
-  const btn = $("#d-save"); const p = DATA.problems.find(x => x.note === VIEW.path);
+  const btn = $("#d-save"); const p = findItem(VIEW.path);
+  const label = p && (p.optional ? `Optional (Day ${p.day}): ${p.num} ${p.title}` : `Day ${p.day}: ${p.num} ${p.title}`);
   let text, msg, path = VIEW.path;
   const n = VIEW.note;
   if (n.structured) {
@@ -777,7 +806,7 @@ async function save() {
       time: $("#f-time").value.trim(), space: $("#f-space").value.trim(),
       pitfalls: $("#f-pitfalls").value.trim(), review: $("#f-review").value.trim()});
     text = serialize(n);
-    msg = `Day ${p.day}: ${p.num} ${p.title} (${STATUS[status].toLowerCase()})`;
+    msg = `${label} (${STATUS[status].toLowerCase()})`;
   } else {
     text = $("#f-raw").value.replace(/\s*$/, "\n");
     if (VIEW.isNew) {
@@ -789,7 +818,7 @@ async function save() {
       if (DATA.knowledge.some(k => k.path === path)) path = VIEW.path = `knowledge/${slugify(title)}-${Date.now().toString(36)}.md`;
     }
     const title = (text.match(/^# (.+)$/m) || [])[1] || path;
-    msg = p ? `Day ${p.day}: ${p.num} ${p.title} (edit)` : `Knowledge: ${title.trim()}`;
+    msg = p ? `${label} (edit)` : `Knowledge: ${title.trim()}`;
   }
   if (!VIEW.isNew && text === VIEW.text) { toast("No changes to save"); showView(text); return; }
   btn.disabled = true; btn.textContent = "Saving…";

@@ -61,4 +61,23 @@ for p in plan["problems"]:
         TEMPLATE.format(day=p["day"], title=f"{p['source']} {p['num']} · {p['title']}", links=links, lang=lang),
         encoding="utf-8")
     created += 1
+
+# optional extension problems get the same kind of note, in the same folder as their parent
+for p in plan["problems"]:
+    for e in p.get("extensions", []):
+        if e["type"] != "problem":
+            continue
+        d = ROOT / "notes" / f"{phase_idx[p['phase']]:02d}-{slugify(next(x['name'] for x in plan['phases'] if x['key'] == p['phase']))}"
+        d.mkdir(parents=True, exist_ok=True)
+        if any(d.glob(e["note_id"] + "*.md")):
+            continue
+        carl = next(l["url"] for l in p["links"] if "programmercarl.com" in l["url"])
+        links = (f"- [LeetCode {e['num']}]({e['url']})\n"
+                 f"- Optional extension of Day {p['day']} · {p['source']} {p['num']} · {p['title']} "
+                 f"(recommended in [Carl's article]({carl}))")
+        (d / f"{e['note_id']}-{slugify(e['title'])}.md").write_text(
+            TEMPLATE.format(day=p["day"], title=f"LeetCode {e['num']} · {e['title']}", links=links, lang=lang)
+                .replace(f"# Day {p['day']} · ", f"# Day {p['day']} (optional) · ", 1),
+            encoding="utf-8")
+        created += 1
 print(f"created {created} note(s)")

@@ -31,7 +31,9 @@ The **Today** panel lists today's new problem and the old problems due for revie
 
 ### Optional extensions
 
-Where Carl's article recommends related problems or has an "extension" discussion section, the problem shows **Optional extensions**, both in the Today panel and at the top of the note. Tick them off as you finish; they're saved to the note's `extras:` list and don't affect your progress.
+Where Carl's article recommends related problems, they're added as **optional problems** (18 in total). Each one has its own note in the same folder as its parent (e.g. `notes/01-arrays/001-x-lc0035-search-insert-position.md`) and works exactly like a regular problem: status, date, time, rating, approach, code and takeaways, edited from the dashboard. They appear under their parent in the problem list (filter with **Optional**) and in the Today panel. Once solved, they join the review schedule, counted from the day you solved them. They don't count toward the 164-problem plan; the Solved card shows them separately.
+
+Where the article has an "extension" discussion section, it's listed as an **optional reading** with a checkbox; finished readings are saved to the parent note's `extras:` list.
 
 ### Or locally with git
 
@@ -60,7 +62,7 @@ extras: [lc35, r1]                 # optional extensions you finished
 | Path | Purpose |
 |---|---|
 | `plan.json` | The 164-problem roadmap: order and links. Change `start_date` to shift the schedule; `rest_weekdays` are rest days (0 = Sunday) |
-| `notes/` | One note per problem, in 11 folders by topic |
+| `notes/` | One note per problem, in 11 folders by topic; optional problems are the `NNN-x-…` files |
 | `knowledge/` | General lessons: templates, Java APIs, pitfalls. Any new `.md` here shows up on the dashboard's Knowledge tab |
 | `site/index.html` | The dashboard page |
 | `scripts/build.py` | Computes progress and builds `_site/` (dashboard data, README progress image) |

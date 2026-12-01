@@ -52,15 +52,17 @@ def schedule(start, n, rest):
 
 notes = {}
 for f in sorted((ROOT / "notes").rglob("*.md")):
-    m = re.match(r"(\d{3}-(?:lc|km)\d{4})", f.name)
+    m = re.match(r"(\d{3}-(?:x-)?(?:lc|km)\d{4})", f.name)
     if m:
         notes[m.group(1)] = f
 
 sched = schedule(dt.date.fromisoformat(plan["start_date"]), len(plan["problems"]), set(plan.get("rest_weekdays", [0])))
 today = dt.date.today().isoformat()
-problems = []
-for p, sd in zip(plan["problems"], sched):
-    f = notes.get(p["id"])
+
+
+def note_fields(note_id):
+    """Progress fields recorded in a note's front matter."""
+    f = notes.get(note_id)
     meta = front_matter(f.read_text(encoding="utf-8")) if f else {}
     status = meta.get("status") or "todo"
     if status not in ("todo", "done", "redo"):
@@ -68,12 +70,26 @@ for p, sd in zip(plan["problems"], sched):
     date = meta.get("date") or None
     if status != "todo" and not date and f:
         date = git_done_date(f) or today
-    problems.append({**p, "scheduled": sd, "status": status, "date": date,
-                     "minutes": meta.get("minutes") or None, "rating": meta.get("rating") or None,
-                     "tags": meta.get("tags") or [],
-                     "reviews": sorted(d for d in (meta.get("reviews") or []) if isinstance(meta.get("reviews"), list)),
-                     "extras": meta.get("extras") if isinstance(meta.get("extras"), list) else [],
-                     "note": f.relative_to(ROOT).as_posix() if f else None})
+    lst = lambda k: meta.get(k) if isinstance(meta.get(k), list) else []
+    return {"status": status, "date": date,
+            "minutes": meta.get("minutes") or None, "rating": meta.get("rating") or None,
+            "tags": lst("tags"), "reviews": sorted(lst("reviews")), "extras": lst("extras"),
+            "note": f.relative_to(ROOT).as_posix() if f else None}
+
+
+problems, optional = [], []
+for p, sd in zip(plan["problems"], sched):
+    problems.append({**p, "scheduled": sd, **note_fields(p["id"])})
+    # optional extension problems: full notes of their own, shown under their parent
+    for e in p.get("extensions", []):
+        if e["type"] == "problem":
+            optional.append({"id": e["note_id"], "ext_id": e["id"], "optional": True,
+                             "parent_day": p["day"], "parent_note": problems[-1]["note"],
+                             "day": p["day"], "phase": p["phase"], "scheduled": sd,
+                             "source": "LeetCode", "num": e["num"], "title": e["title"],
+                             "links": [{"label": f"LeetCode {e['num']}", "url": e["url"]}]
+                                      + [l for l in p["links"] if "programmercarl.com" in l["url"]],
+                             **note_fields(e["note_id"])})
 
 knowledge = []
 for f in sorted((ROOT / "knowledge").rglob("*.md")):
@@ -87,7 +103,7 @@ for f in sorted((ROOT / "knowledge").rglob("*.md")):
 
 # ---------- stats ----------
 done = [p for p in problems if p["status"] != "todo"]
-dates = sorted({p["date"] for p in done if p["date"]})
+dates = sorted({p["date"] for p in done + [o for o in optional if o["status"] != "todo"] if p["date"]})
 streak, d = 0, dt.date.today()
 dset = set(dates)
 if d.isoformat() not in dset:
@@ -100,6 +116,7 @@ for ph in plan["phases"]:
     items = [p for p in problems if p["phase"] == ph["key"]]
     phases.append({**ph, "total": len(items), "done": sum(p["status"] != "todo" for p in items)})
 stats = {"total": len(problems), "done": len(done), "redo": sum(p["status"] == "redo" for p in problems),
+         "optional_total": len(optional), "optional_done": sum(o["status"] != "todo" for o in optional),
          "streak": streak, "generated": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")}
 
 # ---------- output ----------
@@ -112,7 +129,7 @@ for d in ("notes", "knowledge"):
 data = {"start_date": plan["start_date"], "rest_weekdays": plan.get("rest_weekdays", [0]),
         "review_intervals": plan.get("review_intervals", [1, 2, 4, 7, 15, 30]),
         "language": plan.get("language"), "phases": phases, "problems": problems,
-        "knowledge": knowledge, "stats": stats,
+        "optional": optional, "knowledge": knowledge, "stats": stats,
         "repo_url": f"{os.environ.get('GITHUB_SERVER_URL', 'https://github.com')}/{os.environ['GITHUB_REPOSITORY']}" if os.environ.get("GITHUB_REPOSITORY") else None}
 (OUT / "data.json").write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
 
@@ -127,7 +144,7 @@ s = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox=
      "<style>.t{fill:#1f2328}.m{fill:#59636e}.tr{fill:#d1d9e0}.f{fill:#2da44e}"
      "@media (prefers-color-scheme:dark){.t{fill:#f0f6fc}.m{fill:#9198a1}.tr{fill:#3d444d}.f{fill:#3fb950}}</style>",
      f'<text class="t" x="0" y="22" font-size="18" font-weight="600">Progress {stats["done"]}/{stats["total"]} ({pct}%)</text>',
-     f'<text class="m" x="{W}" y="22" font-size="13" text-anchor="end">{streak}-day streak · {stats["redo"]} to redo</text>',
+     f'<text class="m" x="{W}" y="22" font-size="13" text-anchor="end">{streak}-day streak · {stats["redo"]} to redo · optional {stats["optional_done"]}/{stats["optional_total"]}</text>',
      f'<rect class="tr" x="0" y="36" width="{W}" height="10" rx="5"/>',
      f'<rect class="f" x="0" y="36" width="{W * stats["done"] / stats["total"]:.1f}" height="10" rx="5"/>']
 bx, bw = 150, W - 150 - 70

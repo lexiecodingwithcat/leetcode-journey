@@ -5,7 +5,7 @@ minutes: 4          # time spent (minutes)
 rating: 1           # 1 = solved alone, 2 = needed a hint, 3 = needed the solution
 tags: [two pointers]  # e.g. [two pointers, edge cases]
 reviews: []         # dates you reviewed it (spaced repetition), e.g. [2026-12-02]
-extras: [lc35]      # optional extensions you finished, e.g. [lc35, r1]
+extras: []          # optional extensions you finished, e.g. [lc35, r1]
 ---
 
 # Day 1 · LeetCode 704 · Binary Search
