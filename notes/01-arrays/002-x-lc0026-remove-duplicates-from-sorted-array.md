@@ -26,7 +26,7 @@ class Solution {
     public int removeDuplicates(int[] nums) {
         int slowIndex = 1;
         for(int fastIndex = 1; fastIndex < nums.length; fastIndex++){
-            if(nums[fastIndex-1] != nums[fastIndex]){
+            if(nums[fastIndex - 1] != nums[fastIndex]){
                 nums[slowIndex] = nums[fastIndex];
                 slowIndex++;
             }
