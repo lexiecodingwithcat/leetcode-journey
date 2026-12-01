@@ -51,3 +51,4 @@ class Solution {
 ## Review Log
 
 2026-11-30: created a new array instead of changing the original array, needed hints for slow and fast pointers
+2026-12-01: 犯了同样的错误，不需要创建新的array，因为快指针一定更快，所以直接覆盖就好了，验证的时候也是会验证原数组，不需要有额外的size，因为slowIndex指向的就是删除过的数组的长度
