@@ -1,9 +1,9 @@
 ---
 status: done        # todo / done / redo (solved, but needs another pass)
 date: 2026-12-01    # completion date YYYY-MM-DD; leave empty to use the date of the commit that changed status
-minutes:            # time spent (minutes)
-rating:             # 1 = solved alone, 2 = needed a hint, 3 = needed the solution
-tags: []            # e.g. [two pointers, edge cases]
+minutes: 5          # time spent (minutes)
+rating: 1           # 1 = solved alone, 2 = needed a hint, 3 = needed the solution
+tags: [two pointers]  # e.g. [two pointers, edge cases]
 reviews: []         # dates you reviewed it (spaced repetition), e.g. [2026-12-02]
 extras: []          # optional extensions you finished, e.g. [lc35, r1]
 ---
@@ -20,11 +20,27 @@ extras: []          # optional extensions you finished, e.g. [lc35, r1]
 ## Code
 
 ```java
-
+class Solution {
+    public int searchInsert(int[] nums, int target) {
+        int left = 0;
+        int right = nums.length - 1;
+        while (left <= right) {
+            int middle = (left + right) / 2;
+            if(nums[middle]< target){
+                left = middle + 1;
+            }else if(nums[middle] > target){
+                right = middle -1;
+            }else{
+                return middle;
+            }
+        }
+        return right + 1;
+    }
+}
 ```
 
-- Time complexity:
-- Space complexity:
+- Time complexity: O(log n)
+- Space complexity: O(1)
 
 ## Pitfalls / Takeaways
 
