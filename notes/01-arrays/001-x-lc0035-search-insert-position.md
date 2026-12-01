@@ -1,6 +1,6 @@
 ---
-status: done        # todo / done / redo (solved, but needs another pass)
-date: 2026-12-01    # completion date YYYY-MM-DD; leave empty to use the date of the commit that changed status
+status: todo        # todo / done / redo (solved, but needs another pass)
+date:               # completion date YYYY-MM-DD; leave empty to use the date of the commit that changed status
 minutes: 5          # time spent (minutes)
 rating: 1           # 1 = solved alone, 2 = needed a hint, 3 = needed the solution
 tags: [two pointers]  # e.g. [two pointers, edge cases]
