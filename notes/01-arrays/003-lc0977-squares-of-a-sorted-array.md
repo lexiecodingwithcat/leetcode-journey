@@ -55,3 +55,4 @@ class Solution {
 ## Review Log
 
 2026-11-30：thought about insertion sort, but should always look for the max
+2026-12-01：记得思路是寻找最大的，但是循环的时候有点分不清楚用for 还是while，忘记写k--
