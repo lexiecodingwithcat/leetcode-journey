@@ -1,8 +1,8 @@
 ---
-status: todo        # todo / done / redo (solved, but needs another pass)
-date:               # completion date YYYY-MM-DD; leave empty to use the date of the commit that changed status
+status: redo        # todo / done / redo (solved, but needs another pass)
+date: 2026-12-01    # completion date YYYY-MM-DD; leave empty to use the date of the commit that changed status
 minutes:            # time spent (minutes)
-rating:             # 1 = solved alone, 2 = needed a hint, 3 = needed the solution
+rating: 2           # 1 = solved alone, 2 = needed a hint, 3 = needed the solution
 tags: []            # e.g. [two pointers, edge cases]
 reviews: []         # dates you reviewed it (spaced repetition), e.g. [2026-12-02]
 extras: []          # optional extensions you finished, e.g. [lc35, r1]
@@ -15,16 +15,29 @@ extras: []          # optional extensions you finished, e.g. [lc35, r1]
 
 ## Approach
 
-<!-- In your own words: what is the key insight, and why does it work? -->
+slowIndex 是下一个可以写入的位置，[0, slowIndex) 这一段是已经去好重的结果。
+fastIndex 负责往前扫，遇到新数字就放到 slowIndex 的位置
+注意第一个一定是unique的
 
 ## Code
 
 ```java
-
+class Solution {
+    public int removeDuplicates(int[] nums) {
+        int slowIndex = 1;
+        for(int fastIndex = 1; fastIndex < nums.length; fastIndex++){
+            if(nums[fastIndex-1] != nums[fastIndex]){
+                nums[slowIndex] = nums[fastIndex];
+                slowIndex++;
+            }
+        }
+        return slowIndex;
+    }
+}
 ```
 
-- Time complexity:
-- Space complexity:
+- Time complexity: O(log n)
+- Space complexity: O(1)
 
 ## Pitfalls / Takeaways
 
@@ -32,4 +45,4 @@ extras: []          # optional extensions you finished, e.g. [lc35, r1]
 
 ## Review Log
 
-<!-- On each re-solve, append: date + where you got stuck this time -->
+2026-12-01：第一个一定是unique的，所以快慢指针都应该从index =1开始
