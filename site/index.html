@@ -591,7 +591,7 @@ function reviewsOn(day) {
       out.push({p, stage: k + 1, due: day, done: revs.some(r => r >= day), overdue: false});
     }
   }
-  return out.sort((a, b) => (b.overdue - a.overdue) || a.due.localeCompare(b.due) || a.p.day - b.p.day);
+  return out.sort((a, b) => (a.done - b.done) || (b.overdue - a.overdue) || a.due.localeCompare(b.due) || a.p.day - b.p.day);
 }
 function nextReviewText(p) {
   if (p.optional && (p.status === "todo" || !p.date)) return "Reviews start once solved";
@@ -606,13 +606,13 @@ function extRows(p) {
     if (e.type === "problem") {
       const o = (DATA.optional || []).find(x => x.parent_day === p.day && x.ext_id === e.id);
       if (!o) return "";
-      return `<div class="trow ${o.status === "done" ? "done" : ""}"><button class="chk ${o.status !== "todo" ? "on" : ""}" data-act="status" data-note="${esc(o.note)}" aria-label="Mark as done">${o.status !== "todo" ? "✓" : ""}</button>
-        <span class="tt" data-open="${esc(o.note)}"><b>${esc(e.label)}</b><small>Optional problem · click the title for notes</small></span>${statusChip(o)}</div>`;
+      return {done: o.status !== "todo", html: `<div class="trow ${o.status !== "todo" ? "done" : ""}"><button class="chk ${o.status !== "todo" ? "on" : ""}" data-act="status" data-note="${esc(o.note)}" aria-label="Mark as done">${o.status !== "todo" ? "✓" : ""}</button>
+        <span class="tt" data-open="${esc(o.note)}"><b>${esc(e.label)}</b><small>Optional problem · click the title for notes</small></span>${statusChip(o)}</div>`};
     }
     const on = (p.extras || []).includes(e.id);
-    return `<div class="trow ${on ? "done" : ""}"><button class="chk ${on ? "on" : ""}" data-act="extra" data-note="${esc(p.note)}" data-id="${esc(e.id)}" aria-label="Mark as done">${on ? "✓" : ""}</button>
-      <a class="tt" href="${esc(e.url)}" target="_blank" rel="noopener"><b>${esc(e.label)}</b></a><span class="opt">optional</span></div>`;
-  }).join("");
+    return {done: on, html: `<div class="trow ${on ? "done" : ""}"><button class="chk ${on ? "on" : ""}" data-act="extra" data-note="${esc(p.note)}" data-id="${esc(e.id)}" aria-label="Mark as done">${on ? "✓" : ""}</button>
+      <a class="tt" href="${esc(e.url)}" target="_blank" rel="noopener"><b>${esc(e.label)}</b></a><span class="opt">optional</span></div>`};
+  }).filter(Boolean).sort((a, b) => a.done - b.done).map(r => r.html).join("");
 }
 function renderToday() {
   const today = iso(new Date()), day = DAY || today, isToday = day === today;
@@ -623,7 +623,7 @@ function renderToday() {
   const np = DATA.problems.find(p => p.scheduled === day);
   let html = "";
   if (np) {
-    html += `<div class="trow ${np.status === "done" ? "done" : ""}"><button class="chk ${np.status !== "todo" ? "on" : ""}" data-act="status" data-note="${esc(np.note)}" aria-label="Mark as done">${np.status !== "todo" ? "✓" : ""}</button>
+    html += `<div class="trow ${np.status !== "todo" ? "done" : ""}"><button class="chk ${np.status !== "todo" ? "on" : ""}" data-act="status" data-note="${esc(np.note)}" aria-label="Mark as done">${np.status !== "todo" ? "✓" : ""}</button>
       <span class="tt" data-open="${esc(np.note)}"><b>${np.num}. ${esc(np.title)}</b><small>Day ${np.day} · ${esc(DATA.phases.find(x => x.key === np.phase).name)}</small></span>${statusChip(np)}</div>`;
     if (np.extensions?.length) html += `<div class="tk" style="margin-top:8px">Optional extensions</div>${extRows(np)}`;
   } else {
