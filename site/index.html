@@ -524,9 +524,10 @@ function parseNote(md) {
   return n;
 }
 // replace (or add) one list-valued key in the front matter, leaving everything else untouched
-function setFmList(text, key, arr) {
+function setFmList(text, key, arr) { return setFm(text, key, `[${arr.join(", ")}]`); }
+function setFm(text, key, value) {
   const m = text.match(/^---[ \t]*\n([\s\S]*?)\n---[ \t]*\n/);
-  const line = fmLine(key, `[${arr.join(", ")}]`);
+  const line = fmLine(key, value);
   if (!m) return `---\n${line}\n---\n\n` + text;
   const lines = m[1].split("\n"), i = lines.findIndex(l => new RegExp(`^${key}\\s*:`).test(l));
   i >= 0 ? lines[i] = line : lines.push(line);
@@ -605,8 +606,8 @@ function extRows(p) {
     if (e.type === "problem") {
       const o = (DATA.optional || []).find(x => x.parent_day === p.day && x.ext_id === e.id);
       if (!o) return "";
-      return `<div class="trow ${o.status === "done" ? "done" : ""}"><span class="chk ${o.status !== "todo" ? "on" : ""}" data-open="${esc(o.note)}" aria-hidden="true">${o.status !== "todo" ? "✓" : ""}</span>
-        <span class="tt" data-open="${esc(o.note)}"><b>${esc(e.label)}</b><small>Optional problem · click to open notes</small></span>${statusChip(o)}</div>`;
+      return `<div class="trow ${o.status === "done" ? "done" : ""}"><button class="chk ${o.status !== "todo" ? "on" : ""}" data-act="status" data-note="${esc(o.note)}" aria-label="Mark as done">${o.status !== "todo" ? "✓" : ""}</button>
+        <span class="tt" data-open="${esc(o.note)}"><b>${esc(e.label)}</b><small>Optional problem · click the title for notes</small></span>${statusChip(o)}</div>`;
     }
     const on = (p.extras || []).includes(e.id);
     return `<div class="trow ${on ? "done" : ""}"><button class="chk ${on ? "on" : ""}" data-act="extra" data-note="${esc(p.note)}" data-id="${esc(e.id)}" aria-label="Mark as done">${on ? "✓" : ""}</button>
@@ -622,7 +623,7 @@ function renderToday() {
   const np = DATA.problems.find(p => p.scheduled === day);
   let html = "";
   if (np) {
-    html += `<div class="trow ${np.status === "done" ? "done" : ""}"><span class="chk ${np.status !== "todo" ? "on" : ""}" data-open="${esc(np.note)}" aria-hidden="true">${np.status !== "todo" ? "✓" : ""}</span>
+    html += `<div class="trow ${np.status === "done" ? "done" : ""}"><button class="chk ${np.status !== "todo" ? "on" : ""}" data-act="status" data-note="${esc(np.note)}" aria-label="Mark as done">${np.status !== "todo" ? "✓" : ""}</button>
       <span class="tt" data-open="${esc(np.note)}"><b>${np.num}. ${esc(np.title)}</b><small>Day ${np.day} · ${esc(DATA.phases.find(x => x.key === np.phase).name)}</small></span>${statusChip(np)}</div>`;
     if (np.extensions?.length) html += `<div class="tk" style="margin-top:8px">Optional extensions</div>${extRows(np)}`;
   } else {
@@ -653,6 +654,7 @@ async function toggle(btn) {
   if (btn.classList.contains("busy")) return;
   if (!TOKEN || !repoName()) { if (!(await openSettings())) return; }
   const p = findItem(btn.dataset.note), today = iso(new Date());
+  if (btn.dataset.act === "status") return toggleStatus(btn, p, today);
   const isReview = btn.dataset.act === "review", key = isReview ? "reviews" : "extras", val = isReview ? today : btn.dataset.id;
   const was = (p[key] || []).includes(val);
   const ext = !isReview && p.extensions.find(e => e.id === val);
@@ -674,6 +676,28 @@ async function toggle(btn) {
   } catch (e) {
     toast(ghError(e), 6000); if (e.status === 401) openSettings();
     document.querySelectorAll("button.busy").forEach(b => b.classList.remove("busy"));
+  }
+}
+
+async function toggleStatus(btn, p, today) {
+  const to = p.status === "done" ? "todo" : "done";
+  const label = p.optional ? `Optional (Day ${p.day}): ${p.num} ${p.title}` : `Day ${p.day}: ${p.num} ${p.title}`;
+  btn.classList.add("busy");
+  try {
+    const text = await updateNote(p.note, t => {
+      const fm = parseFM(t).fm;
+      t = setFm(t, "status", to);
+      return setFm(t, "date", to === "done" ? (fm.date || today) : "");
+    }, `${label} (${to === "done" ? "done" : "unmarked"})`);
+    const fm = parseFM(text).fm;
+    p.status = fm.status; p.date = fm.date || null;
+    remember(p.note, {fields: {status: p.status, date: p.date}});
+    recalc(); render();
+    if (VIEW.path === p.note && VIEW.mode === "view") { VIEW.text = text; showView(text); }
+    toast(to === "done" ? "Marked done" : "Marked to do", 2000);
+  } catch (e) {
+    toast(ghError(e), 6000); if (e.status === 401) openSettings();
+    btn.classList.remove("busy");
   }
 }
 
