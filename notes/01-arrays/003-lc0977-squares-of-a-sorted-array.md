@@ -4,7 +4,7 @@ date: 2026-11-30    # completion date YYYY-MM-DD; leave empty to use the date of
 minutes:            # time spent (minutes)
 rating: 3           # 1 = solved alone, 2 = needed a hint, 3 = needed the solution
 tags: [two pointers]  # e.g. [two pointers, edge cases]
-reviews: []         # dates you reviewed it (spaced repetition), e.g. [2026-12-02]
+reviews: [2026-12-01]  # dates you reviewed it (spaced repetition), e.g. [2026-12-02]
 extras: []          # optional extensions you finished, e.g. [lc35, r1]
 ---
 
