@@ -43,8 +43,8 @@ class Solution {
 }
 ```
 
-- Time complexity:
-- Space complexity:
+- Time complexity: O(log n)
+- Space complexity: O(1)
 
 ## Pitfalls / Takeaways
 
