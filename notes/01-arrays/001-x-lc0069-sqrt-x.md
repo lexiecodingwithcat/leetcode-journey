@@ -56,3 +56,4 @@ class Solution {
 ## Review Log
 
 2026-12-01：想到了使用二分法，但是没有想到要找最大的整数K，让k*k无限接近x
+2026-12-02：K*K > x 的时候才right = mid -1;
