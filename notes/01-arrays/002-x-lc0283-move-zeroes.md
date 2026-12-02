@@ -1,9 +1,9 @@
 ---
-status: todo        # todo / done / redo (solved, but needs another pass)
-date:               # completion date YYYY-MM-DD; leave empty to use the date of the commit that changed status
+status: redo        # todo / done / redo (solved, but needs another pass)
+date: 2026-12-02    # completion date YYYY-MM-DD; leave empty to use the date of the commit that changed status
 minutes:            # time spent (minutes)
-rating:             # 1 = solved alone, 2 = needed a hint, 3 = needed the solution
-tags: []            # e.g. [two pointers, edge cases]
+rating: 3           # 1 = solved alone, 2 = needed a hint, 3 = needed the solution
+tags: [two pointers]  # e.g. [two pointers, edge cases]
 reviews: []         # dates you reviewed it (spaced repetition), e.g. [2026-12-02]
 extras: []          # optional extensions you finished, e.g. [lc35, r1]
 ---
@@ -15,16 +15,30 @@ extras: []          # optional extensions you finished, e.g. [lc35, r1]
 
 ## Approach
 
-<!-- In your own words: what is the key insight, and why does it work? -->
+right pointer looks for non-zero interger and swap with the left pointer
 
 ## Code
 
 ```java
+class Solution {
+    public void moveZeroes(int[] nums) { 
+        int left = 0;
 
+        for(int right = 0; right < nums.length; right++){
+            if(nums[right]!=0){
+                int temp = nums[right];
+                nums[right] = nums[left];
+                nums[left] = temp;
+                left++;
+            }
+        }
+        
+    }
+}
 ```
 
-- Time complexity:
-- Space complexity:
+- Time complexity: O(n)
+- Space complexity: O(1)
 
 ## Pitfalls / Takeaways
 
@@ -32,4 +46,4 @@ extras: []          # optional extensions you finished, e.g. [lc35, r1]
 
 ## Review Log
 
-<!-- On each re-solve, append: date + where you got stuck this time -->
+2026-12-02：能够想到是用双指针，但是想的是两个指针一前一后
