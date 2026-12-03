@@ -27,7 +27,9 @@ Set an expiration you're comfortable with; when it expires, the page asks for a 
 
 ### Daily reviews (spaced repetition)
 
-The **Today** panel lists today's new problem and the old problems due for review. Each problem comes back for review **1, 2, 4, 7, 15 and 30 days** after you first meet it: its scheduled day, or the day you solved it if that was earlier. Reviews are scheduled **whatever the problem's status**, even if you haven't solved it yet. Tick the box after reviewing; the date is saved to the note's `reviews:` list. A missed review stays on the list (marked "late") until you do it, and one late review counts for every interval already due. Use ‹ › to preview other days. Change the intervals with `review_intervals` in `plan.json`.
+The **Today** panel lists today's new problem and the old problems due for review. Each problem comes back for review **1, 2, 4, 7, 15 and 30 days** after you first meet it: its scheduled day, or the day you solved it if that was earlier. Reviews are scheduled **whatever the problem's status**, even if you haven't solved it yet. Tick the box after reviewing; the date is saved to the note's `reviews:` list. A review you don't finish **carries over to the next day** (marked "late") until you do it, and one late review counts for every interval already due. Use ‹ › to look back at what you did on earlier days or to preview upcoming days; the preview includes reviews that would carry over.
+
+Anything you finish on a day that isn't that day's planned problem (working ahead, catching up, or an optional problem from another day) is listed under **Also done today** for that day. Change the intervals with `review_intervals` in `plan.json`.
 
 ### Optional extensions
 

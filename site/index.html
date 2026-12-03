@@ -589,20 +589,17 @@ const addDays = (s, n) => { const d = parse(s); d.setDate(d.getDate() + n); retu
 const intervals = () => DATA.review_intervals || [1, 2, 4, 7, 15, 30];
 const anchorDay = p => p.optional ? p.date : (p.date && p.date < p.scheduled ? p.date : p.scheduled);
 const dues = p => intervals().map(n => addDays(anchorDay(p), n));
+// Reviews for a day = everything still pending when that day starts (due that day, or carried over
+// from an earlier day because it wasn't done), plus anything reviewed that day outside the schedule.
+// Unfinished reviews therefore roll over to the next day automatically, including in the › preview.
 function reviewsOn(day) {
-  const today = iso(new Date()), out = [];
+  const out = [];
   for (const p of [...DATA.problems, ...(DATA.optional || []).filter(o => o.status !== "todo" && o.date)]) {
-    const ds = dues(p), revs = p.reviews || [];
-    if (day === today) {
-      const past = ds.filter(d => d <= day); if (!past.length) continue;
-      const lastDue = past[past.length - 1], last = revs.filter(r => r <= day).sort().pop() || "";
-      const doneToday = revs.includes(day);
-      if (last >= lastDue && !doneToday) continue;          // already reviewed for this interval
-      out.push({p, stage: past.length, due: lastDue, done: last >= lastDue, overdue: lastDue < day});
-    } else {
-      const k = ds.indexOf(day); if (k < 0) continue;
-      out.push({p, stage: k + 1, due: day, done: revs.some(r => r >= day), overdue: false});
-    }
+    const revs = p.reviews || [], doneOn = revs.includes(day);
+    const past = dues(p).filter(d => d <= day), lastDue = past[past.length - 1];
+    const before = revs.filter(r => r < day).sort().pop() || "";
+    if (lastDue && before < lastDue) out.push({p, stage: past.length, due: lastDue, done: doneOn, overdue: lastDue < day});
+    else if (doneOn) out.push({p, stage: past.length, due: day, done: true, overdue: false, extra: true});
   }
   return out.sort((a, b) => (a.done - b.done) || (b.overdue - a.overdue) || a.due.localeCompare(b.due) || a.p.day - b.p.day);
 }
@@ -627,6 +624,9 @@ function extRows(p) {
       <a class="tt" href="${esc(e.url)}" target="_blank" rel="noopener"><b>${esc(e.label)}</b></a><span class="opt">optional</span></div>`};
   }).filter(Boolean).sort((a, b) => a.done - b.done).map(r => r.html).join("");
 }
+const statusRow = (p, small) => `<div class="trow ${p.status !== "todo" ? "done" : ""}"><button class="chk ${p.status !== "todo" ? "on" : ""}" data-act="status" data-note="${esc(p.note)}" aria-label="Mark as done">${p.status !== "todo" ? "✓" : ""}</button>
+  <span class="tt" data-open="${esc(p.note)}"><b>${p.num}. ${esc(p.title)}</b><small>${small}</small></span>${statusChip(p)}</div>`;
+const shortDate = s => parse(s).toLocaleDateString("en-US", {month: "short", day: "numeric"});
 function renderToday() {
   const today = iso(new Date()), day = DAY || today, isToday = day === today;
   const d = parse(day);
@@ -636,11 +636,19 @@ function renderToday() {
   const np = DATA.problems.find(p => p.scheduled === day);
   let html = "";
   if (np) {
-    html += `<div class="trow ${np.status !== "todo" ? "done" : ""}"><button class="chk ${np.status !== "todo" ? "on" : ""}" data-act="status" data-note="${esc(np.note)}" aria-label="Mark as done">${np.status !== "todo" ? "✓" : ""}</button>
-      <span class="tt" data-open="${esc(np.note)}"><b>${np.num}. ${esc(np.title)}</b><small>Day ${np.day} · ${esc(DATA.phases.find(x => x.key === np.phase).name)}</small></span>${statusChip(np)}</div>`;
+    html += statusRow(np, `Day ${np.day} · ${esc(DATA.phases.find(x => x.key === np.phase).name)}`);
     if (np.extensions?.length) html += `<div class="tk" style="margin-top:8px">Optional extensions</div>${extRows(np)}`;
   } else {
     html += `<div class="tnote">${day < DATA.start_date ? "Before the plan starts." : day > DATA.problems[DATA.problems.length - 1].scheduled ? "The plan is finished." : "Rest day: no new problem. Catch up or review."}</div>`;
+  }
+  // anything solved on this day that isn't the day's own problem or one of its extensions
+  const shown = new Set(np ? [np.note, ...(DATA.optional || []).filter(o => o.parent_day === np.day).map(o => o.note)] : []);
+  const extra = ALL().filter(p => p.status !== "todo" && p.date === day && !shown.has(p.note))
+    .sort((a, b) => a.day - b.day || (a.optional || 0) - (b.optional || 0));
+  if (extra.length) {
+    html += `<div class="tk" style="margin-top:8px">${isToday ? "Also done today" : "Also done this day"}</div>` + extra.map(p => statusRow(p,
+      p.optional ? `Optional · extension of Day ${p.day}`
+        : `Day ${p.day} · ${p.scheduled > day ? `ahead of plan (scheduled ${shortDate(p.scheduled)})` : `catch-up (scheduled ${shortDate(p.scheduled)})`}`)).join("");
   }
   const behind = isToday && DATA.problems.find(p => p.status === "todo" && p.scheduled < today);
   if (behind) html += `<div class="tnote">Catch-up: <a href="#note=${encodeURIComponent(behind.note)}">Day ${behind.day} · ${behind.num}. ${esc(behind.title)}</a> is overdue.</div>`;
@@ -650,9 +658,10 @@ function renderToday() {
   $("#t-rhead").textContent = rs.length ? `Review · ${rs.length - left}/${rs.length} done` : "Review";
   $("#t-reviews").innerHTML = rs.length ? rs.map(r => `<div class="trow ${r.done ? "done" : ""}">
       <button class="chk ${r.done ? "on" : ""}" data-act="review" data-note="${esc(r.p.note)}" ${isToday ? "" : "disabled"} aria-label="Mark reviewed">${r.done ? "✓" : ""}</button>
-      <span class="tt" data-open="${esc(r.p.note)}"><b>${r.p.num}. ${esc(r.p.title)}</b><small>${r.p.optional ? "Optional · " : ""}Day ${r.p.day} · review ${r.stage}/${intervals().length} (+${intervals()[r.stage - 1]}d)</small></span>
+      <span class="tt" data-open="${esc(r.p.note)}"><b>${r.p.num}. ${esc(r.p.title)}</b><small>${r.p.optional ? "Optional · " : ""}Day ${r.p.day} · ${
+        r.extra ? "extra review (not scheduled)" : `review ${r.stage}/${intervals().length} (+${intervals()[r.stage - 1]}d)${r.overdue ? ` · carried over from ${shortDate(r.due)}` : ""}`}</small></span>
       ${r.overdue ? `<span class="st over">${Math.round((parse(day) - parse(r.due)) / 864e5)}d late</span>` : statusChip(r.p)}</div>`).join("")
-    : `<div class="tnote">${isToday ? "Nothing to review today." : "No reviews scheduled."}</div>`;
+    : `<div class="tnote">${isToday ? "Nothing to review today." : day > today ? "No reviews scheduled." : "No reviews this day."}</div>`;
   bindRows($("#today"));
 }
 function bindRows(root) {
