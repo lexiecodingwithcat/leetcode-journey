@@ -1,9 +1,9 @@
 ---
-status: todo        # todo / done / redo (solved, but needs another pass)
-date:               # completion date YYYY-MM-DD; leave empty to use the date of the commit that changed status
+status: redo        # todo / done / redo (solved, but needs another pass)
+date: 2026-12-02    # completion date YYYY-MM-DD; leave empty to use the date of the commit that changed status
 minutes:            # time spent (minutes)
-rating:             # 1 = solved alone, 2 = needed a hint, 3 = needed the solution
-tags: []            # e.g. [two pointers, edge cases]
+rating: 3           # 1 = solved alone, 2 = needed a hint, 3 = needed the solution
+tags: [two pointers, sliding window]  # e.g. [two pointers, edge cases]
 reviews: []         # dates you reviewed it (spaced repetition), e.g. [2026-12-02]
 extras: []          # optional extensions you finished, e.g. [lc35, r1]
 ---
@@ -15,16 +15,40 @@ extras: []          # optional extensions you finished, e.g. [lc35, r1]
 
 ## Approach
 
-<!-- In your own words: what is the key insight, and why does it work? -->
+求满足条件的最长子数组 也就是滑动窗口的变体 -> 找一个最长的连续子数组，里面最多只有两种不同的数字。
+right负责把水果加到篮子里，left负责扔掉水果
+在水果种类大于2的时候开始left指向的那个树的水果，扔一个，left要走一下；如果扔到这个水果变成0就需要把这个种类删掉
 
 ## Code
 
 ```java
+class Solution {
+    public int totalFruit(int[] fruits) {
+        int right = 0;
+        int left = 0;
+        int maxLen = 0;
+        Map<Integer, Integer> map = new HashMap<>();
+        while (right < fruits.length) {
+            map.put(fruits[right], map.getOrDefault(fruits[right], 0) + 1);
+            while (map.size() > 2) {
+                map.put(fruits[left], map.get(fruits[left]) - 1);
+                if (map.get(fruits[left]) == 0) {
+                    map.remove(fruits[left]);
+                }
+                left++;
 
+            }
+            maxLen = Math.max(maxLen, right - left + 1);
+            right++;
+        }
+        return maxLen;
+    }
+
+}
 ```
 
-- Time complexity:
-- Space complexity:
+- Time complexity: O(n)
+- Space complexity: O(1)
 
 ## Pitfalls / Takeaways
 
@@ -32,4 +56,4 @@ extras: []          # optional extensions you finished, e.g. [lc35, r1]
 
 ## Review Log
 
-<!-- On each re-solve, append: date + where you got stuck this time -->
+2026-12-02：要学会把题目翻译成本质；注意get时候的空指针处理；注意要检查循环内每个指针是否更新
