@@ -51,6 +51,7 @@ class Solution {
 ## Pitfalls / Takeaways
 
 2026-12-02：对于remove不太熟练，思考的时候可以想slow指向的是新数组的要抄写的位置。题目很tricky，想不到。
+2026-12-03：做对啦！
 
 ## Review Log
 
