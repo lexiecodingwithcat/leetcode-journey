@@ -598,26 +598,31 @@ const addDays = (s, n) => { const d = parse(s); d.setDate(d.getDate() + n); retu
 const intervals = () => DATA.review_intervals || [1, 2, 4, 7, 15, 30];
 const anchorDay = p => p.optional ? p.date : (p.date && p.date < p.scheduled ? p.date : p.scheduled);
 const dues = p => intervals().map(n => addDays(anchorDay(p), n));
-// Reviews for a day = everything still pending when that day starts (due that day, or carried over
-// from an earlier day because it wasn't done), plus anything reviewed that day outside the schedule.
-// Unfinished reviews therefore roll over to the next day automatically, including in the › preview.
+// Each review stays on the day it's due. Past days can still be opened (‹) and ticked late;
+// a tick is recorded under the due day, so nothing rolls over into later days.
+const reviewable = () => [...DATA.problems, ...(DATA.optional || []).filter(o => o.status !== "todo" && o.date)];
 function reviewsOn(day) {
   const out = [];
-  for (const p of [...DATA.problems, ...(DATA.optional || []).filter(o => o.status !== "todo" && o.date)]) {
-    const revs = p.reviews || [], doneOn = revs.includes(day);
-    const past = dues(p).filter(d => d <= day), lastDue = past[past.length - 1];
-    const before = revs.filter(r => r < day).sort().pop() || "";
-    if (lastDue && before < lastDue) out.push({p, stage: past.length, due: lastDue, done: doneOn, overdue: lastDue < day});
-    else if (doneOn) out.push({p, stage: past.length, due: day, done: true, overdue: false, extra: true});
+  for (const p of reviewable()) {
+    const revs = p.reviews || [], k = dues(p).indexOf(day);
+    if (k >= 0) out.push({p, stage: k + 1, due: day, done: revs.includes(day)});
+    else if (revs.includes(day)) out.push({p, stage: 0, due: day, done: true, extra: true});
   }
-  return out.sort((a, b) => (a.done - b.done) || (b.overdue - a.overdue) || a.due.localeCompare(b.due) || a.p.day - b.p.day);
+  return out.sort((a, b) => (a.done - b.done) || a.p.day - b.p.day || (a.p.optional || 0) - (b.p.optional || 0));
+}
+// days before `day` that still have unticked reviews: {date: count}
+function missedBefore(day) {
+  const m = {};
+  for (const p of reviewable()) for (const d of dues(p)) if (d < day && !(p.reviews || []).includes(d)) m[d] = (m[d] || 0) + 1;
+  return m;
 }
 function nextReviewText(p) {
   if (p.optional && (p.status === "todo" || !p.date)) return "Reviews start once solved";
-  const last = (p.reviews || []).slice().sort().pop() || "";
-  const next = dues(p).find(d => !(last >= d));
-  if (!next) return "Reviews: all done";
-  return next <= iso(new Date()) ? `<span style="color:var(--warn)">Review due</span>` : `Next review: ${next}`;
+  const today = iso(new Date()), revs = p.reviews || [], ds = dues(p);
+  const next = ds.find(d => d >= today && !revs.includes(d));
+  const missed = ds.filter(d => d < today && !revs.includes(d)).length;
+  return (next ? (next === today ? `<span style="color:var(--warn)">Review due today</span>` : `Next review: ${next}`) : "Reviews: all scheduled ones passed")
+    + (missed ? ` (${missed} not ticked on earlier days)` : "");
 }
 const statusChip = p => p.status === "done" ? `<span class="st done">Done</span>` : p.status === "redo" ? `<span class="st redo">To redo</span>` : `<span class="st todo">To do</span>`;
 function extRows(p) {
@@ -665,13 +670,20 @@ function renderToday() {
 
   const rs = reviewsOn(day), left = rs.filter(r => !r.done).length;
   $("#t-rhead").textContent = rs.length ? `Review · ${rs.length - left}/${rs.length} done` : "Review";
-  $("#t-reviews").innerHTML = rs.length ? rs.map(r => `<div class="trow ${r.done ? "done" : ""}">
-      <button class="chk ${r.done ? "on" : ""}" data-act="review" data-note="${esc(r.p.note)}" ${isToday ? "" : "disabled"} aria-label="Mark reviewed">${r.done ? "✓" : ""}</button>
+  let rv = rs.length ? rs.map(r => `<div class="trow ${r.done ? "done" : ""}">
+      <button class="chk ${r.done ? "on" : ""}" data-act="review" data-day="${day}" data-note="${esc(r.p.note)}" ${day > today ? "disabled" : ""} aria-label="Mark reviewed">${r.done ? "✓" : ""}</button>
       <span class="tt" data-open="${esc(r.p.note)}"><b>${r.p.num}. ${esc(r.p.title)}</b><small>${r.p.optional ? "Optional · " : ""}Day ${r.p.day} · ${
-        r.extra ? "extra review (not scheduled)" : `review ${r.stage}/${intervals().length} (+${intervals()[r.stage - 1]}d)${r.overdue ? ` · carried over from ${shortDate(r.due)}` : ""}`}</small></span>
-      ${r.overdue ? `<span class="st over">${Math.round((parse(day) - parse(r.due)) / 864e5)}d late</span>` : statusChip(r.p)}</div>`).join("")
+        r.extra ? "extra review (not scheduled)" : `review ${r.stage}/${intervals().length} (+${intervals()[r.stage - 1]}d)`}</small></span>
+      ${statusChip(r.p)}</div>`).join("")
     : `<div class="tnote">${isToday ? "Nothing to review today." : day > today ? "No reviews scheduled." : "No reviews this day."}</div>`;
+  if (day < today && left) rv += `<div class="tnote">You can still tick these; they're saved under ${shortDate(day)}.</div>`;
+  if (isToday) {
+    const miss = Object.entries(missedBefore(today)).sort();
+    if (miss.length) rv += `<div class="tnote">Not ticked on earlier days: ${miss.map(([d, n]) => `<a href="#" data-day="${d}">${shortDate(d)} (${n})</a>`).join(" · ")}</div>`;
+  }
+  $("#t-reviews").innerHTML = rv;
   bindRows($("#today"));
+  $("#today").querySelectorAll("a[data-day]").forEach(a => a.onclick = e => { e.preventDefault(); DAY = a.dataset.day; renderToday(); });
 }
 function bindRows(root) {
   root.querySelectorAll("[data-open]").forEach(x => x.onclick = () => location.hash = "note=" + encodeURIComponent(x.dataset.open));
@@ -686,10 +698,10 @@ async function toggle(btn) {
   if (!TOKEN || !repoName()) { if (!(await openSettings())) return; }
   const p = findItem(btn.dataset.note), today = iso(new Date());
   if (btn.dataset.act === "status") return toggleStatus(btn, p, today);
-  const isReview = btn.dataset.act === "review", key = isReview ? "reviews" : "extras", val = isReview ? today : btn.dataset.id;
+  const isReview = btn.dataset.act === "review", key = isReview ? "reviews" : "extras", val = isReview ? (btn.dataset.day || today) : btn.dataset.id;
   const was = (p[key] || []).includes(val);
   const ext = !isReview && p.extensions.find(e => e.id === val);
-  const msg = isReview ? `Review: Day ${p.day} · ${p.num} ${p.title}${was ? " (undo)" : ""}`
+  const msg = isReview ? `Review: Day ${p.day} · ${p.num} ${p.title}${val !== today ? ` (for ${val})` : ""}${was ? " (undo)" : ""}`
     : `Extension: Day ${p.day} · ${ext.label.replace(/^Read: /, "read ")}${was ? " (undo)" : " (done)"}`;
   document.querySelectorAll(`button[data-act="${btn.dataset.act}"][data-note="${CSS.escape(p.note)}"]`).forEach(b => b.classList.add("busy"));
   try {
