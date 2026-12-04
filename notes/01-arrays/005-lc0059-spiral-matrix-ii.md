@@ -65,8 +65,8 @@ class Solution {
 }
 ```
 
-- Time complexity:
-- Space complexity:
+- Time complexity: O(n²)
+- Space complexity: O(1)
 
 ## Pitfalls / Takeaways
 
