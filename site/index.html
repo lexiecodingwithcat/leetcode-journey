@@ -229,6 +229,7 @@ dialog .dlg-body{display:flex;flex-direction:column;gap:12px}
 <dialog id="dlg">
   <div class="dlg-body">
     <h3>Connect GitHub</h3>
+    <div id="dlg-why" class="tnote" style="padding:8px 10px;border-radius:6px;background:var(--warn-soft);color:var(--text)" hidden></div>
     <div class="sub">To save notes from this page, it needs a GitHub token that can write to this one repository. The token is stored only in this browser.</div>
     <ol class="sub">
       <li>Open <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">New fine-grained token</a> on GitHub.</li>
@@ -457,9 +458,17 @@ function ghError(e) {
   return e.message || "Network error";
 }
 
+function forgetToken() { TOKEN = null; store.set("lc-token", null); updateGhBtn(); }
+function tokenRejected() { forgetToken(); openSettings("rejected"); }
 function updateGhBtn() { $("#gh-btn").textContent = TOKEN ? "GitHub ✓" : "Connect GitHub"; }
 let dlgResolve;
-function openSettings() {
+const WHY = {
+  missing: "No GitHub token is saved in this browser. Tokens are stored per browser, so a different browser, another device, a private window, or clearing site data means pasting it once more. Your notes are safe either way.",
+  rejected: "GitHub rejected the saved token, so it has most likely expired or been deleted. Create a new one with the same settings (steps below) and paste it here.",
+};
+function openSettings(why) {
+  if (why === undefined) why = TOKEN ? "" : "missing";
+  $("#dlg-why").hidden = !why; $("#dlg-why").textContent = WHY[why] || "";
   const repo = repoName();
   $("#dlg-repo").value = repo; $("#dlg-repo-name").textContent = repo.split("/")[1] || "leetcode-journey";
   $("#dlg-token").value = ""; $("#dlg-token").placeholder = TOKEN ? "Connected · paste a new token to replace it" : "github_pat_…";
@@ -696,7 +705,7 @@ async function toggle(btn) {
     renderToday();
     toast(isReview ? (was ? "Review unmarked" : "Review saved") : (was ? "Extension unmarked" : "Extension marked done"), 2000);
   } catch (e) {
-    toast(ghError(e), 6000); if (e.status === 401) openSettings();
+    toast(ghError(e), 6000); if (e.status === 401) tokenRejected();
     document.querySelectorAll("button.busy").forEach(b => b.classList.remove("busy"));
   }
 }
@@ -718,7 +727,7 @@ async function toggleStatus(btn, p, today) {
     if (VIEW.path === p.note && VIEW.mode === "view") { VIEW.text = text; showView(text); }
     toast(to === "done" ? "Marked done" : "Marked to do", 2000);
   } catch (e) {
-    toast(ghError(e), 6000); if (e.status === 401) openSettings();
+    toast(ghError(e), 6000); if (e.status === 401) tokenRejected();
     btn.classList.remove("busy");
   }
 }
@@ -768,7 +777,7 @@ function showView(text) {
 async function loadText(path) {
   if (TOKEN && repoName()) {
     try { const f = await getFile(path); VIEW.sha = f.sha; return f.text; }
-    catch (e) { if (e.status === 401) toast(ghError(e)); }
+    catch (e) { if (e.status === 401) { forgetToken(); toast(ghError(e)); } }
   }
   const r = await fetch(encPath(path), {cache: "no-store"});
   if (!r.ok) throw new Error(r.status);
@@ -791,7 +800,7 @@ async function edit() {
   if (!TOKEN || !repoName()) { if (!(await openSettings())) return; }
   const btn = $("#d-edit"); if (btn) { btn.disabled = true; btn.textContent = "Loading…"; }
   try { const f = await getFile(VIEW.path); VIEW.sha = f.sha; VIEW.text = f.text; }
-  catch (e) { toast(ghError(e)); setActions(); return; }
+  catch (e) { toast(ghError(e)); setActions(); if (e.status === 401) tokenRejected(); return; }
   openEditor();
 }
 function openEditor() {
@@ -872,7 +881,7 @@ async function save() {
     VIEW.sha = await putFile(path, text, VIEW.isNew ? null : VIEW.sha, msg);
   } catch (e) {
     toast(ghError(e), 6000); btn.disabled = false; btn.textContent = "Save";
-    if (e.status === 401) openSettings();
+    if (e.status === 401) tokenRejected();
     return;
   }
   // reflect the change on the dashboard right away
