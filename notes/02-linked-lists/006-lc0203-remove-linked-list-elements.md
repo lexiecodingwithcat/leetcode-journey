@@ -17,6 +17,7 @@ extras: []          # optional extensions you finished, e.g. [lc35, r1]
 ## Approach
 
 List最重要的是要想到dummyHead，因为链表删除依赖的是“必须找到要删除节点的前一个节点” ，而head本身没有前面的节点，所以不用dummyHead的话需要单独写一段。
+还有就是dummyHead.next = head; 之后不需要把head再赋值给dummy，因为它本身就不是head
 
 ## Code
 
