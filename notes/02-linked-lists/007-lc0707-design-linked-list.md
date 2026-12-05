@@ -17,6 +17,7 @@ extras: []          # optional extensions you finished, e.g. [lc35, r1]
 ## Approach
 
 get / delete：操作的是已经存在的节点，下标范围 0 ~ size-1
+
 add：可以插到末尾，下标范围 0 ~ size
 
 ## Code
