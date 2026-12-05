@@ -16,7 +16,8 @@ extras: []          # optional extensions you finished, e.g. [lc35, r1]
 
 ## Approach
 
-<!-- In your own words: what is the key insight, and why does it work? -->
+get / delete：操作的是已经存在的节点，下标范围 0 ~ size-1
+add：可以插到末尾，下标范围 0 ~ size
 
 ## Code
 
