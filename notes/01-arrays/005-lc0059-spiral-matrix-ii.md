@@ -75,3 +75,4 @@ class Solution {
 ## Review Log
 
 2026-12-03：没什么思路 大概就记得要用Matrix
+2026-12-04：count应该从1开始
