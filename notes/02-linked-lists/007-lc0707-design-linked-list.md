@@ -1,5 +1,5 @@
 ---
-status: todo        # todo / done / redo (solved, but needs another pass)
+status: redo        # todo / done / redo (solved, but needs another pass)
 date: 2026-12-05    # completion date YYYY-MM-DD; leave empty to use the date of the commit that changed status
 minutes:            # time spent (minutes)
 rating: 3           # 1 = solved alone, 2 = needed a hint, 3 = needed the solution
