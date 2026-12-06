@@ -8,7 +8,7 @@ reviews: []         # dates you reviewed it (spaced repetition), e.g. [2026-12-0
 extras: []          # optional extensions you finished, e.g. [lc35, r1]
 ---
 
-# Day 44 · LeetCode 110 · Balanced Binary Tree
+# Day 24 · LeetCode 110 · Balanced Binary Tree
 
 - [LeetCode 110](https://leetcode.com/problems/balanced-binary-tree/)
 - [Carl's article](https://programmercarl.com/0110.平衡二叉树.html)

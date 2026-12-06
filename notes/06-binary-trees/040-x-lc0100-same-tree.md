@@ -8,10 +8,10 @@ reviews: []         # dates you reviewed it (spaced repetition), e.g. [2026-12-0
 extras: []          # optional extensions you finished, e.g. [lc35, r1]
 ---
 
-# Day 40 (optional) · LeetCode 100 · Same Tree
+# Day 22 (optional) · LeetCode 100 · Same Tree
 
 - [LeetCode 100](https://leetcode.com/problems/same-tree/)
-- Optional extension of Day 40 · LeetCode 101 · Symmetric Tree (recommended in [Carl's article](https://programmercarl.com/0101.对称二叉树.html))
+- Optional extension of Day 22 · LeetCode 101 · Symmetric Tree (recommended in [Carl's article](https://programmercarl.com/0101.对称二叉树.html))
 
 ## Approach
 

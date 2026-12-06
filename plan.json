@@ -284,7 +284,7 @@
    "extensions": []
   },
   {
-   "day": 7,
+   "day": 6,
    "id": "007-lc0707",
    "phase": "linkedlist",
    "source": "LeetCode",
@@ -307,7 +307,7 @@
    "extensions": []
   },
   {
-   "day": 8,
+   "day": 7,
    "id": "008-lc0206",
    "phase": "linkedlist",
    "source": "LeetCode",
@@ -330,7 +330,7 @@
    "extensions": []
   },
   {
-   "day": 9,
+   "day": 7,
    "id": "009-lc0024",
    "phase": "linkedlist",
    "source": "LeetCode",
@@ -360,7 +360,7 @@
    ]
   },
   {
-   "day": 10,
+   "day": 8,
    "id": "010-lc0019",
    "phase": "linkedlist",
    "source": "LeetCode",
@@ -383,7 +383,7 @@
    "extensions": []
   },
   {
-   "day": 11,
+   "day": 8,
    "id": "011-lc0160",
    "phase": "linkedlist",
    "source": "LeetCode",
@@ -406,7 +406,7 @@
    "extensions": []
   },
   {
-   "day": 12,
+   "day": 9,
    "id": "012-lc0142",
    "phase": "linkedlist",
    "source": "LeetCode",
@@ -429,7 +429,7 @@
    "extensions": []
   },
   {
-   "day": 13,
+   "day": 9,
    "id": "013-lc0242",
    "phase": "hash",
    "source": "LeetCode",
@@ -471,7 +471,7 @@
    ]
   },
   {
-   "day": 14,
+   "day": 10,
    "id": "014-lc0349",
    "phase": "hash",
    "source": "LeetCode",
@@ -510,7 +510,7 @@
    ]
   },
   {
-   "day": 15,
+   "day": 10,
    "id": "015-lc0202",
    "phase": "hash",
    "source": "LeetCode",
@@ -533,7 +533,7 @@
    "extensions": []
   },
   {
-   "day": 16,
+   "day": 11,
    "id": "016-lc0001",
    "phase": "hash",
    "source": "LeetCode",
@@ -556,7 +556,7 @@
    "extensions": []
   },
   {
-   "day": 17,
+   "day": 11,
    "id": "017-lc0454",
    "phase": "hash",
    "source": "LeetCode",
@@ -579,7 +579,7 @@
    "extensions": []
   },
   {
-   "day": 18,
+   "day": 12,
    "id": "018-lc0383",
    "phase": "hash",
    "source": "LeetCode",
@@ -602,7 +602,7 @@
    "extensions": []
   },
   {
-   "day": 19,
+   "day": 12,
    "id": "019-lc0015",
    "phase": "hash",
    "source": "LeetCode",
@@ -625,7 +625,7 @@
    "extensions": []
   },
   {
-   "day": 20,
+   "day": 13,
    "id": "020-lc0018",
    "phase": "hash",
    "source": "LeetCode",
@@ -648,7 +648,7 @@
    "extensions": []
   },
   {
-   "day": 21,
+   "day": 13,
    "id": "021-lc0344",
    "phase": "string",
    "source": "LeetCode",
@@ -671,7 +671,7 @@
    "extensions": []
   },
   {
-   "day": 22,
+   "day": 14,
    "id": "022-lc0541",
    "phase": "string",
    "source": "LeetCode",
@@ -694,7 +694,7 @@
    "extensions": []
   },
   {
-   "day": 23,
+   "day": 14,
    "id": "023-km0054",
    "phase": "string",
    "source": "Kamacoder",
@@ -720,7 +720,7 @@
    ]
   },
   {
-   "day": 24,
+   "day": 15,
    "id": "024-lc0151",
    "phase": "string",
    "source": "LeetCode",
@@ -743,7 +743,7 @@
    "extensions": []
   },
   {
-   "day": 25,
+   "day": 15,
    "id": "025-km0055",
    "phase": "string",
    "source": "Kamacoder",
@@ -769,7 +769,7 @@
    ]
   },
   {
-   "day": 26,
+   "day": 16,
    "id": "026-lc0028",
    "phase": "string",
    "source": "LeetCode",
@@ -792,7 +792,7 @@
    "extensions": []
   },
   {
-   "day": 27,
+   "day": 16,
    "id": "027-lc0459",
    "phase": "string",
    "source": "LeetCode",
@@ -815,7 +815,7 @@
    "extensions": []
   },
   {
-   "day": 28,
+   "day": 17,
    "id": "028-lc0232",
    "phase": "stackqueue",
    "source": "LeetCode",
@@ -845,7 +845,7 @@
    ]
   },
   {
-   "day": 29,
+   "day": 17,
    "id": "029-lc0225",
    "phase": "stackqueue",
    "source": "LeetCode",
@@ -868,7 +868,7 @@
    "extensions": []
   },
   {
-   "day": 30,
+   "day": 18,
    "id": "030-lc0020",
    "phase": "stackqueue",
    "source": "LeetCode",
@@ -891,7 +891,7 @@
    "extensions": []
   },
   {
-   "day": 31,
+   "day": 18,
    "id": "031-lc1047",
    "phase": "stackqueue",
    "source": "LeetCode",
@@ -914,7 +914,7 @@
    "extensions": []
   },
   {
-   "day": 32,
+   "day": 19,
    "id": "032-lc0150",
    "phase": "stackqueue",
    "source": "LeetCode",
@@ -934,40 +934,42 @@
      "url": "https://github.com/youngyangyang04/leetcode-master/blob/master/problems/0150.逆波兰表达式求值.md"
     }
    ],
-   "extensions": []
-  },
-  {
-   "day": 33,
-   "id": "033-lc0239",
-   "phase": "stackqueue",
-   "source": "LeetCode",
-   "num": 239,
-   "title": "Sliding Window Maximum",
-   "links": [
-    {
-     "label": "LeetCode 239",
-     "url": "https://leetcode.com/problems/sliding-window-maximum/"
-    },
-    {
-     "label": "Carl's article",
-     "url": "https://programmercarl.com/0239.滑动窗口最大值.html"
-    },
-    {
-     "label": "Article on GitHub",
-     "url": "https://github.com/youngyangyang04/leetcode-master/blob/master/problems/0239.滑动窗口最大值.md"
-    }
-   ],
    "extensions": [
     {
-     "id": "r1",
+     "id": "lc239",
+     "type": "problem",
+     "label": "LeetCode 239 · Sliding Window Maximum",
+     "url": "https://leetcode.com/problems/sliding-window-maximum/",
+     "note_id": "032-x-lc0239",
+     "title": "Sliding Window Maximum",
+     "num": 239,
+     "source": "LeetCode",
+     "links": [
+      {
+       "label": "LeetCode 239",
+       "url": "https://leetcode.com/problems/sliding-window-maximum/"
+      },
+      {
+       "label": "Carl's article",
+       "url": "https://programmercarl.com/0239.滑动窗口最大值.html"
+      },
+      {
+       "label": "Article on GitHub",
+       "url": "https://github.com/youngyangyang04/leetcode-master/blob/master/problems/0239.滑动窗口最大值.md"
+      }
+     ],
+     "hard": true
+    },
+    {
+     "id": "lc239-r1",
      "type": "reading",
-     "label": "Read: The monotonic queue is not a fixed template; notes on deque",
+     "label": "Read: The monotonic queue is not a fixed template; notes on deque (LeetCode 239)",
      "url": "https://programmercarl.com/0239.滑动窗口最大值.html"
     }
    ]
   },
   {
-   "day": 34,
+   "day": 19,
    "id": "034-lc0347",
    "phase": "stackqueue",
    "source": "LeetCode",
@@ -997,7 +999,7 @@
    ]
   },
   {
-   "day": 35,
+   "day": 20,
    "id": "035-lc0144",
    "phase": "tree",
    "source": "LeetCode",
@@ -1028,7 +1030,7 @@
    "extensions": []
   },
   {
-   "day": 36,
+   "day": 20,
    "id": "036-lc0144",
    "phase": "tree",
    "source": "LeetCode",
@@ -1059,7 +1061,7 @@
    "extensions": []
   },
   {
-   "day": 37,
+   "day": 21,
    "id": "037-lc0102",
    "phase": "tree",
    "source": "LeetCode",
@@ -1098,7 +1100,7 @@
    "extensions": []
   },
   {
-   "day": 38,
+   "day": 21,
    "id": "038-lc0515",
    "phase": "tree",
    "source": "LeetCode",
@@ -1129,7 +1131,7 @@
    "extensions": []
   },
   {
-   "day": 39,
+   "day": 22,
    "id": "039-lc0226",
    "phase": "tree",
    "source": "LeetCode",
@@ -1159,7 +1161,7 @@
    ]
   },
   {
-   "day": 40,
+   "day": 22,
    "id": "040-lc0101",
    "phase": "tree",
    "source": "LeetCode",
@@ -1201,7 +1203,7 @@
    ]
   },
   {
-   "day": 41,
+   "day": 23,
    "id": "041-lc0104",
    "phase": "tree",
    "source": "LeetCode",
@@ -1234,7 +1236,7 @@
    ]
   },
   {
-   "day": 42,
+   "day": 23,
    "id": "042-lc0111",
    "phase": "tree",
    "source": "LeetCode",
@@ -1257,7 +1259,7 @@
    "extensions": []
   },
   {
-   "day": 43,
+   "day": 24,
    "id": "043-lc0222",
    "phase": "tree",
    "source": "LeetCode",
@@ -1280,7 +1282,7 @@
    "extensions": []
   },
   {
-   "day": 44,
+   "day": 24,
    "id": "044-lc0110",
    "phase": "tree",
    "source": "LeetCode",
@@ -1303,7 +1305,7 @@
    "extensions": []
   },
   {
-   "day": 45,
+   "day": 25,
    "id": "045-lc0257",
    "phase": "tree",
    "source": "LeetCode",
@@ -1333,7 +1335,7 @@
    ]
   },
   {
-   "day": 46,
+   "day": 25,
    "id": "046-lc0404",
    "phase": "tree",
    "source": "LeetCode",
@@ -1356,7 +1358,7 @@
    "extensions": []
   },
   {
-   "day": 47,
+   "day": 26,
    "id": "047-lc0513",
    "phase": "tree",
    "source": "LeetCode",
@@ -1379,7 +1381,7 @@
    "extensions": []
   },
   {
-   "day": 48,
+   "day": 26,
    "id": "048-lc0112",
    "phase": "tree",
    "source": "LeetCode",
@@ -1412,7 +1414,7 @@
    ]
   },
   {
-   "day": 49,
+   "day": 27,
    "id": "049-lc0106",
    "phase": "tree",
    "source": "LeetCode",
@@ -1445,7 +1447,7 @@
    ]
   },
   {
-   "day": 50,
+   "day": 27,
    "id": "050-lc0654",
    "phase": "tree",
    "source": "LeetCode",
@@ -1475,7 +1477,7 @@
    ]
   },
   {
-   "day": 51,
+   "day": 28,
    "id": "051-lc0617",
    "phase": "tree",
    "source": "LeetCode",
@@ -1505,7 +1507,7 @@
    ]
   },
   {
-   "day": 52,
+   "day": 28,
    "id": "052-lc0700",
    "phase": "tree",
    "source": "LeetCode",
@@ -1528,7 +1530,7 @@
    "extensions": []
   },
   {
-   "day": 53,
+   "day": 29,
    "id": "053-lc0098",
    "phase": "tree",
    "source": "LeetCode",
@@ -1551,7 +1553,7 @@
    "extensions": []
   },
   {
-   "day": 54,
+   "day": 29,
    "id": "054-lc0530",
    "phase": "tree",
    "source": "LeetCode",
@@ -1574,7 +1576,7 @@
    "extensions": []
   },
   {
-   "day": 55,
+   "day": 30,
    "id": "055-lc0501",
    "phase": "tree",
    "source": "LeetCode",
@@ -1597,7 +1599,7 @@
    "extensions": []
   },
   {
-   "day": 56,
+   "day": 30,
    "id": "056-lc0236",
    "phase": "tree",
    "source": "LeetCode",
@@ -1620,7 +1622,7 @@
    "extensions": []
   },
   {
-   "day": 57,
+   "day": 31,
    "id": "057-lc0235",
    "phase": "tree",
    "source": "LeetCode",
@@ -1643,7 +1645,7 @@
    "extensions": []
   },
   {
-   "day": 58,
+   "day": 31,
    "id": "058-lc0701",
    "phase": "tree",
    "source": "LeetCode",
@@ -1666,7 +1668,7 @@
    "extensions": []
   },
   {
-   "day": 59,
+   "day": 32,
    "id": "059-lc0450",
    "phase": "tree",
    "source": "LeetCode",
@@ -1689,7 +1691,7 @@
    "extensions": []
   },
   {
-   "day": 60,
+   "day": 32,
    "id": "060-lc0669",
    "phase": "tree",
    "source": "LeetCode",
@@ -1712,7 +1714,7 @@
    "extensions": []
   },
   {
-   "day": 61,
+   "day": 33,
    "id": "061-lc0108",
    "phase": "tree",
    "source": "LeetCode",
@@ -1735,7 +1737,7 @@
    "extensions": []
   },
   {
-   "day": 62,
+   "day": 33,
    "id": "062-lc0538",
    "phase": "tree",
    "source": "LeetCode",
@@ -1758,7 +1760,7 @@
    "extensions": []
   },
   {
-   "day": 63,
+   "day": 34,
    "id": "063-lc0077",
    "phase": "backtracking",
    "source": "LeetCode",
@@ -1781,7 +1783,7 @@
    "extensions": []
   },
   {
-   "day": 64,
+   "day": 34,
    "id": "064-lc0216",
    "phase": "backtracking",
    "source": "LeetCode",
@@ -1804,7 +1806,7 @@
    "extensions": []
   },
   {
-   "day": 65,
+   "day": 35,
    "id": "065-lc0017",
    "phase": "backtracking",
    "source": "LeetCode",
@@ -1827,7 +1829,7 @@
    "extensions": []
   },
   {
-   "day": 66,
+   "day": 35,
    "id": "066-lc0039",
    "phase": "backtracking",
    "source": "LeetCode",
@@ -1850,7 +1852,7 @@
    "extensions": []
   },
   {
-   "day": 67,
+   "day": 36,
    "id": "067-lc0040",
    "phase": "backtracking",
    "source": "LeetCode",
@@ -1873,7 +1875,7 @@
    "extensions": []
   },
   {
-   "day": 68,
+   "day": 36,
    "id": "068-lc0131",
    "phase": "backtracking",
    "source": "LeetCode",
@@ -1896,7 +1898,7 @@
    "extensions": []
   },
   {
-   "day": 69,
+   "day": 37,
    "id": "069-lc0093",
    "phase": "backtracking",
    "source": "LeetCode",
@@ -1919,7 +1921,7 @@
    "extensions": []
   },
   {
-   "day": 70,
+   "day": 37,
    "id": "070-lc0078",
    "phase": "backtracking",
    "source": "LeetCode",
@@ -1942,7 +1944,7 @@
    "extensions": []
   },
   {
-   "day": 71,
+   "day": 38,
    "id": "071-lc0090",
    "phase": "backtracking",
    "source": "LeetCode",
@@ -1965,7 +1967,7 @@
    "extensions": []
   },
   {
-   "day": 72,
+   "day": 38,
    "id": "072-lc0491",
    "phase": "backtracking",
    "source": "LeetCode",
@@ -1988,7 +1990,7 @@
    "extensions": []
   },
   {
-   "day": 73,
+   "day": 39,
    "id": "073-lc0046",
    "phase": "backtracking",
    "source": "LeetCode",
@@ -2011,7 +2013,7 @@
    "extensions": []
   },
   {
-   "day": 74,
+   "day": 39,
    "id": "074-lc0047",
    "phase": "backtracking",
    "source": "LeetCode",
@@ -2037,80 +2039,86 @@
      "type": "reading",
      "label": "Read: Why de-duplicating with used[i-1] == true also works, and why false prunes more",
      "url": "https://programmercarl.com/0047.全排列II.html"
+    },
+    {
+     "id": "lc332",
+     "type": "problem",
+     "label": "LeetCode 332 · Reconstruct Itinerary",
+     "url": "https://leetcode.com/problems/reconstruct-itinerary/",
+     "note_id": "074-x-lc0332",
+     "title": "Reconstruct Itinerary",
+     "num": 332,
+     "source": "LeetCode",
+     "links": [
+      {
+       "label": "LeetCode 332",
+       "url": "https://leetcode.com/problems/reconstruct-itinerary/"
+      },
+      {
+       "label": "Carl's article",
+       "url": "https://programmercarl.com/0332.重新安排行程.html"
+      },
+      {
+       "label": "Article on GitHub",
+       "url": "https://github.com/youngyangyang04/leetcode-master/blob/master/problems/0332.重新安排行程.md"
+      }
+     ],
+     "hard": true
+    },
+    {
+     "id": "lc51",
+     "type": "problem",
+     "label": "LeetCode 51 · N-Queens",
+     "url": "https://leetcode.com/problems/n-queens/",
+     "note_id": "074-x-lc0051",
+     "title": "N-Queens",
+     "num": 51,
+     "source": "LeetCode",
+     "links": [
+      {
+       "label": "LeetCode 51",
+       "url": "https://leetcode.com/problems/n-queens/"
+      },
+      {
+       "label": "Carl's article",
+       "url": "https://programmercarl.com/0051.N皇后.html"
+      },
+      {
+       "label": "Article on GitHub",
+       "url": "https://github.com/youngyangyang04/leetcode-master/blob/master/problems/0051.N皇后.md"
+      }
+     ],
+     "hard": true
+    },
+    {
+     "id": "lc37",
+     "type": "problem",
+     "label": "LeetCode 37 · Sudoku Solver",
+     "url": "https://leetcode.com/problems/sudoku-solver/",
+     "note_id": "074-x-lc0037",
+     "title": "Sudoku Solver",
+     "num": 37,
+     "source": "LeetCode",
+     "links": [
+      {
+       "label": "LeetCode 37",
+       "url": "https://leetcode.com/problems/sudoku-solver/"
+      },
+      {
+       "label": "Carl's article",
+       "url": "https://programmercarl.com/0037.解数独.html"
+      },
+      {
+       "label": "Article on GitHub",
+       "url": "https://github.com/youngyangyang04/leetcode-master/blob/master/problems/0037.解数独.md"
+      }
+     ],
+     "hard": true
     }
    ]
   },
   {
-   "day": 75,
-   "id": "075-lc0332",
-   "phase": "backtracking",
-   "source": "LeetCode",
-   "num": 332,
-   "title": "Reconstruct Itinerary",
-   "links": [
-    {
-     "label": "LeetCode 332",
-     "url": "https://leetcode.com/problems/reconstruct-itinerary/"
-    },
-    {
-     "label": "Carl's article",
-     "url": "https://programmercarl.com/0332.重新安排行程.html"
-    },
-    {
-     "label": "Article on GitHub",
-     "url": "https://github.com/youngyangyang04/leetcode-master/blob/master/problems/0332.重新安排行程.md"
-    }
-   ],
-   "extensions": []
-  },
-  {
-   "day": 76,
-   "id": "076-lc0051",
-   "phase": "backtracking",
-   "source": "LeetCode",
-   "num": 51,
-   "title": "N-Queens",
-   "links": [
-    {
-     "label": "LeetCode 51",
-     "url": "https://leetcode.com/problems/n-queens/"
-    },
-    {
-     "label": "Carl's article",
-     "url": "https://programmercarl.com/0051.N皇后.html"
-    },
-    {
-     "label": "Article on GitHub",
-     "url": "https://github.com/youngyangyang04/leetcode-master/blob/master/problems/0051.N皇后.md"
-    }
-   ],
-   "extensions": []
-  },
-  {
-   "day": 77,
-   "id": "077-lc0037",
-   "phase": "backtracking",
-   "source": "LeetCode",
-   "num": 37,
-   "title": "Sudoku Solver",
-   "links": [
-    {
-     "label": "LeetCode 37",
-     "url": "https://leetcode.com/problems/sudoku-solver/"
-    },
-    {
-     "label": "Carl's article",
-     "url": "https://programmercarl.com/0037.解数独.html"
-    },
-    {
-     "label": "Article on GitHub",
-     "url": "https://github.com/youngyangyang04/leetcode-master/blob/master/problems/0037.解数独.md"
-    }
-   ],
-   "extensions": []
-  },
-  {
-   "day": 78,
+   "day": 40,
    "id": "078-lc0455",
    "phase": "greedy",
    "source": "LeetCode",
@@ -2133,7 +2141,7 @@
    "extensions": []
   },
   {
-   "day": 79,
+   "day": 40,
    "id": "079-lc0376",
    "phase": "greedy",
    "source": "LeetCode",
@@ -2156,7 +2164,7 @@
    "extensions": []
   },
   {
-   "day": 80,
+   "day": 41,
    "id": "080-lc0053",
    "phase": "greedy",
    "source": "LeetCode",
@@ -2179,7 +2187,7 @@
    "extensions": []
   },
   {
-   "day": 81,
+   "day": 41,
    "id": "081-lc0122",
    "phase": "greedy",
    "source": "LeetCode",
@@ -2202,7 +2210,7 @@
    "extensions": []
   },
   {
-   "day": 82,
+   "day": 42,
    "id": "082-lc0055",
    "phase": "greedy",
    "source": "LeetCode",
@@ -2225,7 +2233,7 @@
    "extensions": []
   },
   {
-   "day": 83,
+   "day": 42,
    "id": "083-lc0045",
    "phase": "greedy",
    "source": "LeetCode",
@@ -2248,7 +2256,7 @@
    "extensions": []
   },
   {
-   "day": 84,
+   "day": 43,
    "id": "084-lc1005",
    "phase": "greedy",
    "source": "LeetCode",
@@ -2271,7 +2279,7 @@
    "extensions": []
   },
   {
-   "day": 85,
+   "day": 43,
    "id": "085-lc0134",
    "phase": "greedy",
    "source": "LeetCode",
@@ -2291,33 +2299,36 @@
      "url": "https://github.com/youngyangyang04/leetcode-master/blob/master/problems/0134.加油站.md"
     }
    ],
-   "extensions": []
-  },
-  {
-   "day": 86,
-   "id": "086-lc0135",
-   "phase": "greedy",
-   "source": "LeetCode",
-   "num": 135,
-   "title": "Candy",
-   "links": [
+   "extensions": [
     {
-     "label": "LeetCode 135",
-     "url": "https://leetcode.com/problems/candy/"
-    },
-    {
-     "label": "Carl's article",
-     "url": "https://programmercarl.com/0135.分发糖果.html"
-    },
-    {
-     "label": "Article on GitHub",
-     "url": "https://github.com/youngyangyang04/leetcode-master/blob/master/problems/0135.分发糖果.md"
+     "id": "lc135",
+     "type": "problem",
+     "label": "LeetCode 135 · Candy",
+     "url": "https://leetcode.com/problems/candy/",
+     "note_id": "085-x-lc0135",
+     "title": "Candy",
+     "num": 135,
+     "source": "LeetCode",
+     "links": [
+      {
+       "label": "LeetCode 135",
+       "url": "https://leetcode.com/problems/candy/"
+      },
+      {
+       "label": "Carl's article",
+       "url": "https://programmercarl.com/0135.分发糖果.html"
+      },
+      {
+       "label": "Article on GitHub",
+       "url": "https://github.com/youngyangyang04/leetcode-master/blob/master/problems/0135.分发糖果.md"
+      }
+     ],
+     "hard": true
     }
-   ],
-   "extensions": []
+   ]
   },
   {
-   "day": 87,
+   "day": 44,
    "id": "087-lc0860",
    "phase": "greedy",
    "source": "LeetCode",
@@ -2340,7 +2351,7 @@
    "extensions": []
   },
   {
-   "day": 88,
+   "day": 44,
    "id": "088-lc0406",
    "phase": "greedy",
    "source": "LeetCode",
@@ -2363,7 +2374,7 @@
    "extensions": []
   },
   {
-   "day": 89,
+   "day": 45,
    "id": "089-lc0452",
    "phase": "greedy",
    "source": "LeetCode",
@@ -2386,7 +2397,7 @@
    "extensions": []
   },
   {
-   "day": 90,
+   "day": 45,
    "id": "090-lc0435",
    "phase": "greedy",
    "source": "LeetCode",
@@ -2409,7 +2420,7 @@
    "extensions": []
   },
   {
-   "day": 91,
+   "day": 46,
    "id": "091-lc0763",
    "phase": "greedy",
    "source": "LeetCode",
@@ -2432,7 +2443,7 @@
    "extensions": []
   },
   {
-   "day": 92,
+   "day": 46,
    "id": "092-lc0056",
    "phase": "greedy",
    "source": "LeetCode",
@@ -2455,7 +2466,7 @@
    "extensions": []
   },
   {
-   "day": 93,
+   "day": 47,
    "id": "093-lc0738",
    "phase": "greedy",
    "source": "LeetCode",
@@ -2475,33 +2486,36 @@
      "url": "https://github.com/youngyangyang04/leetcode-master/blob/master/problems/0738.单调递增的数字.md"
     }
    ],
-   "extensions": []
-  },
-  {
-   "day": 94,
-   "id": "094-lc0968",
-   "phase": "greedy",
-   "source": "LeetCode",
-   "num": 968,
-   "title": "Binary Tree Cameras",
-   "links": [
+   "extensions": [
     {
-     "label": "LeetCode 968",
-     "url": "https://leetcode.com/problems/binary-tree-cameras/"
-    },
-    {
-     "label": "Carl's article",
-     "url": "https://programmercarl.com/0968.监控二叉树.html"
-    },
-    {
-     "label": "Article on GitHub",
-     "url": "https://github.com/youngyangyang04/leetcode-master/blob/master/problems/0968.监控二叉树.md"
+     "id": "lc968",
+     "type": "problem",
+     "label": "LeetCode 968 · Binary Tree Cameras",
+     "url": "https://leetcode.com/problems/binary-tree-cameras/",
+     "note_id": "093-x-lc0968",
+     "title": "Binary Tree Cameras",
+     "num": 968,
+     "source": "LeetCode",
+     "links": [
+      {
+       "label": "LeetCode 968",
+       "url": "https://leetcode.com/problems/binary-tree-cameras/"
+      },
+      {
+       "label": "Carl's article",
+       "url": "https://programmercarl.com/0968.监控二叉树.html"
+      },
+      {
+       "label": "Article on GitHub",
+       "url": "https://github.com/youngyangyang04/leetcode-master/blob/master/problems/0968.监控二叉树.md"
+      }
+     ],
+     "hard": true
     }
-   ],
-   "extensions": []
+   ]
   },
   {
-   "day": 95,
+   "day": 47,
    "id": "095-lc0509",
    "phase": "dp",
    "source": "LeetCode",
@@ -2524,7 +2538,7 @@
    "extensions": []
   },
   {
-   "day": 96,
+   "day": 48,
    "id": "096-lc0070",
    "phase": "dp",
    "source": "LeetCode",
@@ -2554,7 +2568,7 @@
    ]
   },
   {
-   "day": 97,
+   "day": 48,
    "id": "097-lc0746",
    "phase": "dp",
    "source": "LeetCode",
@@ -2584,7 +2598,7 @@
    ]
   },
   {
-   "day": 98,
+   "day": 49,
    "id": "098-lc0062",
    "phase": "dp",
    "source": "LeetCode",
@@ -2607,7 +2621,7 @@
    "extensions": []
   },
   {
-   "day": 99,
+   "day": 49,
    "id": "099-lc0063",
    "phase": "dp",
    "source": "LeetCode",
@@ -2630,7 +2644,7 @@
    "extensions": []
   },
   {
-   "day": 100,
+   "day": 50,
    "id": "100-lc0343",
    "phase": "dp",
    "source": "LeetCode",
@@ -2653,7 +2667,7 @@
    "extensions": []
   },
   {
-   "day": 101,
+   "day": 50,
    "id": "101-lc0096",
    "phase": "dp",
    "source": "LeetCode",
@@ -2676,7 +2690,7 @@
    "extensions": []
   },
   {
-   "day": 102,
+   "day": 51,
    "id": "102-km0046",
    "phase": "dp",
    "source": "Kamacoder",
@@ -2695,7 +2709,7 @@
    "extensions": []
   },
   {
-   "day": 103,
+   "day": 51,
    "id": "103-lc0416",
    "phase": "dp",
    "source": "LeetCode",
@@ -2718,7 +2732,7 @@
    "extensions": []
   },
   {
-   "day": 104,
+   "day": 52,
    "id": "104-lc1049",
    "phase": "dp",
    "source": "LeetCode",
@@ -2741,7 +2755,7 @@
    "extensions": []
   },
   {
-   "day": 105,
+   "day": 52,
    "id": "105-lc0494",
    "phase": "dp",
    "source": "LeetCode",
@@ -2771,7 +2785,7 @@
    ]
   },
   {
-   "day": 106,
+   "day": 53,
    "id": "106-lc0474",
    "phase": "dp",
    "source": "LeetCode",
@@ -2794,7 +2808,7 @@
    "extensions": []
   },
   {
-   "day": 107,
+   "day": 53,
    "id": "107-km0052",
    "phase": "dp",
    "source": "Kamacoder",
@@ -2813,7 +2827,7 @@
    "extensions": []
   },
   {
-   "day": 108,
+   "day": 54,
    "id": "108-lc0518",
    "phase": "dp",
    "source": "LeetCode",
@@ -2836,7 +2850,7 @@
    "extensions": []
   },
   {
-   "day": 109,
+   "day": 54,
    "id": "109-lc0377",
    "phase": "dp",
    "source": "LeetCode",
@@ -2859,7 +2873,7 @@
    "extensions": []
   },
   {
-   "day": 110,
+   "day": 55,
    "id": "110-km0057",
    "phase": "dp",
    "source": "Kamacoder",
@@ -2878,7 +2892,7 @@
    "extensions": []
   },
   {
-   "day": 111,
+   "day": 55,
    "id": "111-lc0322",
    "phase": "dp",
    "source": "LeetCode",
@@ -2901,7 +2915,7 @@
    "extensions": []
   },
   {
-   "day": 112,
+   "day": 56,
    "id": "112-lc0279",
    "phase": "dp",
    "source": "LeetCode",
@@ -2924,7 +2938,7 @@
    "extensions": []
   },
   {
-   "day": 113,
+   "day": 56,
    "id": "113-lc0139",
    "phase": "dp",
    "source": "LeetCode",
@@ -2954,7 +2968,7 @@
    ]
   },
   {
-   "day": 114,
+   "day": 57,
    "id": "114-lc0198",
    "phase": "dp",
    "source": "LeetCode",
@@ -2977,7 +2991,7 @@
    "extensions": []
   },
   {
-   "day": 115,
+   "day": 57,
    "id": "115-lc0213",
    "phase": "dp",
    "source": "LeetCode",
@@ -3000,7 +3014,7 @@
    "extensions": []
   },
   {
-   "day": 116,
+   "day": 58,
    "id": "116-lc0337",
    "phase": "dp",
    "source": "LeetCode",
@@ -3023,7 +3037,7 @@
    "extensions": []
   },
   {
-   "day": 117,
+   "day": 58,
    "id": "117-lc0121",
    "phase": "dp",
    "source": "LeetCode",
@@ -3046,7 +3060,7 @@
    "extensions": []
   },
   {
-   "day": 118,
+   "day": 59,
    "id": "118-lc0122",
    "phase": "dp",
    "source": "LeetCode",
@@ -3066,63 +3080,67 @@
      "url": "https://github.com/youngyangyang04/leetcode-master/blob/master/problems/0122.买卖股票的最佳时机II（动态规划）.md"
     }
    ],
-   "extensions": []
-  },
-  {
-   "day": 119,
-   "id": "119-lc0123",
-   "phase": "dp",
-   "source": "LeetCode",
-   "num": 123,
-   "title": "Best Time to Buy and Sell Stock III",
-   "links": [
-    {
-     "label": "LeetCode 123",
-     "url": "https://leetcode.com/problems/best-time-to-buy-and-sell-stock-iii/"
-    },
-    {
-     "label": "Carl's article",
-     "url": "https://programmercarl.com/0123.买卖股票的最佳时机III.html"
-    },
-    {
-     "label": "Article on GitHub",
-     "url": "https://github.com/youngyangyang04/leetcode-master/blob/master/problems/0123.买卖股票的最佳时机III.md"
-    }
-   ],
    "extensions": [
     {
-     "id": "r1",
+     "id": "lc123",
+     "type": "problem",
+     "label": "LeetCode 123 · Best Time to Buy and Sell Stock III",
+     "url": "https://leetcode.com/problems/best-time-to-buy-and-sell-stock-iii/",
+     "note_id": "118-x-lc0123",
+     "title": "Best Time to Buy and Sell Stock III",
+     "num": 123,
+     "source": "LeetCode",
+     "links": [
+      {
+       "label": "LeetCode 123",
+       "url": "https://leetcode.com/problems/best-time-to-buy-and-sell-stock-iii/"
+      },
+      {
+       "label": "Carl's article",
+       "url": "https://programmercarl.com/0123.买卖股票的最佳时机III.html"
+      },
+      {
+       "label": "Article on GitHub",
+       "url": "https://github.com/youngyangyang04/leetcode-master/blob/master/problems/0123.买卖股票的最佳时机III.md"
+      }
+     ],
+     "hard": true
+    },
+    {
+     "id": "lc123-r1",
      "type": "reading",
-     "label": "Read: Dropping the \"no operation\" state to simplify the DP",
+     "label": "Read: Dropping the \"no operation\" state to simplify the DP (LeetCode 123)",
      "url": "https://programmercarl.com/0123.买卖股票的最佳时机III.html"
+    },
+    {
+     "id": "lc188",
+     "type": "problem",
+     "label": "LeetCode 188 · Best Time to Buy and Sell Stock IV",
+     "url": "https://leetcode.com/problems/best-time-to-buy-and-sell-stock-iv/",
+     "note_id": "118-x-lc0188",
+     "title": "Best Time to Buy and Sell Stock IV",
+     "num": 188,
+     "source": "LeetCode",
+     "links": [
+      {
+       "label": "LeetCode 188",
+       "url": "https://leetcode.com/problems/best-time-to-buy-and-sell-stock-iv/"
+      },
+      {
+       "label": "Carl's article",
+       "url": "https://programmercarl.com/0188.买卖股票的最佳时机IV.html"
+      },
+      {
+       "label": "Article on GitHub",
+       "url": "https://github.com/youngyangyang04/leetcode-master/blob/master/problems/0188.买卖股票的最佳时机IV.md"
+      }
+     ],
+     "hard": true
     }
    ]
   },
   {
-   "day": 120,
-   "id": "120-lc0188",
-   "phase": "dp",
-   "source": "LeetCode",
-   "num": 188,
-   "title": "Best Time to Buy and Sell Stock IV",
-   "links": [
-    {
-     "label": "LeetCode 188",
-     "url": "https://leetcode.com/problems/best-time-to-buy-and-sell-stock-iv/"
-    },
-    {
-     "label": "Carl's article",
-     "url": "https://programmercarl.com/0188.买卖股票的最佳时机IV.html"
-    },
-    {
-     "label": "Article on GitHub",
-     "url": "https://github.com/youngyangyang04/leetcode-master/blob/master/problems/0188.买卖股票的最佳时机IV.md"
-    }
-   ],
-   "extensions": []
-  },
-  {
-   "day": 121,
+   "day": 59,
    "id": "121-lc0309",
    "phase": "dp",
    "source": "LeetCode",
@@ -3145,7 +3163,7 @@
    "extensions": []
   },
   {
-   "day": 122,
+   "day": 60,
    "id": "122-lc0714",
    "phase": "dp",
    "source": "LeetCode",
@@ -3168,7 +3186,7 @@
    "extensions": []
   },
   {
-   "day": 123,
+   "day": 60,
    "id": "123-lc0300",
    "phase": "dp",
    "source": "LeetCode",
@@ -3191,7 +3209,7 @@
    "extensions": []
   },
   {
-   "day": 124,
+   "day": 61,
    "id": "124-lc0674",
    "phase": "dp",
    "source": "LeetCode",
@@ -3214,7 +3232,7 @@
    "extensions": []
   },
   {
-   "day": 125,
+   "day": 61,
    "id": "125-lc0718",
    "phase": "dp",
    "source": "LeetCode",
@@ -3244,7 +3262,7 @@
    ]
   },
   {
-   "day": 126,
+   "day": 62,
    "id": "126-lc1143",
    "phase": "dp",
    "source": "LeetCode",
@@ -3267,7 +3285,7 @@
    "extensions": []
   },
   {
-   "day": 127,
+   "day": 62,
    "id": "127-lc1035",
    "phase": "dp",
    "source": "LeetCode",
@@ -3290,7 +3308,7 @@
    "extensions": []
   },
   {
-   "day": 128,
+   "day": 63,
    "id": "128-lc0053",
    "phase": "dp",
    "source": "LeetCode",
@@ -3313,7 +3331,7 @@
    "extensions": []
   },
   {
-   "day": 129,
+   "day": 63,
    "id": "129-lc0392",
    "phase": "dp",
    "source": "LeetCode",
@@ -3333,33 +3351,36 @@
      "url": "https://github.com/youngyangyang04/leetcode-master/blob/master/problems/0392.判断子序列.md"
     }
    ],
-   "extensions": []
-  },
-  {
-   "day": 130,
-   "id": "130-lc0115",
-   "phase": "dp",
-   "source": "LeetCode",
-   "num": 115,
-   "title": "Distinct Subsequences",
-   "links": [
+   "extensions": [
     {
-     "label": "LeetCode 115",
-     "url": "https://leetcode.com/problems/distinct-subsequences/"
-    },
-    {
-     "label": "Carl's article",
-     "url": "https://programmercarl.com/0115.不同的子序列.html"
-    },
-    {
-     "label": "Article on GitHub",
-     "url": "https://github.com/youngyangyang04/leetcode-master/blob/master/problems/0115.不同的子序列.md"
+     "id": "lc115",
+     "type": "problem",
+     "label": "LeetCode 115 · Distinct Subsequences",
+     "url": "https://leetcode.com/problems/distinct-subsequences/",
+     "note_id": "129-x-lc0115",
+     "title": "Distinct Subsequences",
+     "num": 115,
+     "source": "LeetCode",
+     "links": [
+      {
+       "label": "LeetCode 115",
+       "url": "https://leetcode.com/problems/distinct-subsequences/"
+      },
+      {
+       "label": "Carl's article",
+       "url": "https://programmercarl.com/0115.不同的子序列.html"
+      },
+      {
+       "label": "Article on GitHub",
+       "url": "https://github.com/youngyangyang04/leetcode-master/blob/master/problems/0115.不同的子序列.md"
+      }
+     ],
+     "hard": true
     }
-   ],
-   "extensions": []
+   ]
   },
   {
-   "day": 131,
+   "day": 64,
    "id": "131-lc0583",
    "phase": "dp",
    "source": "LeetCode",
@@ -3382,7 +3403,7 @@
    "extensions": []
   },
   {
-   "day": 132,
+   "day": 64,
    "id": "132-lc0072",
    "phase": "dp",
    "source": "LeetCode",
@@ -3405,7 +3426,7 @@
    "extensions": []
   },
   {
-   "day": 133,
+   "day": 65,
    "id": "133-lc0647",
    "phase": "dp",
    "source": "LeetCode",
@@ -3428,7 +3449,7 @@
    "extensions": []
   },
   {
-   "day": 134,
+   "day": 65,
    "id": "134-lc0516",
    "phase": "dp",
    "source": "LeetCode",
@@ -3451,7 +3472,7 @@
    "extensions": []
   },
   {
-   "day": 135,
+   "day": 66,
    "id": "135-lc0739",
    "phase": "monostack",
    "source": "LeetCode",
@@ -3474,7 +3495,7 @@
    "extensions": []
   },
   {
-   "day": 136,
+   "day": 66,
    "id": "136-lc0496",
    "phase": "monostack",
    "source": "LeetCode",
@@ -3497,7 +3518,7 @@
    "extensions": []
   },
   {
-   "day": 137,
+   "day": 67,
    "id": "137-lc0503",
    "phase": "monostack",
    "source": "LeetCode",
@@ -3517,56 +3538,61 @@
      "url": "https://github.com/youngyangyang04/leetcode-master/blob/master/problems/0503.下一个更大元素II.md"
     }
    ],
-   "extensions": []
-  },
-  {
-   "day": 138,
-   "id": "138-lc0042",
-   "phase": "monostack",
-   "source": "LeetCode",
-   "num": 42,
-   "title": "Trapping Rain Water",
-   "links": [
+   "extensions": [
     {
-     "label": "LeetCode 42",
-     "url": "https://leetcode.com/problems/trapping-rain-water/"
+     "id": "lc42",
+     "type": "problem",
+     "label": "LeetCode 42 · Trapping Rain Water",
+     "url": "https://leetcode.com/problems/trapping-rain-water/",
+     "note_id": "137-x-lc0042",
+     "title": "Trapping Rain Water",
+     "num": 42,
+     "source": "LeetCode",
+     "links": [
+      {
+       "label": "LeetCode 42",
+       "url": "https://leetcode.com/problems/trapping-rain-water/"
+      },
+      {
+       "label": "Carl's article",
+       "url": "https://programmercarl.com/0042.接雨水.html"
+      },
+      {
+       "label": "Article on GitHub",
+       "url": "https://github.com/youngyangyang04/leetcode-master/blob/master/problems/0042.接雨水.md"
+      }
+     ],
+     "hard": true
     },
     {
-     "label": "Carl's article",
-     "url": "https://programmercarl.com/0042.接雨水.html"
-    },
-    {
-     "label": "Article on GitHub",
-     "url": "https://github.com/youngyangyang04/leetcode-master/blob/master/problems/0042.接雨水.md"
+     "id": "lc84",
+     "type": "problem",
+     "label": "LeetCode 84 · Largest Rectangle in Histogram",
+     "url": "https://leetcode.com/problems/largest-rectangle-in-histogram/",
+     "note_id": "137-x-lc0084",
+     "title": "Largest Rectangle in Histogram",
+     "num": 84,
+     "source": "LeetCode",
+     "links": [
+      {
+       "label": "LeetCode 84",
+       "url": "https://leetcode.com/problems/largest-rectangle-in-histogram/"
+      },
+      {
+       "label": "Carl's article",
+       "url": "https://programmercarl.com/0084.柱状图中最大的矩形.html"
+      },
+      {
+       "label": "Article on GitHub",
+       "url": "https://github.com/youngyangyang04/leetcode-master/blob/master/problems/0084.柱状图中最大的矩形.md"
+      }
+     ],
+     "hard": true
     }
-   ],
-   "extensions": []
+   ]
   },
   {
-   "day": 139,
-   "id": "139-lc0084",
-   "phase": "monostack",
-   "source": "LeetCode",
-   "num": 84,
-   "title": "Largest Rectangle in Histogram",
-   "links": [
-    {
-     "label": "LeetCode 84",
-     "url": "https://leetcode.com/problems/largest-rectangle-in-histogram/"
-    },
-    {
-     "label": "Carl's article",
-     "url": "https://programmercarl.com/0084.柱状图中最大的矩形.html"
-    },
-    {
-     "label": "Article on GitHub",
-     "url": "https://github.com/youngyangyang04/leetcode-master/blob/master/problems/0084.柱状图中最大的矩形.md"
-    }
-   ],
-   "extensions": []
-  },
-  {
-   "day": 140,
+   "day": 67,
    "id": "140-km0098",
    "phase": "graph",
    "source": "Kamacoder",
@@ -3582,10 +3608,14 @@
      "url": "https://github.com/youngyangyang04/leetcode-master/blob/master/problems/kamacoder/0098.所有可达路径.md"
     }
    ],
-   "extensions": []
+   "extensions": [],
+   "lc_equiv": {
+    "num": 797,
+    "url": "https://leetcode.com/problems/all-paths-from-source-to-target/"
+   }
   },
   {
-   "day": 141,
+   "day": 68,
    "id": "141-km0099",
    "phase": "graph",
    "source": "Kamacoder",
@@ -3601,10 +3631,14 @@
      "url": "https://github.com/youngyangyang04/leetcode-master/blob/master/problems/kamacoder/0099.岛屿的数量深搜.md"
     }
    ],
-   "extensions": []
+   "extensions": [],
+   "lc_equiv": {
+    "num": 200,
+    "url": "https://leetcode.com/problems/number-of-islands/"
+   }
   },
   {
-   "day": 142,
+   "day": 68,
    "id": "142-km0099",
    "phase": "graph",
    "source": "Kamacoder",
@@ -3620,10 +3654,14 @@
      "url": "https://github.com/youngyangyang04/leetcode-master/blob/master/problems/kamacoder/0099.岛屿的数量广搜.md"
     }
    ],
-   "extensions": []
+   "extensions": [],
+   "lc_equiv": {
+    "num": 200,
+    "url": "https://leetcode.com/problems/number-of-islands/"
+   }
   },
   {
-   "day": 143,
+   "day": 69,
    "id": "143-km0100",
    "phase": "graph",
    "source": "Kamacoder",
@@ -3639,10 +3677,14 @@
      "url": "https://github.com/youngyangyang04/leetcode-master/blob/master/problems/kamacoder/0100.岛屿的最大面积.md"
     }
    ],
-   "extensions": []
+   "extensions": [],
+   "lc_equiv": {
+    "num": 695,
+    "url": "https://leetcode.com/problems/max-area-of-island/"
+   }
   },
   {
-   "day": 144,
+   "day": 69,
    "id": "144-km0101",
    "phase": "graph",
    "source": "Kamacoder",
@@ -3658,10 +3700,14 @@
      "url": "https://github.com/youngyangyang04/leetcode-master/blob/master/problems/kamacoder/0101.孤岛的总面积.md"
     }
    ],
-   "extensions": []
+   "extensions": [],
+   "lc_equiv": {
+    "num": 1020,
+    "url": "https://leetcode.com/problems/number-of-enclaves/"
+   }
   },
   {
-   "day": 145,
+   "day": 70,
    "id": "145-km0102",
    "phase": "graph",
    "source": "Kamacoder",
@@ -3677,10 +3723,14 @@
      "url": "https://github.com/youngyangyang04/leetcode-master/blob/master/problems/kamacoder/0102.沉没孤岛.md"
     }
    ],
-   "extensions": []
+   "extensions": [],
+   "lc_equiv": {
+    "num": 130,
+    "url": "https://leetcode.com/problems/surrounded-regions/"
+   }
   },
   {
-   "day": 146,
+   "day": 70,
    "id": "146-km0103",
    "phase": "graph",
    "source": "Kamacoder",
@@ -3696,48 +3746,65 @@
      "url": "https://github.com/youngyangyang04/leetcode-master/blob/master/problems/kamacoder/0103.水流问题.md"
     }
    ],
-   "extensions": []
-  },
-  {
-   "day": 147,
-   "id": "147-km0104",
-   "phase": "graph",
-   "source": "Kamacoder",
-   "num": 104,
-   "title": "Making a Large Island",
-   "links": [
+   "extensions": [
     {
-     "label": "Carl's article",
-     "url": "https://programmercarl.com/kamacoder/0104.建造最大岛屿.html"
+     "id": "km104",
+     "type": "problem",
+     "label": "Kamacoder 104 · Making a Large Island",
+     "url": "https://programmercarl.com/kamacoder/0104.建造最大岛屿.html",
+     "note_id": "146-x-km0104",
+     "title": "Making a Large Island",
+     "num": 104,
+     "source": "Kamacoder",
+     "links": [
+      {
+       "label": "Carl's article",
+       "url": "https://programmercarl.com/kamacoder/0104.建造最大岛屿.html"
+      },
+      {
+       "label": "Article on GitHub",
+       "url": "https://github.com/youngyangyang04/leetcode-master/blob/master/problems/kamacoder/0104.建造最大岛屿.md"
+      }
+     ],
+     "hard": true,
+     "lc_equiv": {
+      "num": 827,
+      "url": "https://leetcode.com/problems/making-a-large-island/"
+     }
     },
     {
-     "label": "Article on GitHub",
-     "url": "https://github.com/youngyangyang04/leetcode-master/blob/master/problems/kamacoder/0104.建造最大岛屿.md"
+     "id": "km110",
+     "type": "problem",
+     "label": "Kamacoder 110 · Word Ladder",
+     "url": "https://programmercarl.com/kamacoder/0110.字符串接龙.html",
+     "note_id": "146-x-km0110",
+     "title": "Word Ladder",
+     "num": 110,
+     "source": "Kamacoder",
+     "links": [
+      {
+       "label": "Carl's article",
+       "url": "https://programmercarl.com/kamacoder/0110.字符串接龙.html"
+      },
+      {
+       "label": "Article on GitHub",
+       "url": "https://github.com/youngyangyang04/leetcode-master/blob/master/problems/kamacoder/0110.字符串接龙.md"
+      }
+     ],
+     "hard": true,
+     "lc_equiv": {
+      "num": 127,
+      "url": "https://leetcode.com/problems/word-ladder/"
+     }
     }
    ],
-   "extensions": []
+   "lc_equiv": {
+    "num": 417,
+    "url": "https://leetcode.com/problems/pacific-atlantic-water-flow/"
+   }
   },
   {
-   "day": 148,
-   "id": "148-km0110",
-   "phase": "graph",
-   "source": "Kamacoder",
-   "num": 110,
-   "title": "Word Ladder",
-   "links": [
-    {
-     "label": "Carl's article",
-     "url": "https://programmercarl.com/kamacoder/0110.字符串接龙.html"
-    },
-    {
-     "label": "Article on GitHub",
-     "url": "https://github.com/youngyangyang04/leetcode-master/blob/master/problems/kamacoder/0110.字符串接龙.md"
-    }
-   ],
-   "extensions": []
-  },
-  {
-   "day": 149,
+   "day": 71,
    "id": "149-km0105",
    "phase": "graph",
    "source": "Kamacoder",
@@ -3753,10 +3820,14 @@
      "url": "https://github.com/youngyangyang04/leetcode-master/blob/master/problems/kamacoder/0105.有向图的完全可达性.md"
     }
    ],
-   "extensions": []
+   "extensions": [],
+   "lc_equiv": {
+    "num": 841,
+    "url": "https://leetcode.com/problems/keys-and-rooms/"
+   }
   },
   {
-   "day": 150,
+   "day": 71,
    "id": "150-km0106",
    "phase": "graph",
    "source": "Kamacoder",
@@ -3772,10 +3843,14 @@
      "url": "https://github.com/youngyangyang04/leetcode-master/blob/master/problems/kamacoder/0106.岛屿的周长.md"
     }
    ],
-   "extensions": []
+   "extensions": [],
+   "lc_equiv": {
+    "num": 463,
+    "url": "https://leetcode.com/problems/island-perimeter/"
+   }
   },
   {
-   "day": 151,
+   "day": 72,
    "id": "151-km0107",
    "phase": "graph",
    "source": "Kamacoder",
@@ -3791,10 +3866,14 @@
      "url": "https://github.com/youngyangyang04/leetcode-master/blob/master/problems/kamacoder/0107.寻找存在的路径.md"
     }
    ],
-   "extensions": []
+   "extensions": [],
+   "lc_equiv": {
+    "num": 1971,
+    "url": "https://leetcode.com/problems/find-if-path-exists-in-graph/"
+   }
   },
   {
-   "day": 152,
+   "day": 72,
    "id": "152-km0108",
    "phase": "graph",
    "source": "Kamacoder",
@@ -3816,30 +3895,40 @@
      "type": "reading",
      "label": "Read: Why returning on the first redundant edge gives the last one",
      "url": "https://programmercarl.com/kamacoder/0108.冗余连接.html"
-    }
-   ]
-  },
-  {
-   "day": 153,
-   "id": "153-km0109",
-   "phase": "graph",
-   "source": "Kamacoder",
-   "num": 109,
-   "title": "Redundant Connection II",
-   "links": [
-    {
-     "label": "Carl's article",
-     "url": "https://programmercarl.com/kamacoder/0109.冗余连接II.html"
     },
     {
-     "label": "Article on GitHub",
-     "url": "https://github.com/youngyangyang04/leetcode-master/blob/master/problems/kamacoder/0109.冗余连接II.md"
+     "id": "km109",
+     "type": "problem",
+     "label": "Kamacoder 109 · Redundant Connection II",
+     "url": "https://programmercarl.com/kamacoder/0109.冗余连接II.html",
+     "note_id": "152-x-km0109",
+     "title": "Redundant Connection II",
+     "num": 109,
+     "source": "Kamacoder",
+     "links": [
+      {
+       "label": "Carl's article",
+       "url": "https://programmercarl.com/kamacoder/0109.冗余连接II.html"
+      },
+      {
+       "label": "Article on GitHub",
+       "url": "https://github.com/youngyangyang04/leetcode-master/blob/master/problems/kamacoder/0109.冗余连接II.md"
+      }
+     ],
+     "hard": true,
+     "lc_equiv": {
+      "num": 685,
+      "url": "https://leetcode.com/problems/redundant-connection-ii/"
+     }
     }
    ],
-   "extensions": []
+   "lc_equiv": {
+    "num": 684,
+    "url": "https://leetcode.com/problems/redundant-connection/"
+   }
   },
   {
-   "day": 154,
+   "day": 73,
    "id": "154-km0053",
    "phase": "graph",
    "source": "Kamacoder",
@@ -3865,7 +3954,7 @@
    ]
   },
   {
-   "day": 155,
+   "day": 73,
    "id": "155-km0053",
    "phase": "graph",
    "source": "Kamacoder",
@@ -3897,7 +3986,7 @@
    ]
   },
   {
-   "day": 156,
+   "day": 74,
    "id": "156-km0117",
    "phase": "graph",
    "source": "Kamacoder",
@@ -3913,10 +4002,14 @@
      "url": "https://github.com/youngyangyang04/leetcode-master/blob/master/problems/kamacoder/0117.软件构建.md"
     }
    ],
-   "extensions": []
+   "extensions": [],
+   "lc_equiv": {
+    "num": 210,
+    "url": "https://leetcode.com/problems/course-schedule-ii/"
+   }
   },
   {
-   "day": 157,
+   "day": 74,
    "id": "157-km0047",
    "phase": "graph",
    "source": "Kamacoder",
@@ -3932,10 +4025,14 @@
      "url": "https://github.com/youngyangyang04/leetcode-master/blob/master/problems/kamacoder/0047.参会dijkstra朴素.md"
     }
    ],
-   "extensions": []
+   "extensions": [],
+   "lc_equiv": {
+    "num": 743,
+    "url": "https://leetcode.com/problems/network-delay-time/"
+   }
   },
   {
-   "day": 158,
+   "day": 75,
    "id": "158-km0047",
    "phase": "graph",
    "source": "Kamacoder",
@@ -3958,10 +4055,14 @@
      "label": "Read: Why heap Dijkstra uses an adjacency list, not a matrix",
      "url": "https://programmercarl.com/kamacoder/0047.参会dijkstra堆.html"
     }
-   ]
+   ],
+   "lc_equiv": {
+    "num": 743,
+    "url": "https://leetcode.com/problems/network-delay-time/"
+   }
   },
   {
-   "day": 159,
+   "day": 75,
    "id": "159-km0094",
    "phase": "graph",
    "source": "Kamacoder",
@@ -3987,7 +4088,7 @@
    ]
   },
   {
-   "day": 160,
+   "day": 76,
    "id": "160-km0094",
    "phase": "graph",
    "source": "Kamacoder",
@@ -4013,7 +4114,7 @@
    ]
   },
   {
-   "day": 161,
+   "day": 76,
    "id": "161-km0095",
    "phase": "graph",
    "source": "Kamacoder",
@@ -4039,7 +4140,7 @@
    ]
   },
   {
-   "day": 162,
+   "day": 77,
    "id": "162-km0096",
    "phase": "graph",
    "source": "Kamacoder",
@@ -4080,10 +4181,14 @@
      "label": "Read: Can Dijkstra solve it?",
      "url": "https://programmercarl.com/kamacoder/0096.城市间货物运输III.html"
     }
-   ]
+   ],
+   "lc_equiv": {
+    "num": 787,
+    "url": "https://leetcode.com/problems/cheapest-flights-within-k-stops/"
+   }
   },
   {
-   "day": 163,
+   "day": 77,
    "id": "163-km0097",
    "phase": "graph",
    "source": "Kamacoder",
@@ -4102,7 +4207,7 @@
    "extensions": []
   },
   {
-   "day": 164,
+   "day": 78,
    "id": "164-km0126",
    "phase": "graph",
    "source": "Kamacoder",
@@ -4135,5 +4240,9 @@
   7,
   15,
   30
- ]
+ ],
+ "problems_per_day": {
+  "from_day": 6,
+  "count": 2
+ }
 }

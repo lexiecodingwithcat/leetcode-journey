@@ -8,11 +8,11 @@ reviews: []         # dates you reviewed it (spaced repetition), e.g. [2026-12-0
 extras: []          # optional extensions you finished, e.g. [lc35, r1]
 ---
 
-# Day 76 · LeetCode 51 · N-Queens
+# Day 70 (optional, hard) · Kamacoder 104 · Making a Large Island
 
-- [LeetCode 51](https://leetcode.com/problems/n-queens/)
-- [Carl's article](https://programmercarl.com/0051.N皇后.html)
-- [Article on GitHub](https://github.com/youngyangyang04/leetcode-master/blob/master/problems/0051.N皇后.md)
+- Optional extension of Day 70 · Kamacoder 103 · Water Flow (Hard: moved out of the main plan, do it whenever you like)
+- [Carl's article](https://programmercarl.com/kamacoder/0104.建造最大岛屿.html)
+- [Article on GitHub](https://github.com/youngyangyang04/leetcode-master/blob/master/problems/kamacoder/0104.建造最大岛屿.md)
 
 ## Approach
 

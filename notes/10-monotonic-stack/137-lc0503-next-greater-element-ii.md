@@ -8,7 +8,7 @@ reviews: []         # dates you reviewed it (spaced repetition), e.g. [2026-12-0
 extras: []          # optional extensions you finished, e.g. [lc35, r1]
 ---
 
-# Day 137 · LeetCode 503 · Next Greater Element II
+# Day 67 · LeetCode 503 · Next Greater Element II
 
 - [LeetCode 503](https://leetcode.com/problems/next-greater-element-ii/)
 - [Carl's article](https://programmercarl.com/0503.下一个更大元素II.html)

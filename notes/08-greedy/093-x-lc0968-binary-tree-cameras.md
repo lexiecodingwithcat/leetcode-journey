@@ -8,11 +8,12 @@ reviews: []         # dates you reviewed it (spaced repetition), e.g. [2026-12-0
 extras: []          # optional extensions you finished, e.g. [lc35, r1]
 ---
 
-# Day 86 · LeetCode 135 · Candy
+# Day 47 (optional, hard) · LeetCode 968 · Binary Tree Cameras
 
-- [LeetCode 135](https://leetcode.com/problems/candy/)
-- [Carl's article](https://programmercarl.com/0135.分发糖果.html)
-- [Article on GitHub](https://github.com/youngyangyang04/leetcode-master/blob/master/problems/0135.分发糖果.md)
+- Optional extension of Day 47 · LeetCode 738 · Monotone Increasing Digits (Hard: moved out of the main plan, do it whenever you like)
+- [LeetCode 968](https://leetcode.com/problems/binary-tree-cameras/)
+- [Carl's article](https://programmercarl.com/0968.监控二叉树.html)
+- [Article on GitHub](https://github.com/youngyangyang04/leetcode-master/blob/master/problems/0968.监控二叉树.md)
 
 ## Approach
 

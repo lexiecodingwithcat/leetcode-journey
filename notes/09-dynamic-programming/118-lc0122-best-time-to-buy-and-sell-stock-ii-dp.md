@@ -8,7 +8,7 @@ reviews: []         # dates you reviewed it (spaced repetition), e.g. [2026-12-0
 extras: []          # optional extensions you finished, e.g. [lc35, r1]
 ---
 
-# Day 118 · LeetCode 122 · Best Time to Buy and Sell Stock II (DP)
+# Day 59 · LeetCode 122 · Best Time to Buy and Sell Stock II (DP)
 
 - [LeetCode 122](https://leetcode.com/problems/best-time-to-buy-and-sell-stock-ii/)
 - [Carl's article](https://programmercarl.com/0122.买卖股票的最佳时机II（动态规划）.html)

@@ -8,7 +8,7 @@ reviews: []         # dates you reviewed it (spaced repetition), e.g. [2026-12-0
 extras: []          # optional extensions you finished, e.g. [lc35, r1]
 ---
 
-# Day 7 · LeetCode 707 · Design Linked List
+# Day 6 · LeetCode 707 · Design Linked List
 
 - [LeetCode 707](https://leetcode.com/problems/design-linked-list/)
 - [Carl's article](https://programmercarl.com/0707.设计链表.html)

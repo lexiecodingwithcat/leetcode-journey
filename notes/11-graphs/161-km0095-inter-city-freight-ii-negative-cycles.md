@@ -8,7 +8,7 @@ reviews: []         # dates you reviewed it (spaced repetition), e.g. [2026-12-0
 extras: []          # optional extensions you finished, e.g. [lc35, r1]
 ---
 
-# Day 161 · Kamacoder 95 · Inter-City Freight II (Negative Cycles)
+# Day 76 · Kamacoder 95 · Inter-City Freight II (Negative Cycles)
 
 - [Carl's article](https://programmercarl.com/kamacoder/0095.城市间货物运输II.html)
 - [Article on GitHub](https://github.com/youngyangyang04/leetcode-master/blob/master/problems/kamacoder/0095.城市间货物运输II.md)

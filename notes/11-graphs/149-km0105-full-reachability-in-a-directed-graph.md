@@ -8,7 +8,7 @@ reviews: []         # dates you reviewed it (spaced repetition), e.g. [2026-12-0
 extras: []          # optional extensions you finished, e.g. [lc35, r1]
 ---
 
-# Day 149 · Kamacoder 105 · Full Reachability in a Directed Graph
+# Day 71 · Kamacoder 105 · Full Reachability in a Directed Graph
 
 - [Carl's article](https://programmercarl.com/kamacoder/0105.有向图的完全可达性.html)
 - [Article on GitHub](https://github.com/youngyangyang04/leetcode-master/blob/master/problems/kamacoder/0105.有向图的完全可达性.md)

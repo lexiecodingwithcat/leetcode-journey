@@ -8,7 +8,7 @@ reviews: []         # dates you reviewed it (spaced repetition), e.g. [2026-12-0
 extras: []          # optional extensions you finished, e.g. [lc35, r1]
 ---
 
-# Day 110 · Kamacoder 57 · Climbing Stairs (Unbounded Knapsack Version)
+# Day 55 · Kamacoder 57 · Climbing Stairs (Unbounded Knapsack Version)
 
 - [Carl's article](https://programmercarl.com/0070.爬楼梯完全背包版本.html)
 - [Article on GitHub](https://github.com/youngyangyang04/leetcode-master/blob/master/problems/0070.爬楼梯完全背包版本.md)

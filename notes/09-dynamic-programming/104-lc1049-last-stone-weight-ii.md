@@ -8,7 +8,7 @@ reviews: []         # dates you reviewed it (spaced repetition), e.g. [2026-12-0
 extras: []          # optional extensions you finished, e.g. [lc35, r1]
 ---
 
-# Day 104 · LeetCode 1049 · Last Stone Weight II
+# Day 52 · LeetCode 1049 · Last Stone Weight II
 
 - [LeetCode 1049](https://leetcode.com/problems/last-stone-weight-ii/)
 - [Carl's article](https://programmercarl.com/1049.最后一块石头的重量II.html)

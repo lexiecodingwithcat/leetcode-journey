@@ -8,7 +8,7 @@ reviews: []         # dates you reviewed it (spaced repetition), e.g. [2026-12-0
 extras: []          # optional extensions you finished, e.g. [lc35, r1]
 ---
 
-# Day 125 · LeetCode 718 · Maximum Length of Repeated Subarray
+# Day 61 · LeetCode 718 · Maximum Length of Repeated Subarray
 
 - [LeetCode 718](https://leetcode.com/problems/maximum-length-of-repeated-subarray/)
 - [Carl's article](https://programmercarl.com/0718.最长重复子数组.html)

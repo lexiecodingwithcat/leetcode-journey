@@ -8,7 +8,7 @@ reviews: []         # dates you reviewed it (spaced repetition), e.g. [2026-12-0
 extras: []          # optional extensions you finished, e.g. [lc35, r1]
 ---
 
-# Day 114 · LeetCode 198 · House Robber
+# Day 57 · LeetCode 198 · House Robber
 
 - [LeetCode 198](https://leetcode.com/problems/house-robber/)
 - [Carl's article](https://programmercarl.com/0198.打家劫舍.html)

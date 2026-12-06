@@ -8,7 +8,7 @@ reviews: []         # dates you reviewed it (spaced repetition), e.g. [2026-12-0
 extras: []          # optional extensions you finished, e.g. [lc35, r1]
 ---
 
-# Day 136 · LeetCode 496 · Next Greater Element I
+# Day 66 · LeetCode 496 · Next Greater Element I
 
 - [LeetCode 496](https://leetcode.com/problems/next-greater-element-i/)
 - [Carl's article](https://programmercarl.com/0496.下一个更大元素I.html)

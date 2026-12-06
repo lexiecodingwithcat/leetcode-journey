@@ -8,7 +8,7 @@ reviews: []         # dates you reviewed it (spaced repetition), e.g. [2026-12-0
 extras: []          # optional extensions you finished, e.g. [lc35, r1]
 ---
 
-# Day 26 · LeetCode 28 · Find the Index of the First Occurrence in a String (KMP)
+# Day 16 · LeetCode 28 · Find the Index of the First Occurrence in a String (KMP)
 
 - [LeetCode 28](https://leetcode.com/problems/find-the-index-of-the-first-occurrence-in-a-string/)
 - [Carl's article](https://programmercarl.com/0028.实现strStr.html)

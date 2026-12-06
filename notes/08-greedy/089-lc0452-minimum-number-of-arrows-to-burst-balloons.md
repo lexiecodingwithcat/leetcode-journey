@@ -8,7 +8,7 @@ reviews: []         # dates you reviewed it (spaced repetition), e.g. [2026-12-0
 extras: []          # optional extensions you finished, e.g. [lc35, r1]
 ---
 
-# Day 89 · LeetCode 452 · Minimum Number of Arrows to Burst Balloons
+# Day 45 · LeetCode 452 · Minimum Number of Arrows to Burst Balloons
 
 - [LeetCode 452](https://leetcode.com/problems/minimum-number-of-arrows-to-burst-balloons/)
 - [Carl's article](https://programmercarl.com/0452.用最少数量的箭引爆气球.html)

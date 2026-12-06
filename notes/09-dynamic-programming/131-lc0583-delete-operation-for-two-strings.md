@@ -8,7 +8,7 @@ reviews: []         # dates you reviewed it (spaced repetition), e.g. [2026-12-0
 extras: []          # optional extensions you finished, e.g. [lc35, r1]
 ---
 
-# Day 131 · LeetCode 583 · Delete Operation for Two Strings
+# Day 64 · LeetCode 583 · Delete Operation for Two Strings
 
 - [LeetCode 583](https://leetcode.com/problems/delete-operation-for-two-strings/)
 - [Carl's article](https://programmercarl.com/0583.两个字符串的删除操作.html)

@@ -8,7 +8,7 @@ reviews: []         # dates you reviewed it (spaced repetition), e.g. [2026-12-0
 extras: []          # optional extensions you finished, e.g. [lc35, r1]
 ---
 
-# Day 54 · LeetCode 530 · Minimum Absolute Difference in BST
+# Day 29 · LeetCode 530 · Minimum Absolute Difference in BST
 
 - [LeetCode 530](https://leetcode.com/problems/minimum-absolute-difference-in-bst/)
 - [Carl's article](https://programmercarl.com/0530.二叉搜索树的最小绝对差.html)

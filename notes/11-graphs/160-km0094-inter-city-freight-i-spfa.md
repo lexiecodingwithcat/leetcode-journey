@@ -8,7 +8,7 @@ reviews: []         # dates you reviewed it (spaced repetition), e.g. [2026-12-0
 extras: []          # optional extensions you finished, e.g. [lc35, r1]
 ---
 
-# Day 160 · Kamacoder 94 · Inter-City Freight I (SPFA)
+# Day 76 · Kamacoder 94 · Inter-City Freight I (SPFA)
 
 - [Carl's article](https://programmercarl.com/kamacoder/0094.城市间货物运输I-SPFA.html)
 - [Article on GitHub](https://github.com/youngyangyang04/leetcode-master/blob/master/problems/kamacoder/0094.城市间货物运输I-SPFA.md)

@@ -8,7 +8,7 @@ reviews: []         # dates you reviewed it (spaced repetition), e.g. [2026-12-0
 extras: []          # optional extensions you finished, e.g. [lc35, r1]
 ---
 
-# Day 41 · LeetCode 104 · Maximum Depth of Binary Tree
+# Day 23 · LeetCode 104 · Maximum Depth of Binary Tree
 
 - [LeetCode 104](https://leetcode.com/problems/maximum-depth-of-binary-tree/)
 - [Carl's article](https://programmercarl.com/0104.二叉树的最大深度.html)

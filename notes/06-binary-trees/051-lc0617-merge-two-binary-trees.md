@@ -8,7 +8,7 @@ reviews: []         # dates you reviewed it (spaced repetition), e.g. [2026-12-0
 extras: []          # optional extensions you finished, e.g. [lc35, r1]
 ---
 
-# Day 51 · LeetCode 617 · Merge Two Binary Trees
+# Day 28 · LeetCode 617 · Merge Two Binary Trees
 
 - [LeetCode 617](https://leetcode.com/problems/merge-two-binary-trees/)
 - [Carl's article](https://programmercarl.com/0617.合并二叉树.html)

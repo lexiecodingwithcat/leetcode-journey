@@ -8,7 +8,7 @@ reviews: []         # dates you reviewed it (spaced repetition), e.g. [2026-12-0
 extras: []          # optional extensions you finished, e.g. [lc35, r1]
 ---
 
-# Day 156 · Kamacoder 117 · Software Build Order (Topological Sort)
+# Day 74 · Kamacoder 117 · Software Build Order (Topological Sort)
 
 - [Carl's article](https://programmercarl.com/kamacoder/0117.软件构建.html)
 - [Article on GitHub](https://github.com/youngyangyang04/leetcode-master/blob/master/problems/kamacoder/0117.软件构建.md)

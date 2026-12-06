@@ -8,7 +8,7 @@ reviews: []         # dates you reviewed it (spaced repetition), e.g. [2026-12-0
 extras: []          # optional extensions you finished, e.g. [lc35, r1]
 ---
 
-# Day 132 · LeetCode 72 · Edit Distance
+# Day 64 · LeetCode 72 · Edit Distance
 
 - [LeetCode 72](https://leetcode.com/problems/edit-distance/)
 - [Carl's article](https://programmercarl.com/0072.编辑距离.html)

@@ -72,12 +72,16 @@ for p in plan["problems"]:
         if any(d.glob(e["note_id"] + "*.md")):
             continue
         carl = next(l["url"] for l in p["links"] if "programmercarl.com" in l["url"])
-        links = (f"- [LeetCode {e['num']}]({e['url']})\n"
-                 f"- Optional extension of Day {p['day']} · {p['source']} {p['num']} · {p['title']} "
-                 f"(recommended in [Carl's article]({carl}))")
+        parent = f"- Optional extension of Day {p['day']} · {p['source']} {p['num']} · {p['title']}"
+        if e.get("hard"):  # a hard problem moved out of the main plan keeps its own links
+            links = parent + " (Hard: moved out of the main plan, do it whenever you like)\n" + \
+                "\n".join(f"- [{l['label']}]({l['url']})" for l in e["links"])
+        else:
+            links = f"- [LeetCode {e['num']}]({e['url']})\n{parent} (recommended in [Carl's article]({carl}))"
+        kind = "optional, hard" if e.get("hard") else "optional"
         (d / f"{e['note_id']}-{slugify(e['title'])}.md").write_text(
-            TEMPLATE.format(day=p["day"], title=f"LeetCode {e['num']} · {e['title']}", links=links, lang=lang)
-                .replace(f"# Day {p['day']} · ", f"# Day {p['day']} (optional) · ", 1),
+            TEMPLATE.format(day=p["day"], title=f"{e.get('source', 'LeetCode')} {e['num']} · {e['title']}", links=links, lang=lang)
+                .replace(f"# Day {p['day']} · ", f"# Day {p['day']} ({kind}) · ", 1),
             encoding="utf-8")
         created += 1
 print(f"created {created} note(s)")

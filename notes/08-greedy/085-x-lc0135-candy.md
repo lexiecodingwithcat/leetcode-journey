@@ -8,11 +8,12 @@ reviews: []         # dates you reviewed it (spaced repetition), e.g. [2026-12-0
 extras: []          # optional extensions you finished, e.g. [lc35, r1]
 ---
 
-# Day 120 · LeetCode 188 · Best Time to Buy and Sell Stock IV
+# Day 43 (optional, hard) · LeetCode 135 · Candy
 
-- [LeetCode 188](https://leetcode.com/problems/best-time-to-buy-and-sell-stock-iv/)
-- [Carl's article](https://programmercarl.com/0188.买卖股票的最佳时机IV.html)
-- [Article on GitHub](https://github.com/youngyangyang04/leetcode-master/blob/master/problems/0188.买卖股票的最佳时机IV.md)
+- Optional extension of Day 43 · LeetCode 134 · Gas Station (Hard: moved out of the main plan, do it whenever you like)
+- [LeetCode 135](https://leetcode.com/problems/candy/)
+- [Carl's article](https://programmercarl.com/0135.分发糖果.html)
+- [Article on GitHub](https://github.com/youngyangyang04/leetcode-master/blob/master/problems/0135.分发糖果.md)
 
 ## Approach
 

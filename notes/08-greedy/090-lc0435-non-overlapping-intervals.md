@@ -8,7 +8,7 @@ reviews: []         # dates you reviewed it (spaced repetition), e.g. [2026-12-0
 extras: []          # optional extensions you finished, e.g. [lc35, r1]
 ---
 
-# Day 90 · LeetCode 435 · Non-overlapping Intervals
+# Day 45 · LeetCode 435 · Non-overlapping Intervals
 
 - [LeetCode 435](https://leetcode.com/problems/non-overlapping-intervals/)
 - [Carl's article](https://programmercarl.com/0435.无重叠区间.html)

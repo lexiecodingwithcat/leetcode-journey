@@ -8,7 +8,7 @@ reviews: []         # dates you reviewed it (spaced repetition), e.g. [2026-12-0
 extras: []          # optional extensions you finished, e.g. [lc35, r1]
 ---
 
-# Day 47 · LeetCode 513 · Find Bottom Left Tree Value
+# Day 26 · LeetCode 513 · Find Bottom Left Tree Value
 
 - [LeetCode 513](https://leetcode.com/problems/find-bottom-left-tree-value/)
 - [Carl's article](https://programmercarl.com/0513.找树左下角的值.html)

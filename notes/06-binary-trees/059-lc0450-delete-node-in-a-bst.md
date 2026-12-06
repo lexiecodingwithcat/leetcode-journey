@@ -8,7 +8,7 @@ reviews: []         # dates you reviewed it (spaced repetition), e.g. [2026-12-0
 extras: []          # optional extensions you finished, e.g. [lc35, r1]
 ---
 
-# Day 59 · LeetCode 450 · Delete Node in a BST
+# Day 32 · LeetCode 450 · Delete Node in a BST
 
 - [LeetCode 450](https://leetcode.com/problems/delete-node-in-a-bst/)
 - [Carl's article](https://programmercarl.com/0450.删除二叉搜索树中的节点.html)

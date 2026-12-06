@@ -8,7 +8,7 @@ reviews: []         # dates you reviewed it (spaced repetition), e.g. [2026-12-0
 extras: []          # optional extensions you finished, e.g. [lc35, r1]
 ---
 
-# Day 11 · LeetCode 160 · Intersection of Two Linked Lists
+# Day 8 · LeetCode 160 · Intersection of Two Linked Lists
 
 - [LeetCode 160](https://leetcode.com/problems/intersection-of-two-linked-lists/)
 - [Carl's article](https://programmercarl.com/面试题02.07.链表相交.html)

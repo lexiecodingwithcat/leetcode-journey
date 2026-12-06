@@ -8,7 +8,7 @@ reviews: []         # dates you reviewed it (spaced repetition), e.g. [2026-12-0
 extras: []          # optional extensions you finished, e.g. [lc35, r1]
 ---
 
-# Day 31 · LeetCode 1047 · Remove All Adjacent Duplicates in String
+# Day 18 · LeetCode 1047 · Remove All Adjacent Duplicates in String
 
 - [LeetCode 1047](https://leetcode.com/problems/remove-all-adjacent-duplicates-in-string/)
 - [Carl's article](https://programmercarl.com/1047.删除字符串中的所有相邻重复项.html)

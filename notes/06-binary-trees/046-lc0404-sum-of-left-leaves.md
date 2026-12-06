@@ -8,7 +8,7 @@ reviews: []         # dates you reviewed it (spaced repetition), e.g. [2026-12-0
 extras: []          # optional extensions you finished, e.g. [lc35, r1]
 ---
 
-# Day 46 · LeetCode 404 · Sum of Left Leaves
+# Day 25 · LeetCode 404 · Sum of Left Leaves
 
 - [LeetCode 404](https://leetcode.com/problems/sum-of-left-leaves/)
 - [Carl's article](https://programmercarl.com/0404.左叶子之和.html)

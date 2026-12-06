@@ -8,7 +8,7 @@ reviews: []         # dates you reviewed it (spaced repetition), e.g. [2026-12-0
 extras: []          # optional extensions you finished, e.g. [lc35, r1]
 ---
 
-# Day 143 · Kamacoder 100 · Max Area of Island
+# Day 69 · Kamacoder 100 · Max Area of Island
 
 - [Carl's article](https://programmercarl.com/kamacoder/0100.岛屿的最大面积.html)
 - [Article on GitHub](https://github.com/youngyangyang04/leetcode-master/blob/master/problems/kamacoder/0100.岛屿的最大面积.md)

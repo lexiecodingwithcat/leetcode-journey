@@ -8,7 +8,7 @@ reviews: []         # dates you reviewed it (spaced repetition), e.g. [2026-12-0
 extras: []          # optional extensions you finished, e.g. [lc35, r1]
 ---
 
-# Day 97 · LeetCode 746 · Min Cost Climbing Stairs
+# Day 48 · LeetCode 746 · Min Cost Climbing Stairs
 
 - [LeetCode 746](https://leetcode.com/problems/min-cost-climbing-stairs/)
 - [Carl's article](https://programmercarl.com/0746.使用最小花费爬楼梯.html)

@@ -8,7 +8,7 @@ reviews: []         # dates you reviewed it (spaced repetition), e.g. [2026-12-0
 extras: []          # optional extensions you finished, e.g. [lc35, r1]
 ---
 
-# Day 87 · LeetCode 860 · Lemonade Change
+# Day 44 · LeetCode 860 · Lemonade Change
 
 - [LeetCode 860](https://leetcode.com/problems/lemonade-change/)
 - [Carl's article](https://programmercarl.com/0860.柠檬水找零.html)

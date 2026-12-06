@@ -8,7 +8,7 @@ reviews: []         # dates you reviewed it (spaced repetition), e.g. [2026-12-0
 extras: []          # optional extensions you finished, e.g. [lc35, r1]
 ---
 
-# Day 126 · LeetCode 1143 · Longest Common Subsequence
+# Day 62 · LeetCode 1143 · Longest Common Subsequence
 
 - [LeetCode 1143](https://leetcode.com/problems/longest-common-subsequence/)
 - [Carl's article](https://programmercarl.com/1143.最长公共子序列.html)

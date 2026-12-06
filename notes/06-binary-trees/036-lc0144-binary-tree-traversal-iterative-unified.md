@@ -8,7 +8,7 @@ reviews: []         # dates you reviewed it (spaced repetition), e.g. [2026-12-0
 extras: []          # optional extensions you finished, e.g. [lc35, r1]
 ---
 
-# Day 36 · LeetCode 144 · Binary Tree Traversal — Iterative + Unified Iteration
+# Day 20 · LeetCode 144 · Binary Tree Traversal — Iterative + Unified Iteration
 
 - [LeetCode 144](https://leetcode.com/problems/binary-tree-preorder-traversal/)
 - [LeetCode 145](https://leetcode.com/problems/binary-tree-postorder-traversal/)

@@ -8,7 +8,7 @@ reviews: []         # dates you reviewed it (spaced repetition), e.g. [2026-12-0
 extras: []          # optional extensions you finished, e.g. [lc35, r1]
 ---
 
-# Day 64 · LeetCode 216 · Combination Sum III
+# Day 34 · LeetCode 216 · Combination Sum III
 
 - [LeetCode 216](https://leetcode.com/problems/combination-sum-iii/)
 - [Carl's article](https://programmercarl.com/0216.组合总和III.html)

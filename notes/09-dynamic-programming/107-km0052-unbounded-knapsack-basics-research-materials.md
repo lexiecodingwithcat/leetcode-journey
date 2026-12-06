@@ -8,7 +8,7 @@ reviews: []         # dates you reviewed it (spaced repetition), e.g. [2026-12-0
 extras: []          # optional extensions you finished, e.g. [lc35, r1]
 ---
 
-# Day 107 · Kamacoder 52 · Unbounded Knapsack Basics (Research Materials)
+# Day 53 · Kamacoder 52 · Unbounded Knapsack Basics (Research Materials)
 
 - [Carl's article](https://programmercarl.com/背包问题理论基础完全背包.html)
 - [Article on GitHub](https://github.com/youngyangyang04/leetcode-master/blob/master/problems/背包问题理论基础完全背包.md)

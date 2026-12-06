@@ -8,11 +8,12 @@ reviews: []         # dates you reviewed it (spaced repetition), e.g. [2026-12-0
 extras: []          # optional extensions you finished, e.g. [lc35, r1]
 ---
 
-# Day 33 · LeetCode 239 · Sliding Window Maximum
+# Day 63 (optional, hard) · LeetCode 115 · Distinct Subsequences
 
-- [LeetCode 239](https://leetcode.com/problems/sliding-window-maximum/)
-- [Carl's article](https://programmercarl.com/0239.滑动窗口最大值.html)
-- [Article on GitHub](https://github.com/youngyangyang04/leetcode-master/blob/master/problems/0239.滑动窗口最大值.md)
+- Optional extension of Day 63 · LeetCode 392 · Is Subsequence (Hard: moved out of the main plan, do it whenever you like)
+- [LeetCode 115](https://leetcode.com/problems/distinct-subsequences/)
+- [Carl's article](https://programmercarl.com/0115.不同的子序列.html)
+- [Article on GitHub](https://github.com/youngyangyang04/leetcode-master/blob/master/problems/0115.不同的子序列.md)
 
 ## Approach
 

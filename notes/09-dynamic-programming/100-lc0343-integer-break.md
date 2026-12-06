@@ -8,7 +8,7 @@ reviews: []         # dates you reviewed it (spaced repetition), e.g. [2026-12-0
 extras: []          # optional extensions you finished, e.g. [lc35, r1]
 ---
 
-# Day 100 · LeetCode 343 · Integer Break
+# Day 50 · LeetCode 343 · Integer Break
 
 - [LeetCode 343](https://leetcode.com/problems/integer-break/)
 - [Carl's article](https://programmercarl.com/0343.整数拆分.html)

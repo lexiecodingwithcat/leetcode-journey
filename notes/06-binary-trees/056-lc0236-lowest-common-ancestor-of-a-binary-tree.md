@@ -8,7 +8,7 @@ reviews: []         # dates you reviewed it (spaced repetition), e.g. [2026-12-0
 extras: []          # optional extensions you finished, e.g. [lc35, r1]
 ---
 
-# Day 56 · LeetCode 236 · Lowest Common Ancestor of a Binary Tree
+# Day 30 · LeetCode 236 · Lowest Common Ancestor of a Binary Tree
 
 - [LeetCode 236](https://leetcode.com/problems/lowest-common-ancestor-of-a-binary-tree/)
 - [Carl's article](https://programmercarl.com/0236.二叉树的最近公共祖先.html)

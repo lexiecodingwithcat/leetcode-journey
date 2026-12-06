@@ -8,7 +8,7 @@ reviews: []         # dates you reviewed it (spaced repetition), e.g. [2026-12-0
 extras: []          # optional extensions you finished, e.g. [lc35, r1]
 ---
 
-# Day 127 · LeetCode 1035 · Uncrossed Lines
+# Day 62 · LeetCode 1035 · Uncrossed Lines
 
 - [LeetCode 1035](https://leetcode.com/problems/uncrossed-lines/)
 - [Carl's article](https://programmercarl.com/1035.不相交的线.html)

@@ -8,7 +8,7 @@ reviews: []         # dates you reviewed it (spaced repetition), e.g. [2026-12-0
 extras: []          # optional extensions you finished, e.g. [lc35, r1]
 ---
 
-# Day 61 · LeetCode 108 · Convert Sorted Array to Binary Search Tree
+# Day 33 · LeetCode 108 · Convert Sorted Array to Binary Search Tree
 
 - [LeetCode 108](https://leetcode.com/problems/convert-sorted-array-to-binary-search-tree/)
 - [Carl's article](https://programmercarl.com/0108.将有序数组转换为二叉搜索树.html)

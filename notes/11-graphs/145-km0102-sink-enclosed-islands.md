@@ -8,7 +8,7 @@ reviews: []         # dates you reviewed it (spaced repetition), e.g. [2026-12-0
 extras: []          # optional extensions you finished, e.g. [lc35, r1]
 ---
 
-# Day 145 · Kamacoder 102 · Sink Enclosed Islands
+# Day 70 · Kamacoder 102 · Sink Enclosed Islands
 
 - [Carl's article](https://programmercarl.com/kamacoder/0102.沉没孤岛.html)
 - [Article on GitHub](https://github.com/youngyangyang04/leetcode-master/blob/master/problems/kamacoder/0102.沉没孤岛.md)

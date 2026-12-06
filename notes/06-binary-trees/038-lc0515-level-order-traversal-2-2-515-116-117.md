@@ -8,7 +8,7 @@ reviews: []         # dates you reviewed it (spaced repetition), e.g. [2026-12-0
 extras: []          # optional extensions you finished, e.g. [lc35, r1]
 ---
 
-# Day 38 · LeetCode 515 · Level Order Traversal (2/2): 515/116/117
+# Day 21 · LeetCode 515 · Level Order Traversal (2/2): 515/116/117
 
 - [LeetCode 515](https://leetcode.com/problems/find-largest-value-in-each-tree-row/)
 - [LeetCode 116](https://leetcode.com/problems/populating-next-right-pointers-in-each-node/)

@@ -8,7 +8,7 @@ reviews: []         # dates you reviewed it (spaced repetition), e.g. [2026-12-0
 extras: []          # optional extensions you finished, e.g. [lc35, r1]
 ---
 
-# Day 103 · LeetCode 416 · Partition Equal Subset Sum
+# Day 51 · LeetCode 416 · Partition Equal Subset Sum
 
 - [LeetCode 416](https://leetcode.com/problems/partition-equal-subset-sum/)
 - [Carl's article](https://programmercarl.com/0416.分割等和子集.html)

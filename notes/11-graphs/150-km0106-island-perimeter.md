@@ -8,7 +8,7 @@ reviews: []         # dates you reviewed it (spaced repetition), e.g. [2026-12-0
 extras: []          # optional extensions you finished, e.g. [lc35, r1]
 ---
 
-# Day 150 · Kamacoder 106 · Island Perimeter
+# Day 71 · Kamacoder 106 · Island Perimeter
 
 - [Carl's article](https://programmercarl.com/kamacoder/0106.岛屿的周长.html)
 - [Article on GitHub](https://github.com/youngyangyang04/leetcode-master/blob/master/problems/kamacoder/0106.岛屿的周长.md)

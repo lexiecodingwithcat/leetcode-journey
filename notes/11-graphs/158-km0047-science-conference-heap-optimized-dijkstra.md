@@ -8,7 +8,7 @@ reviews: []         # dates you reviewed it (spaced repetition), e.g. [2026-12-0
 extras: []          # optional extensions you finished, e.g. [lc35, r1]
 ---
 
-# Day 158 · Kamacoder 47 · Science Conference (Heap-Optimized Dijkstra)
+# Day 75 · Kamacoder 47 · Science Conference (Heap-Optimized Dijkstra)
 
 - [Carl's article](https://programmercarl.com/kamacoder/0047.参会dijkstra堆.html)
 - [Article on GitHub](https://github.com/youngyangyang04/leetcode-master/blob/master/problems/kamacoder/0047.参会dijkstra堆.md)

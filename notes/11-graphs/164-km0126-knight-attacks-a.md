@@ -8,7 +8,7 @@ reviews: []         # dates you reviewed it (spaced repetition), e.g. [2026-12-0
 extras: []          # optional extensions you finished, e.g. [lc35, r1]
 ---
 
-# Day 164 · Kamacoder 126 · Knight Attacks (A*)
+# Day 78 · Kamacoder 126 · Knight Attacks (A*)
 
 - [Carl's article](https://programmercarl.com/kamacoder/0126.骑士的攻击astar.html)
 - [Article on GitHub](https://github.com/youngyangyang04/leetcode-master/blob/master/problems/kamacoder/0126.骑士的攻击astar.md)

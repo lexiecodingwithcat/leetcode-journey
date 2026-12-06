@@ -8,7 +8,7 @@ reviews: []         # dates you reviewed it (spaced repetition), e.g. [2026-12-0
 extras: []          # optional extensions you finished, e.g. [lc35, r1]
 ---
 
-# Day 96 · LeetCode 70 · Climbing Stairs
+# Day 48 · LeetCode 70 · Climbing Stairs
 
 - [LeetCode 70](https://leetcode.com/problems/climbing-stairs/)
 - [Carl's article](https://programmercarl.com/0070.爬楼梯.html)

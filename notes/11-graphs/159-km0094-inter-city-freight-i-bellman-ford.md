@@ -8,7 +8,7 @@ reviews: []         # dates you reviewed it (spaced repetition), e.g. [2026-12-0
 extras: []          # optional extensions you finished, e.g. [lc35, r1]
 ---
 
-# Day 159 · Kamacoder 94 · Inter-City Freight I (Bellman-Ford)
+# Day 75 · Kamacoder 94 · Inter-City Freight I (Bellman-Ford)
 
 - [Carl's article](https://programmercarl.com/kamacoder/0094.城市间货物运输I.html)
 - [Article on GitHub](https://github.com/youngyangyang04/leetcode-master/blob/master/problems/kamacoder/0094.城市间货物运输I.md)

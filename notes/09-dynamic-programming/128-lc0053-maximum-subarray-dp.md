@@ -8,7 +8,7 @@ reviews: []         # dates you reviewed it (spaced repetition), e.g. [2026-12-0
 extras: []          # optional extensions you finished, e.g. [lc35, r1]
 ---
 
-# Day 128 · LeetCode 53 · Maximum Subarray (DP)
+# Day 63 · LeetCode 53 · Maximum Subarray (DP)
 
 - [LeetCode 53](https://leetcode.com/problems/maximum-subarray/)
 - [Carl's article](https://programmercarl.com/0053.最大子序和（动态规划）.html)

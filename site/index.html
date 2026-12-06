@@ -10,13 +10,13 @@
 <style>
 :root{
   --bg:#f6f8fa;--panel:#ffffff;--text:#1f2328;--muted:#59636e;--border:#d1d9e0;--track:#e6eaef;
-  --accent:#2da44e;--accent-2:#9be9a8;--accent-soft:#dafbe1;--warn:#bf8700;--warn-soft:#fff8c5;--link:#0969da;
+  --accent:#2da44e;--accent-2:#9be9a8;--accent-soft:#dafbe1;--warn:#bf8700;--warn-soft:#fff8c5;--link:#0969da;--bad:#cf222e;
   --h0:#ebedf0;--h1:#9be9a8;--h2:#40c463;--h3:#30a14e;--h4:#216e39;
   color-scheme:light;
 }
 @media (prefers-color-scheme:dark){:root{
   --bg:#0d1117;--panel:#151b23;--text:#f0f6fc;--muted:#9198a1;--border:#3d444d;--track:#262c36;
-  --accent:#3fb950;--accent-2:#1f6f35;--accent-soft:#12261e;--warn:#d29922;--warn-soft:#272115;--link:#4493f8;
+  --accent:#3fb950;--accent-2:#1f6f35;--accent-soft:#12261e;--warn:#d29922;--warn-soft:#272115;--link:#4493f8;--bad:#f85149;
   --h0:#1f252e;--h1:#0e4429;--h2:#006d32;--h3:#26a641;--h4:#39d353;
   color-scheme:dark;
 }}
@@ -149,6 +149,14 @@ dialog .dlg-body{display:flex;flex-direction:column;gap:12px}
 .row.sub .d:first-child{text-align:right}
 .opt{white-space:nowrap}
 .extbox{border:1px solid var(--border);border-radius:8px;padding:6px 4px;margin:12px 0 4px}
+.dif{font-size:11px;font-weight:600;margin-left:6px;white-space:nowrap}
+.dif.e{color:var(--accent)}.dif.m{color:var(--warn)}.dif.h{color:var(--bad)}
+.row .t .co{display:block;margin:1px 0 0;font-size:11.5px;overflow:hidden;text-overflow:ellipsis}
+.toolbar select{border:1px solid var(--border);background:var(--panel);color:var(--text);border-radius:6px;padding:4px 6px;font:inherit;font-size:13px;max-width:180px}
+.cobox{border:1px solid var(--border);border-radius:8px;padding:8px 12px;margin:12px 0 4px;font-size:13px;line-height:1.9}
+.cobox .tag{display:inline-block;border:1px solid var(--border);border-radius:999px;padding:0 8px;margin:0 4px 0 0;font-size:12px;line-height:1.6;cursor:pointer;background:var(--panel);color:var(--text);font-family:inherit}
+.cobox .tag:hover{border-color:var(--accent)}
+.cobox small{color:var(--muted)}
 .extbox .tk{margin:4px 8px 2px}
 @media (max-width:760px){
   .tgrid{grid-template-columns:1fr}
@@ -179,7 +187,7 @@ dialog .dlg-body{display:flex;flex-direction:column;gap:12px}
   <section class="panel" id="today">
     <h2><b id="t-title">Today</b><span class="tnav"><button class="btn small" id="t-prev" aria-label="Previous day">‹</button><button class="btn small" id="t-home">Today</button><button class="btn small" id="t-next" aria-label="Next day">›</button></span></h2>
     <div class="tgrid">
-      <div><div class="tk">New problem</div><div id="t-new"></div></div>
+      <div><div class="tk" id="t-nhead">New problems</div><div id="t-new"></div></div>
       <div><div class="tk" id="t-rhead">Review</div><div id="t-reviews"></div></div>
     </div>
   </section>
@@ -205,7 +213,9 @@ dialog .dlg-body{display:flex;flex-direction:column;gap:12px}
         <button class="chip" data-f="done">Done</button>
         <button class="chip" data-f="redo">To redo</button>
         <button class="chip" data-f="optional">Optional</button>
-        <input type="search" id="q" name="problem-filter" placeholder="Search number, title, tag…" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-1p-ignore data-lpignore="true" data-form-type="other">
+        <select id="f-dif" aria-label="Difficulty"><option value="">Any difficulty</option><option>Easy</option><option>Medium</option><option>Hard</option></select>
+        <select id="f-co" aria-label="Company"><option value="">Any company</option></select>
+        <input type="search" id="q" name="problem-filter" placeholder="Search number, title, tag, company…" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-1p-ignore data-lpignore="true" data-form-type="other">
       </div>
       <div id="list"></div>
     </div>
@@ -276,7 +286,11 @@ fetch("data.json", {cache: "no-store"}).then(r => r.json()).then(d => { DATA = d
 // main plan problems + optional extension problems (each has its own note)
 const ALL = () => [...DATA.problems, ...(DATA.optional || [])];
 const findItem = path => path ? ALL().find(x => x.note === path) : undefined;
-const parentOf = o => DATA.problems.find(p => p.day === o.parent_day);
+const parentOf = o => DATA.problems.find(p => p.id === o.parent_id);
+const childrenOf = p => (DATA.optional || []).filter(o => o.parent_id === p.id);
+// difficulty badge; Kamacoder problems borrow it from their LeetCode equivalent
+const difBadge = p => p.difficulty ? `<span class="dif ${p.difficulty[0].toLowerCase()}" title="${p.source === "Kamacoder" && p.lc_equiv ? `Same as LeetCode ${p.lc_equiv.num} (${p.difficulty})` : p.difficulty}">${p.difficulty}</span>` : "";
+const coShort = (p, n = 3) => p.companies?.length ? p.companies.slice(0, n).map(esc).join(" · ") + (p.companies.length > n ? ` +${p.companies.length - n}` : "") : "";
 function recalc() {
   const ps = DATA.problems;
   DATA.stats.done = ps.filter(p => p.status !== "todo").length;
@@ -354,32 +368,42 @@ function render() {
       document.querySelectorAll("#filters .chip").forEach(x => x.classList.toggle("on", x === b)); renderList(); };
   });
   $("#q").oninput = renderList;
+  const cnt = {}; ALL().forEach(p => (p.companies || []).forEach(c => cnt[c] = (cnt[c] || 0) + 1));
+  const fco = $("#f-co"), savedCo = store.get("lc-co") || "", cdif = store.get("lc-dif") || "";
+  fco.innerHTML = `<option value="">Any company</option>` + Object.entries(cnt).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+    .map(([c, n]) => `<option value="${esc(c)}">${esc(c)} (${n})</option>`).join("");
+  fco.value = cnt[savedCo] ? savedCo : ""; $("#f-dif").value = cdif;
+  fco.onchange = () => { store.set("lc-co", fco.value || null); renderList(); };
+  $("#f-dif").onchange = () => { store.set("lc-dif", $("#f-dif").value || null); renderList(); };
   renderList(); renderKnowledge(); renderToday();
 }
 
 function renderList() {
   const today = iso(new Date()), q = $("#q").value.trim().toLowerCase();
   const next = DATA.problems.find(p => p.status === "todo");
+  const co = $("#f-co").value, dif = $("#f-dif").value;
   const match = p => (filter === "optional" ? p.optional : (filter === "all" || p.status === filter)) &&
-    (!q || `${p.num} ${p.title} ${p.tags.join(" ")} ${p.source} ${p.optional ? "optional" : ""}`.toLowerCase().includes(q));
+    (!co || (p.companies || []).includes(co)) && (!dif || p.difficulty === dif) &&
+    (!q || `${p.num} ${p.title} ${p.tags.join(" ")} ${p.source} ${p.difficulty || ""} ${(p.companies || []).join(" ")} ${p.optional ? "optional" : ""}`.toLowerCase().includes(q));
   const chip = p => {
     const late = !p.optional && p.status === "todo" && p.scheduled < today;
     return p.status === "done" ? `<span class="st done">✓ ${p.date ? p.date.slice(5) : ""}</span>`
       : p.status === "redo" ? `<span class="st redo">To redo</span>`
       : late ? `<span class="st late">Overdue</span>` : `<span class="st todo">To do</span>`;
   };
-  const tags = p => p.tags.length ? `<small>${p.tags.map(esc).join(" · ")}</small>` : "";
+  const tags = p => (p.tags.length ? `<small>${p.tags.map(esc).join(" · ")}</small>` : "") +
+    (p.companies?.length ? `<small class="co">${co && p.companies[0] !== co ? `${esc(co)} · ` : ""}${coShort(p)} ${p.companies.length > 3 ? "companies" : ""}</small>` : "");
   let html = "";
   for (const ph of DATA.phases) {
     let rows = "";
     for (const p of DATA.problems.filter(p => p.phase === ph.key)) {
       if (match(p)) rows += `<div class="row ${p === next ? "next" : ""}" data-note="${esc(p.note)}">
         <span class="d">Day ${p.day}</span><span class="d sd">${p.scheduled.slice(5)}</span>
-        <span class="t">${p.source === "Kamacoder" ? "KC " : ""}${p.num}. ${esc(p.title)}${tags(p)}</span>${chip(p)}</div>`;
-      for (const o of (DATA.optional || []).filter(o => o.parent_day === p.day && match(o)))
+        <span class="t">${p.source === "Kamacoder" ? "KC " : ""}${p.num}. ${esc(p.title)}${difBadge(p)}${tags(p)}</span>${chip(p)}</div>`;
+      for (const o of childrenOf(p).filter(match))
         rows += `<div class="row sub" data-note="${esc(o.note)}">
           <span class="d">↳</span><span class="d sd">${match(p) ? "" : `Day ${p.day}`}</span>
-          <span class="t"><span class="opt">optional</span> ${o.num}. ${esc(o.title)}${tags(o)}</span>${chip(o)}</div>`;
+          <span class="t"><span class="opt">optional</span> ${o.source === "Kamacoder" ? "KC " : ""}${o.num}. ${esc(o.title)}${difBadge(o)}${tags(o)}</span>${chip(o)}</div>`;
     }
     if (rows) html += `<div class="group" id="g-${ph.key}"><h3>${esc(ph.name)} · ${ph.done}/${ph.total}${ph.opt_total ? ` · optional ${ph.opt_done}/${ph.opt_total}` : ""}</h3>${rows}</div>`;
   }
@@ -628,10 +652,10 @@ const statusChip = p => p.status === "done" ? `<span class="st done">Done</span>
 function extRows(p) {
   return p.extensions.map(e => {
     if (e.type === "problem") {
-      const o = (DATA.optional || []).find(x => x.parent_day === p.day && x.ext_id === e.id);
+      const o = childrenOf(p).find(x => x.ext_id === e.id);
       if (!o) return "";
       return {done: o.status !== "todo", html: `<div class="trow ${o.status !== "todo" ? "done" : ""}"><button class="chk ${o.status !== "todo" ? "on" : ""}" data-act="status" data-note="${esc(o.note)}" aria-label="Mark as done">${o.status !== "todo" ? "✓" : ""}</button>
-        <span class="tt" data-open="${esc(o.note)}"><b>${esc(e.label)}</b><small>Optional problem · click the title for notes</small></span>${statusChip(o)}</div>`};
+        <span class="tt" data-open="${esc(o.note)}"><b>${esc(e.label)}${difBadge(o)}</b><small>${o.hard ? "Hard, moved out of the main plan" : "Optional problem"} · click the title for notes</small></span>${statusChip(o)}</div>`};
     }
     const on = (p.extras || []).includes(e.id);
     return {done: on, html: `<div class="trow ${on ? "done" : ""}"><button class="chk ${on ? "on" : ""}" data-act="extra" data-note="${esc(p.note)}" data-id="${esc(e.id)}" aria-label="Mark as done">${on ? "✓" : ""}</button>
@@ -639,7 +663,7 @@ function extRows(p) {
   }).filter(Boolean).sort((a, b) => a.done - b.done).map(r => r.html).join("");
 }
 const statusRow = (p, small) => `<div class="trow ${p.status !== "todo" ? "done" : ""}"><button class="chk ${p.status !== "todo" ? "on" : ""}" data-act="status" data-note="${esc(p.note)}" aria-label="Mark as done">${p.status !== "todo" ? "✓" : ""}</button>
-  <span class="tt" data-open="${esc(p.note)}"><b>${p.num}. ${esc(p.title)}</b><small>${small}</small></span>${statusChip(p)}</div>`;
+  <span class="tt" data-open="${esc(p.note)}"><b>${p.num}. ${esc(p.title)}${difBadge(p)}</b><small>${small}</small></span>${statusChip(p)}</div>`;
 const shortDate = s => parse(s).toLocaleDateString("en-US", {month: "short", day: "numeric"});
 function renderToday() {
   const today = iso(new Date()), day = DAY || today, isToday = day === today;
@@ -647,16 +671,20 @@ function renderToday() {
   $("#t-title").textContent = isToday ? `Today · ${d.toLocaleDateString("en-US", {weekday: "short", month: "short", day: "numeric"})}`
     : d.toLocaleDateString("en-US", {weekday: "long", month: "short", day: "numeric"});
   $("#t-home").hidden = isToday;
-  const np = DATA.problems.find(p => p.scheduled === day);
+  const nps = DATA.problems.filter(p => p.scheduled === day);
+  $("#t-nhead").textContent = nps.length === 1 ? "New problem" : "New problems";
   let html = "";
-  if (np) {
-    html += statusRow(np, `Day ${np.day} · ${esc(DATA.phases.find(x => x.key === np.phase).name)}`);
-    if (np.extensions?.length) html += `<div class="tk" style="margin-top:8px">Optional extensions</div>${extRows(np)}`;
+  if (nps.length) {
+    // the day's problems first (unfinished on top), then each one's optional extensions
+    html += [...nps].sort((a, b) => (a.status !== "todo") - (b.status !== "todo")).map(np =>
+      statusRow(np, `Day ${np.day} · ${esc(DATA.phases.find(x => x.key === np.phase).name)}${np.companies?.length ? ` · ${coShort(np)}` : ""}`)).join("");
+    for (const np of nps) if (np.extensions?.length)
+      html += `<div class="tk" style="margin-top:8px">Optional extensions${nps.length > 1 ? ` · ${np.num}. ${esc(np.title)}` : ""}</div>${extRows(np)}`;
   } else {
     html += `<div class="tnote">${day < DATA.start_date ? "Before the plan starts." : day > DATA.problems[DATA.problems.length - 1].scheduled ? "The plan is finished." : "Rest day: no new problem. Catch up or review."}</div>`;
   }
   // anything solved on this day that isn't the day's own problem or one of its extensions
-  const shown = new Set(np ? [np.note, ...(DATA.optional || []).filter(o => o.parent_day === np.day).map(o => o.note)] : []);
+  const shown = new Set(nps.flatMap(np => [np.note, ...childrenOf(np).map(o => o.note)]));
   const extra = ALL().filter(p => p.status !== "todo" && p.date === day && !shown.has(p.note))
     .sort((a, b) => a.day - b.day || (a.optional || 0) - (b.optional || 0));
   if (extra.length) {
@@ -762,7 +790,8 @@ function setMeta() {
   $("#d-title").textContent = p ? (p.optional ? `Optional · ${p.num}. ${p.title}` : `Day ${p.day} · ${p.num}. ${p.title}`)
     : (DATA.knowledge.find(x => x.path === VIEW.path)?.title || "New knowledge entry");
   $("#d-meta").innerHTML = p && VIEW.mode === "view" ? [
-      `Status: ${STATUS[p.status]}`,
+      `Status: ${STATUS[p.status]}`, p.difficulty && `Difficulty: ${difBadge(p).replace('class="dif', 'style="margin:0" class="dif')}`,
+      p.lc_equiv && `<a href="${esc(p.lc_equiv.url)}" target="_blank" rel="noopener">Same as LeetCode ${p.lc_equiv.num} ↗</a>`,
       par ? `Extension of <a href="#note=${encodeURIComponent(par.note)}">Day ${par.day} · ${par.num}. ${esc(par.title)}</a>` : `Scheduled: ${p.scheduled}`,
       p.date && `Solved: ${p.date}`, p.minutes && `Time: ${esc(p.minutes)} min`, p.rating && `Rating: ${RATING[p.rating] || esc(p.rating)}`,
       nextReviewText(p),
@@ -770,12 +799,30 @@ function setMeta() {
     ].filter(Boolean).map(x => `<span>${x}</span>`).join("·")
     : p ? p.links.map(l => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} ↗</a>`).join(" · ") : "";
 }
+// companies that asked this problem (community-maintained lists, June 2025); click one to filter the list by it
+function companyBox(p, all) {
+  const cs = p.companies || [];
+  if (!cs.length) return "";
+  const shown = all ? cs : cs.slice(0, 12);
+  return `<div class="cobox"><b>Asked by ${cs.length} ${cs.length === 1 ? "company" : "companies"}</b>${p.source === "Kamacoder" ? ` <small>(as LeetCode ${p.lc_equiv.num})</small>` : ""}<br>` +
+    shown.map(c => `<button class="tag" data-co="${esc(c)}" title="Show plan problems asked by ${esc(c)}">${esc(c)}</button>`).join("") +
+    (cs.length > shown.length ? `<button class="tag more">+${cs.length - shown.length} more</button>` : "") +
+    `<br><small>Big companies first. From a community-maintained list, so treat it as a rough signal.</small></div>`;
+}
+function bindCo() {
+  document.querySelectorAll(".cobox .tag[data-co]").forEach(b => b.onclick = () => {
+    if (!close()) return;
+    $("#f-co").value = b.dataset.co; store.set("lc-co", b.dataset.co); switchTab("problems"); renderList(); $("#filters").scrollIntoView({behavior: "smooth"});
+  });
+}
 function showView(text) {
   VIEW.mode = "view"; VIEW.dirty = false; VIEW.text = text; setActions(); setMeta();
   const el = $("#d-body"); el.className = "md";
   const md = text.replace(/^---\s*\n[\s\S]*?\n---\s*\n/, "").replace(/<!--[\s\S]*?-->/g, "");
   const p = findItem(VIEW.path);
-  el.innerHTML = (p && p.extensions?.length ? `<div class="extbox"><div class="tk">Optional extensions</div>${extRows(p)}</div>` : "") + marked.parse(md);
+  el.innerHTML = (p ? companyBox(p) : "") + (p && p.extensions?.length ? `<div class="extbox"><div class="tk">Optional extensions</div>${extRows(p)}</div>` : "") + marked.parse(md);
+  el.querySelector(".cobox .more")?.addEventListener("click", e => { e.target.closest(".cobox").outerHTML = companyBox(p, true); bindCo(); });
+  bindCo();
   el.querySelectorAll("a").forEach(a => { a.target = "_blank"; a.rel = "noopener"; });
   bindRows(el);
   el.querySelectorAll("pre").forEach(pre => {

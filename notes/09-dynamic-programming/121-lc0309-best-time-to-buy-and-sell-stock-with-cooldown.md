@@ -8,7 +8,7 @@ reviews: []         # dates you reviewed it (spaced repetition), e.g. [2026-12-0
 extras: []          # optional extensions you finished, e.g. [lc35, r1]
 ---
 
-# Day 121 · LeetCode 309 · Best Time to Buy and Sell Stock with Cooldown
+# Day 59 · LeetCode 309 · Best Time to Buy and Sell Stock with Cooldown
 
 - [LeetCode 309](https://leetcode.com/problems/best-time-to-buy-and-sell-stock-with-cooldown/)
 - [Carl's article](https://programmercarl.com/0309.最佳买卖股票时机含冷冻期.html)

@@ -8,7 +8,7 @@ reviews: []         # dates you reviewed it (spaced repetition), e.g. [2026-12-0
 extras: []          # optional extensions you finished, e.g. [lc35, r1]
 ---
 
-# Day 122 · LeetCode 714 · Best Time to Buy and Sell Stock with Transaction Fee (DP)
+# Day 60 · LeetCode 714 · Best Time to Buy and Sell Stock with Transaction Fee (DP)
 
 - [LeetCode 714](https://leetcode.com/problems/best-time-to-buy-and-sell-stock-with-transaction-fee/)
 - [Carl's article](https://programmercarl.com/0714.买卖股票的最佳时机含手续费（动态规划）.html)

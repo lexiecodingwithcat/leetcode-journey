@@ -8,7 +8,7 @@ reviews: []         # dates you reviewed it (spaced repetition), e.g. [2026-12-0
 extras: []          # optional extensions you finished, e.g. [lc35, r1]
 ---
 
-# Day 8 · LeetCode 206 · Reverse Linked List
+# Day 7 · LeetCode 206 · Reverse Linked List
 
 - [LeetCode 206](https://leetcode.com/problems/reverse-linked-list/)
 - [Carl's article](https://programmercarl.com/0206.翻转链表.html)

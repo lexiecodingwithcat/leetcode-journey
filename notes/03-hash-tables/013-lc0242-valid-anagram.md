@@ -8,7 +8,7 @@ reviews: []         # dates you reviewed it (spaced repetition), e.g. [2026-12-0
 extras: []          # optional extensions you finished, e.g. [lc35, r1]
 ---
 
-# Day 13 · LeetCode 242 · Valid Anagram
+# Day 9 · LeetCode 242 · Valid Anagram
 
 - [LeetCode 242](https://leetcode.com/problems/valid-anagram/)
 - [Carl's article](https://programmercarl.com/0242.有效的字母异位词.html)

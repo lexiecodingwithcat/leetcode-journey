@@ -8,7 +8,7 @@ reviews: []         # dates you reviewed it (spaced repetition), e.g. [2026-12-0
 extras: []          # optional extensions you finished, e.g. [lc35, r1]
 ---
 
-# Day 102 · Kamacoder 46 · 0/1 Knapsack Basics (Research Materials)
+# Day 51 · Kamacoder 46 · 0/1 Knapsack Basics (Research Materials)
 
 - [Carl's article](https://programmercarl.com/背包理论基础01背包-1.html)
 - [Article on GitHub](https://github.com/youngyangyang04/leetcode-master/blob/master/problems/背包理论基础01背包-1.md)

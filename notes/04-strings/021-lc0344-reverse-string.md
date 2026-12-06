@@ -8,7 +8,7 @@ reviews: []         # dates you reviewed it (spaced repetition), e.g. [2026-12-0
 extras: []          # optional extensions you finished, e.g. [lc35, r1]
 ---
 
-# Day 21 · LeetCode 344 · Reverse String
+# Day 13 · LeetCode 344 · Reverse String
 
 - [LeetCode 344](https://leetcode.com/problems/reverse-string/)
 - [Carl's article](https://programmercarl.com/0344.反转字符串.html)

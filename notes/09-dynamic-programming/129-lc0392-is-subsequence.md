@@ -8,7 +8,7 @@ reviews: []         # dates you reviewed it (spaced repetition), e.g. [2026-12-0
 extras: []          # optional extensions you finished, e.g. [lc35, r1]
 ---
 
-# Day 129 · LeetCode 392 · Is Subsequence
+# Day 63 · LeetCode 392 · Is Subsequence
 
 - [LeetCode 392](https://leetcode.com/problems/is-subsequence/)
 - [Carl's article](https://programmercarl.com/0392.判断子序列.html)

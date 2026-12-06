@@ -8,7 +8,7 @@ reviews: []         # dates you reviewed it (spaced repetition), e.g. [2026-12-0
 extras: []          # optional extensions you finished, e.g. [lc35, r1]
 ---
 
-# Day 79 · LeetCode 376 · Wiggle Subsequence
+# Day 40 · LeetCode 376 · Wiggle Subsequence
 
 - [LeetCode 376](https://leetcode.com/problems/wiggle-subsequence/)
 - [Carl's article](https://programmercarl.com/0376.摆动序列.html)

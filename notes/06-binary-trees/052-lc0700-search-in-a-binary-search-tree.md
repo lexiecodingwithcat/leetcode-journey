@@ -8,7 +8,7 @@ reviews: []         # dates you reviewed it (spaced repetition), e.g. [2026-12-0
 extras: []          # optional extensions you finished, e.g. [lc35, r1]
 ---
 
-# Day 52 · LeetCode 700 · Search in a Binary Search Tree
+# Day 28 · LeetCode 700 · Search in a Binary Search Tree
 
 - [LeetCode 700](https://leetcode.com/problems/search-in-a-binary-search-tree/)
 - [Carl's article](https://programmercarl.com/0700.二叉搜索树中的搜索.html)

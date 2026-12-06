@@ -8,7 +8,7 @@ reviews: []         # dates you reviewed it (spaced repetition), e.g. [2026-12-0
 extras: []          # optional extensions you finished, e.g. [lc35, r1]
 ---
 
-# Day 23 · Kamacoder 54 · Replace Digits
+# Day 14 · Kamacoder 54 · Replace Digits
 
 - [Carl's article](https://programmercarl.com/kamacoder/0054.替换数字.html)
 - [Article on GitHub](https://github.com/youngyangyang04/leetcode-master/blob/master/problems/kamacoder/0054.替换数字.md)

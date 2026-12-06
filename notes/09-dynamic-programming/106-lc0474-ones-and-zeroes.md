@@ -8,7 +8,7 @@ reviews: []         # dates you reviewed it (spaced repetition), e.g. [2026-12-0
 extras: []          # optional extensions you finished, e.g. [lc35, r1]
 ---
 
-# Day 106 · LeetCode 474 · Ones and Zeroes
+# Day 53 · LeetCode 474 · Ones and Zeroes
 
 - [LeetCode 474](https://leetcode.com/problems/ones-and-zeroes/)
 - [Carl's article](https://programmercarl.com/0474.一和零.html)

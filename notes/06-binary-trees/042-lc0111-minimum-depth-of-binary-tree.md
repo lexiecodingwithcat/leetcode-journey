@@ -8,7 +8,7 @@ reviews: []         # dates you reviewed it (spaced repetition), e.g. [2026-12-0
 extras: []          # optional extensions you finished, e.g. [lc35, r1]
 ---
 
-# Day 42 · LeetCode 111 · Minimum Depth of Binary Tree
+# Day 23 · LeetCode 111 · Minimum Depth of Binary Tree
 
 - [LeetCode 111](https://leetcode.com/problems/minimum-depth-of-binary-tree/)
 - [Carl's article](https://programmercarl.com/0111.二叉树的最小深度.html)

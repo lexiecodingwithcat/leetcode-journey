@@ -8,10 +8,12 @@ reviews: []         # dates you reviewed it (spaced repetition), e.g. [2026-12-0
 extras: []          # optional extensions you finished, e.g. [lc35, r1]
 ---
 
-# Day 148 · Kamacoder 110 · Word Ladder
+# Day 19 (optional, hard) · LeetCode 239 · Sliding Window Maximum
 
-- [Carl's article](https://programmercarl.com/kamacoder/0110.字符串接龙.html)
-- [Article on GitHub](https://github.com/youngyangyang04/leetcode-master/blob/master/problems/kamacoder/0110.字符串接龙.md)
+- Optional extension of Day 19 · LeetCode 150 · Evaluate Reverse Polish Notation (Hard: moved out of the main plan, do it whenever you like)
+- [LeetCode 239](https://leetcode.com/problems/sliding-window-maximum/)
+- [Carl's article](https://programmercarl.com/0239.滑动窗口最大值.html)
+- [Article on GitHub](https://github.com/youngyangyang04/leetcode-master/blob/master/problems/0239.滑动窗口最大值.md)
 
 ## Approach
 

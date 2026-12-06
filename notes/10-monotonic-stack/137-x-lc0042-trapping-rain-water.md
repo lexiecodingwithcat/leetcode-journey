@@ -8,11 +8,12 @@ reviews: []         # dates you reviewed it (spaced repetition), e.g. [2026-12-0
 extras: []          # optional extensions you finished, e.g. [lc35, r1]
 ---
 
-# Day 77 · LeetCode 37 · Sudoku Solver
+# Day 67 (optional, hard) · LeetCode 42 · Trapping Rain Water
 
-- [LeetCode 37](https://leetcode.com/problems/sudoku-solver/)
-- [Carl's article](https://programmercarl.com/0037.解数独.html)
-- [Article on GitHub](https://github.com/youngyangyang04/leetcode-master/blob/master/problems/0037.解数独.md)
+- Optional extension of Day 67 · LeetCode 503 · Next Greater Element II (Hard: moved out of the main plan, do it whenever you like)
+- [LeetCode 42](https://leetcode.com/problems/trapping-rain-water/)
+- [Carl's article](https://programmercarl.com/0042.接雨水.html)
+- [Article on GitHub](https://github.com/youngyangyang04/leetcode-master/blob/master/problems/0042.接雨水.md)
 
 ## Approach
 

@@ -8,7 +8,7 @@ reviews: []         # dates you reviewed it (spaced repetition), e.g. [2026-12-0
 extras: []          # optional extensions you finished, e.g. [lc35, r1]
 ---
 
-# Day 25 · Kamacoder 55 · Right-Rotate String
+# Day 15 · Kamacoder 55 · Right-Rotate String
 
 - [Carl's article](https://programmercarl.com/kamacoder/0055.右旋字符串.html)
 - [Article on GitHub](https://github.com/youngyangyang04/leetcode-master/blob/master/problems/kamacoder/0055.右旋字符串.md)

@@ -8,10 +8,10 @@ reviews: []         # dates you reviewed it (spaced repetition), e.g. [2026-12-0
 extras: []          # optional extensions you finished, e.g. [lc35, r1]
 ---
 
-# Day 13 (optional) · LeetCode 438 · Find All Anagrams in a String
+# Day 9 (optional) · LeetCode 438 · Find All Anagrams in a String
 
 - [LeetCode 438](https://leetcode.com/problems/find-all-anagrams-in-a-string/)
-- Optional extension of Day 13 · LeetCode 242 · Valid Anagram (recommended in [Carl's article](https://programmercarl.com/0242.有效的字母异位词.html))
+- Optional extension of Day 9 · LeetCode 242 · Valid Anagram (recommended in [Carl's article](https://programmercarl.com/0242.有效的字母异位词.html))
 
 ## Approach
 

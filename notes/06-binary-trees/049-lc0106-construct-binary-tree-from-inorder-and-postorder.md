@@ -8,7 +8,7 @@ reviews: []         # dates you reviewed it (spaced repetition), e.g. [2026-12-0
 extras: []          # optional extensions you finished, e.g. [lc35, r1]
 ---
 
-# Day 49 · LeetCode 106 · Construct Binary Tree from Inorder and Postorder Traversal
+# Day 27 · LeetCode 106 · Construct Binary Tree from Inorder and Postorder Traversal
 
 - [LeetCode 106](https://leetcode.com/problems/construct-binary-tree-from-inorder-and-postorder-traversal/)
 - [Carl's article](https://programmercarl.com/0106.从中序与后序遍历序列构造二叉树.html)

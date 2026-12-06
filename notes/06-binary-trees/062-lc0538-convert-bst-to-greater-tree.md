@@ -8,7 +8,7 @@ reviews: []         # dates you reviewed it (spaced repetition), e.g. [2026-12-0
 extras: []          # optional extensions you finished, e.g. [lc35, r1]
 ---
 
-# Day 62 · LeetCode 538 · Convert BST to Greater Tree
+# Day 33 · LeetCode 538 · Convert BST to Greater Tree
 
 - [LeetCode 538](https://leetcode.com/problems/convert-bst-to-greater-tree/)
 - [Carl's article](https://programmercarl.com/0538.把二叉搜索树转换为累加树.html)

@@ -8,7 +8,7 @@ reviews: []         # dates you reviewed it (spaced repetition), e.g. [2026-12-0
 extras: []          # optional extensions you finished, e.g. [lc35, r1]
 ---
 
-# Day 84 · LeetCode 1005 · Maximize Sum of Array After K Negations
+# Day 43 · LeetCode 1005 · Maximize Sum of Array After K Negations
 
 - [LeetCode 1005](https://leetcode.com/problems/maximize-sum-of-array-after-k-negations/)
 - [Carl's article](https://programmercarl.com/1005.K次取反后最大化的数组和.html)

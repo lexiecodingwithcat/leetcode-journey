@@ -8,7 +8,7 @@ reviews: []         # dates you reviewed it (spaced repetition), e.g. [2026-12-0
 extras: []          # optional extensions you finished, e.g. [lc35, r1]
 ---
 
-# Day 109 · LeetCode 377 · Combination Sum IV
+# Day 54 · LeetCode 377 · Combination Sum IV
 
 - [LeetCode 377](https://leetcode.com/problems/combination-sum-iv/)
 - [Carl's article](https://programmercarl.com/0377.组合总和Ⅳ.html)

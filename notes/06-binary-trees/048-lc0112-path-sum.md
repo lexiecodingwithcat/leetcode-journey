@@ -8,7 +8,7 @@ reviews: []         # dates you reviewed it (spaced repetition), e.g. [2026-12-0
 extras: []          # optional extensions you finished, e.g. [lc35, r1]
 ---
 
-# Day 48 · LeetCode 112 · Path Sum
+# Day 26 · LeetCode 112 · Path Sum
 
 - [LeetCode 112](https://leetcode.com/problems/path-sum/)
 - [Carl's article](https://programmercarl.com/0112.路径总和.html)

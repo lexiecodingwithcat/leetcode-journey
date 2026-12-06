@@ -8,8 +8,9 @@ reviews: []         # dates you reviewed it (spaced repetition), e.g. [2026-12-0
 extras: []          # optional extensions you finished, e.g. [lc35, r1]
 ---
 
-# Day 153 · Kamacoder 109 · Redundant Connection II
+# Day 72 (optional, hard) · Kamacoder 109 · Redundant Connection II
 
+- Optional extension of Day 72 · Kamacoder 108 · Redundant Connection (Hard: moved out of the main plan, do it whenever you like)
 - [Carl's article](https://programmercarl.com/kamacoder/0109.冗余连接II.html)
 - [Article on GitHub](https://github.com/youngyangyang04/leetcode-master/blob/master/problems/kamacoder/0109.冗余连接II.md)
 

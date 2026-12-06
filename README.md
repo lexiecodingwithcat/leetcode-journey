@@ -4,13 +4,13 @@
 
 📊 **Dashboard:** https://lexiecodingwithcat.github.io/leetcode-journey/
 
-One problem a day, following the [programmercarl.com](https://programmercarl.com) roadmap, with Sundays for review. 164 problems in Java, starting 2026-12-01.
+Following the [programmercarl.com](https://programmercarl.com) roadmap in Java, with Sundays for review. 150 problems, starting 2026-12-01: one a day for Days 1–5, then **two a day** from Day 6 (2026-12-07), finishing on Day 78 (2027-03-01).
 
 ## Daily workflow
 
 ### On the dashboard (no git needed)
 
-1. Open the dashboard. The "Up next" card is today's problem.
+1. Open the dashboard. The **Today** panel lists today's problems.
 2. Click the problem, then **Edit**. Set the status, paste your code, and write your approach and takeaways.
 3. Click **Save** (or press Ctrl/Cmd + S). The note is committed straight to this repo, and the dashboard rebuilds within a minute or two.
 
@@ -27,15 +27,31 @@ Set an expiration you're comfortable with; when it expires, the page asks for a 
 
 ### Daily reviews (spaced repetition)
 
-The **Today** panel lists today's new problem and the old problems due for review. Each problem comes back for review **1, 2, 4, 7, 15 and 30 days** after you first meet it: its scheduled day, or the day you solved it if that was earlier. Reviews are scheduled **whatever the problem's status**, even if you haven't solved it yet. Tick the box after reviewing; the date is saved to the note's `reviews:` list. Each review **stays on the day it is due**; nothing carries over. If you miss one, go back to that day with ‹ and tick it there (it is saved under that day), and the Today panel links to earlier days that still have unticked reviews. Use ‹ › to look back at what you did on earlier days or to preview upcoming days.
+The **Today** panel lists today's new problems and the old problems due for review. Each problem comes back for review **1, 2, 4, 7, 15 and 30 days** after you first meet it: its scheduled day, or the day you solved it if that was earlier. Reviews are scheduled **whatever the problem's status**, even if you haven't solved it yet. Tick the box after reviewing; the date is saved to the note's `reviews:` list. Each review **stays on the day it is due**; nothing carries over. If you miss one, go back to that day with ‹ and tick it there (it is saved under that day), and the Today panel links to earlier days that still have unticked reviews. Use ‹ › to look back at what you did on earlier days or to preview upcoming days.
 
 Anything you finish on a day that isn't that day's planned problem (working ahead, catching up, or an optional problem from another day) is listed under **Also done today** for that day. Change the intervals with `review_intervals` in `plan.json`.
 
 ### Optional extensions
 
-Where Carl's article recommends related problems, they're added as **optional problems** (18 in total). Each one has its own note in the same folder as its parent (e.g. `notes/01-arrays/001-x-lc0035-search-insert-position.md`) and works exactly like a regular problem: status, date, time, rating, approach, code and takeaways, edited from the dashboard. They appear under their parent in the problem list (filter with **Optional**) and in the Today panel. Once solved, they join the review schedule, counted from the day you solved them. They don't count toward the 164-problem plan; the Solved card shows them separately.
+Where Carl's article recommends related problems, they're added as **optional problems** (18 in total). Each one has its own note in the same folder as its parent (e.g. `notes/01-arrays/001-x-lc0035-search-insert-position.md`) and works exactly like a regular problem: status, date, time, rating, approach, code and takeaways, edited from the dashboard. They appear under their parent in the problem list (filter with **Optional**) and in the Today panel. Once solved, they join the review schedule, counted from the day you solved them. They don't count toward the 150-problem plan; the Solved card shows them separately.
+
+The **Hard** problems from Carl's roadmap (11 on LeetCode, plus 3 Kamacoder graph problems that are Hard as their LeetCode versions) are optional problems too, attached to the problem just before them, so they don't take a day of the plan. Do them whenever you like.
 
 Where the article has an "extension" discussion section, it's listed as an **optional reading** with a checkbox; finished readings are saved to the parent note's `extras:` list.
+
+### Difficulty and companies
+
+Every problem shows its LeetCode difficulty, and its note shows which companies have asked it (biggest companies first; click one to filter the list). Filter the problem list by difficulty or company, or type a company name in the search box. Kamacoder problems use their LeetCode equivalent where there is one.
+
+Company tags come from the community-maintained [leetcode-company-wise-problems](https://github.com/liquidslr/leetcode-company-wise-problems) lists (June 2025), saved in `companies.json`, so treat them as a rough signal. To refresh:
+
+```bash
+git clone --depth 1 https://github.com/liquidslr/leetcode-company-wise-problems /tmp/cw
+```
+
+```bash
+python3 scripts/companies.py /tmp/cw
+```
 
 ### Or locally with git
 
@@ -63,7 +79,8 @@ extras: [lc35, r1]                 # optional extensions you finished
 
 | Path | Purpose |
 |---|---|
-| `plan.json` | The 164-problem roadmap: order and links. Change `start_date` to shift the schedule; `rest_weekdays` are rest days (0 = Sunday) |
+| `plan.json` | The 150-problem roadmap: order, study day (`day`) and links. Change `start_date` to shift the schedule; `rest_weekdays` are rest days (0 = Sunday) |
+| `companies.json` | Difficulty and companies per LeetCode problem, generated by `scripts/companies.py` |
 | `notes/` | One note per problem, in 11 folders by topic; optional problems are the `NNN-x-…` files |
 | `knowledge/` | General lessons: templates, Java APIs, pitfalls. Any new `.md` here shows up on the dashboard's Knowledge tab |
 | `site/index.html` | The dashboard page |

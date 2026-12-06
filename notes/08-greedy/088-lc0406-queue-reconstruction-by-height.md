@@ -8,7 +8,7 @@ reviews: []         # dates you reviewed it (spaced repetition), e.g. [2026-12-0
 extras: []          # optional extensions you finished, e.g. [lc35, r1]
 ---
 
-# Day 88 · LeetCode 406 · Queue Reconstruction by Height
+# Day 44 · LeetCode 406 · Queue Reconstruction by Height
 
 - [LeetCode 406](https://leetcode.com/problems/queue-reconstruction-by-height/)
 - [Carl's article](https://programmercarl.com/0406.根据身高重建队列.html)

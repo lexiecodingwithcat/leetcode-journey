@@ -8,11 +8,11 @@ reviews: []         # dates you reviewed it (spaced repetition), e.g. [2026-12-0
 extras: []          # optional extensions you finished, e.g. [lc35, r1]
 ---
 
-# Day 75 · LeetCode 332 · Reconstruct Itinerary
+# Day 70 (optional, hard) · Kamacoder 110 · Word Ladder
 
-- [LeetCode 332](https://leetcode.com/problems/reconstruct-itinerary/)
-- [Carl's article](https://programmercarl.com/0332.重新安排行程.html)
-- [Article on GitHub](https://github.com/youngyangyang04/leetcode-master/blob/master/problems/0332.重新安排行程.md)
+- Optional extension of Day 70 · Kamacoder 103 · Water Flow (Hard: moved out of the main plan, do it whenever you like)
+- [Carl's article](https://programmercarl.com/kamacoder/0110.字符串接龙.html)
+- [Article on GitHub](https://github.com/youngyangyang04/leetcode-master/blob/master/problems/kamacoder/0110.字符串接龙.md)
 
 ## Approach
 

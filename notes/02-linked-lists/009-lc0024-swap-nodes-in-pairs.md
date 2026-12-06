@@ -8,7 +8,7 @@ reviews: []         # dates you reviewed it (spaced repetition), e.g. [2026-12-0
 extras: []          # optional extensions you finished, e.g. [lc35, r1]
 ---
 
-# Day 9 · LeetCode 24 · Swap Nodes in Pairs
+# Day 7 · LeetCode 24 · Swap Nodes in Pairs
 
 - [LeetCode 24](https://leetcode.com/problems/swap-nodes-in-pairs/)
 - [Carl's article](https://programmercarl.com/0024.两两交换链表中的节点.html)

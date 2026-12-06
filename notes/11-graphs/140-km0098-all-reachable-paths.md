@@ -8,7 +8,7 @@ reviews: []         # dates you reviewed it (spaced repetition), e.g. [2026-12-0
 extras: []          # optional extensions you finished, e.g. [lc35, r1]
 ---
 
-# Day 140 · Kamacoder 98 · All Reachable Paths
+# Day 67 · Kamacoder 98 · All Reachable Paths
 
 - [Carl's article](https://programmercarl.com/kamacoder/0098.所有可达路径.html)
 - [Article on GitHub](https://github.com/youngyangyang04/leetcode-master/blob/master/problems/kamacoder/0098.所有可达路径.md)

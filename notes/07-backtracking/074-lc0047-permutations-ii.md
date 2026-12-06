@@ -8,7 +8,7 @@ reviews: []         # dates you reviewed it (spaced repetition), e.g. [2026-12-0
 extras: []          # optional extensions you finished, e.g. [lc35, r1]
 ---
 
-# Day 74 · LeetCode 47 · Permutations II
+# Day 39 · LeetCode 47 · Permutations II
 
 - [LeetCode 47](https://leetcode.com/problems/permutations-ii/)
 - [Carl's article](https://programmercarl.com/0047.全排列II.html)

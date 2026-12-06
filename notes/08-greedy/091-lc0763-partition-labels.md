@@ -8,7 +8,7 @@ reviews: []         # dates you reviewed it (spaced repetition), e.g. [2026-12-0
 extras: []          # optional extensions you finished, e.g. [lc35, r1]
 ---
 
-# Day 91 · LeetCode 763 · Partition Labels
+# Day 46 · LeetCode 763 · Partition Labels
 
 - [LeetCode 763](https://leetcode.com/problems/partition-labels/)
 - [Carl's article](https://programmercarl.com/0763.划分字母区间.html)

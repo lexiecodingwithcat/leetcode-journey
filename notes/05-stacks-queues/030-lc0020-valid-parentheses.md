@@ -8,7 +8,7 @@ reviews: []         # dates you reviewed it (spaced repetition), e.g. [2026-12-0
 extras: []          # optional extensions you finished, e.g. [lc35, r1]
 ---
 
-# Day 30 · LeetCode 20 · Valid Parentheses
+# Day 18 · LeetCode 20 · Valid Parentheses
 
 - [LeetCode 20](https://leetcode.com/problems/valid-parentheses/)
 - [Carl's article](https://programmercarl.com/0020.有效的括号.html)

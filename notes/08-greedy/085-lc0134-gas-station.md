@@ -8,7 +8,7 @@ reviews: []         # dates you reviewed it (spaced repetition), e.g. [2026-12-0
 extras: []          # optional extensions you finished, e.g. [lc35, r1]
 ---
 
-# Day 85 · LeetCode 134 · Gas Station
+# Day 43 · LeetCode 134 · Gas Station
 
 - [LeetCode 134](https://leetcode.com/problems/gas-station/)
 - [Carl's article](https://programmercarl.com/0134.加油站.html)

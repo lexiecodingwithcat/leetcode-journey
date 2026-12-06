@@ -8,8 +8,9 @@ reviews: []         # dates you reviewed it (spaced repetition), e.g. [2026-12-0
 extras: []          # optional extensions you finished, e.g. [lc35, r1]
 ---
 
-# Day 139 · LeetCode 84 · Largest Rectangle in Histogram
+# Day 67 (optional, hard) · LeetCode 84 · Largest Rectangle in Histogram
 
+- Optional extension of Day 67 · LeetCode 503 · Next Greater Element II (Hard: moved out of the main plan, do it whenever you like)
 - [LeetCode 84](https://leetcode.com/problems/largest-rectangle-in-histogram/)
 - [Carl's article](https://programmercarl.com/0084.柱状图中最大的矩形.html)
 - [Article on GitHub](https://github.com/youngyangyang04/leetcode-master/blob/master/problems/0084.柱状图中最大的矩形.md)

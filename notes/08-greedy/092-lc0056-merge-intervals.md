@@ -8,7 +8,7 @@ reviews: []         # dates you reviewed it (spaced repetition), e.g. [2026-12-0
 extras: []          # optional extensions you finished, e.g. [lc35, r1]
 ---
 
-# Day 92 · LeetCode 56 · Merge Intervals
+# Day 46 · LeetCode 56 · Merge Intervals
 
 - [LeetCode 56](https://leetcode.com/problems/merge-intervals/)
 - [Carl's article](https://programmercarl.com/0056.合并区间.html)
