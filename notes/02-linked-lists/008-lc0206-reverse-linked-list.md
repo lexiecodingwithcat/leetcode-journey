@@ -55,3 +55,4 @@ class Solution {
 ## Review Log
 
 2026-12-05：reverse的时候 prev, cur, temp非常晕
+2026-12-06：现在思路清晰了，但是细节需要注意，比如prev = null 而不是实例化一个node，另外就是prev没有.next所以也不需要prev.next = head
