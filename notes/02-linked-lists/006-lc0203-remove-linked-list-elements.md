@@ -61,3 +61,4 @@ class Solution {
 ## Review Log
 
 2026-12-05：忘记了dummyHead这个处理方式
+2026-12-06：能够写出大部分，但是当cur.next!=val的时候才会cur = cur.next；还有就是return 要return dummy.next；因为本身这个head是传进来的参数，是死的
