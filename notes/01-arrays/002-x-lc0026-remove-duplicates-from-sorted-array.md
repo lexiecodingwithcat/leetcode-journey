@@ -46,4 +46,7 @@ class Solution {
 ## Review Log
 
 2026-12-01：第一个一定是unique的，所以快慢指针都应该从index =1开始
+
 2026-12-02：所有的remove 条件都是当fast不等于目标值时
+
+2026-12-09：忘记两个pointer应该从第一个开始，第一个永远unique
