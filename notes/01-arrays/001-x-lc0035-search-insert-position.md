@@ -48,4 +48,4 @@ class Solution {
 
 ## Review Log
 
-<!-- On each re-solve, append: date + where you got stuck this time -->
+2026-12-09：right pointer 初始化错误
