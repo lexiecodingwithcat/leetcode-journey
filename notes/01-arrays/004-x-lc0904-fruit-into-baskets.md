@@ -58,3 +58,4 @@ class Solution {
 
 2026-12-02：要学会把题目翻译成本质；注意get时候的空指针处理；注意要检查循环内每个指针是否更新；注意外层循环走right就行
 2026-12-04：整体思路是有的，但是没有更新双指针，也没有maxLen的概念
+2026-12-09：语法问题： Map<Integer, Integer> basket = new HashMap<>();
