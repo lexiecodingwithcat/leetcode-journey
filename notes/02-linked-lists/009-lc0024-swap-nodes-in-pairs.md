@@ -52,10 +52,6 @@ class Solution {
 - Time complexity: O(n)
 - Space complexity: O(1)
 
-## Pitfalls / Takeaways
-
--
-
 ## Review Log
 
 2026-12-07：看视频之后独立写对

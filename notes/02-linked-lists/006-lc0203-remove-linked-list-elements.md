@@ -54,10 +54,6 @@ class Solution {
 - Time complexity: O(n)
 - Space complexity: O(1)
 
-## Pitfalls / Takeaways
-
--
-
 ## Review Log
 
 2026-12-05：忘记了dummyHead这个处理方式

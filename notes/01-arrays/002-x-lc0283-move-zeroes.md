@@ -40,10 +40,6 @@ class Solution {
 - Time complexity: O(n)
 - Space complexity: O(1)
 
-## Pitfalls / Takeaways
-
--
-
 ## Review Log
 
 2026-12-02：能够想到是用双指针，但是想的是两个指针一前一后

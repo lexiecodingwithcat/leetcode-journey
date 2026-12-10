@@ -49,10 +49,6 @@ class Solution {
 - Time complexity:
 - Space complexity:
 
-## Pitfalls / Takeaways
-
--
-
 ## Review Log
 
 <!-- On each re-solve, append: date + where you got stuck this time -->

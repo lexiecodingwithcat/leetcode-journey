@@ -46,10 +46,6 @@ class Solution {
 - Time complexity: O(log n)
 - Space complexity: O(1)
 
-## Pitfalls / Takeaways
-
--
-
 ## Review Log
 
 <!-- On each re-solve, append: date + where you got stuck this time -->

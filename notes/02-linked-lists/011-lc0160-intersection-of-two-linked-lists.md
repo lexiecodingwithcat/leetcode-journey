@@ -65,10 +65,6 @@ public class Solution {
 - Time complexity: O(n+m)
 - Space complexity: O(1)
 
-## Pitfalls / Takeaways
-
-2026-12-09：看了随想录文章写了一下，有卡点也是看了源码
-
 ## Review Log
 
-<!-- On each re-solve, append: date + where you got stuck this time -->
+2026-12-09：看了随想录文章写了一下，有卡点也是看了源码

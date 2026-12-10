@@ -50,10 +50,6 @@ class Solution {
 - Time complexity: O(n)
 - Space complexity: O(1)
 
-## Pitfalls / Takeaways
-
--
-
 ## Review Log
 
 2026-12-02：要学会把题目翻译成本质；注意get时候的空指针处理；注意要检查循环内每个指针是否更新；注意外层循环走right就行

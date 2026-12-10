@@ -42,10 +42,6 @@ class Solution {
 - Time complexity: O(n)
 - Space complexity: O(n)
 
-## Pitfalls / Takeaways
-
--
-
 ## Review Log
 
 2026-12-01：想到了是滑动窗口和用for来控制右边界，但是没有想到result = math.min来不断更新最短的区间，另外在右边界滑动的循环里，需要不断调整左边界，左边界不是固定的，所以左边界需要用while

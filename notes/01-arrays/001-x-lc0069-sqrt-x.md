@@ -49,10 +49,6 @@ class Solution {
 - Time complexity: O(log n)
 - Space complexity: O(1)
 
-## Pitfalls / Takeaways
-
--
-
 ## Review Log
 
 2026-12-01：想到了使用二分法，但是没有想到要找最大的整数K，让k*k无限接近x

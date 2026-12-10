@@ -39,10 +39,6 @@ class Solution {
 - Time complexity: O(log n)
 - Space complexity: O(1)
 
-## Pitfalls / Takeaways
-
--
-
 ## Review Log
 
 2026-12-01：第一个一定是unique的，所以快慢指针都应该从index =1开始

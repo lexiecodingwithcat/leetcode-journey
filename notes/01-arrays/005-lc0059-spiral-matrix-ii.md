@@ -68,10 +68,6 @@ class Solution {
 - Time complexity: O(n²)
 - Space complexity: O(1)
 
-## Pitfalls / Takeaways
-
--
-
 ## Review Log
 
 2026-12-03：没什么思路 大概就记得要用Matrix

@@ -530,7 +530,7 @@ const FM_HINT = {
   reviews: "# dates you reviewed it (spaced repetition), e.g. [2026-12-02]",
   extras: "# optional extensions you finished, e.g. [lc35, r1]",
 };
-const SECTIONS = ["Approach", "Code", "Pitfalls / Takeaways", "Review Log"];
+const SECTIONS = ["Approach", "Code", "Review Log"];
 const HINT = {
   "Approach": "<!-- In your own words: what is the key insight, and why does it work? -->",
   "Review Log": "<!-- On each re-solve, append: date + where you got stuck this time -->",
@@ -556,7 +556,8 @@ function parseNote(md) {
   const txt = k => (sec[k] || []).join("\n");
   const clean = s => s.replace(/<!--[\s\S]*?-->/g, "").trim();
   const n = {fm, head: txt("__head").trim(), raw: md,
-    structured: order.length === SECTIONS.length && SECTIONS.every((s, i) => order[i] === s)};
+    // older notes also had "Pitfalls / Takeaways"; its text is folded into the review log
+    structured: (o => o.length === SECTIONS.length && SECTIONS.every((s, i) => o[i] === s))(order.filter(s => s !== "Pitfalls / Takeaways"))};
   if (n.structured) {
     const code = txt("Code"), cm = code.match(/```(\S*)\n([\s\S]*?)^```/m);
     n.lang = cm ? cm[1] : (DATA.language || "java").toLowerCase();
@@ -564,8 +565,8 @@ function parseNote(md) {
     n.time = ((code.match(/^- Time complexity:[ \t]*(.*)$/m) || [])[1] || "").trim();
     n.space = ((code.match(/^- Space complexity:[ \t]*(.*)$/m) || [])[1] || "").trim();
     n.approach = clean(txt("Approach"));
-    n.pitfalls = clean(txt("Pitfalls / Takeaways")); if (n.pitfalls === "-") n.pitfalls = "";
-    n.review = clean(txt("Review Log"));
+    const old = clean(txt("Pitfalls / Takeaways"));
+    n.review = [old === "-" ? "" : old, clean(txt("Review Log"))].filter(Boolean).join("\n\n");
   }
   return n;
 }
@@ -591,7 +592,7 @@ function serialize(n) {
     n.head, "", "## Approach", "", t(n.approach) || HINT.Approach, "",
     "## Code", "", "```" + n.lang, n.code, "```", "",
     `- Time complexity:${n.time ? " " + n.time : ""}`, `- Space complexity:${n.space ? " " + n.space : ""}`, "",
-    "## Pitfalls / Takeaways", "", t(n.pitfalls) || "-", "", "## Review Log", "", t(n.review) || HINT["Review Log"], "",
+    "## Review Log", "", t(n.review) || HINT["Review Log"], "",
   ].join("\n");
 }
 
@@ -884,8 +885,7 @@ function openEditor() {
         <label>Time complexity<input id="f-time" placeholder="O(log n)" value="${esc(n.time)}"></label>
         <label>Space complexity<input id="f-space" placeholder="O(1)" value="${esc(n.space)}"></label>
       </div>
-      <label>Pitfalls / Takeaways<textarea id="f-pitfalls" rows="4" placeholder="- Off-by-one on the right boundary">${esc(n.pitfalls)}</textarea></label>
-      <label>Review log<textarea id="f-review" rows="3" placeholder="2027-01-15: re-solved in 10 min, forgot the boundary again">${esc(n.review)}</textarea></label>`;
+      <label>Review log<textarea id="f-review" rows="14" style="min-height:280px" placeholder="2027-01-15: re-solved in 10 min, forgot the boundary again&#10;2027-01-22: solved alone, remember slow = next write position">${esc(n.review)}</textarea></label>`;
     el.querySelectorAll("#f-status button").forEach(b => b.onclick = () => {
       el.querySelectorAll("#f-status button").forEach(x => x.classList.toggle("on", x === b)); VIEW.dirty = true;
       if (b.dataset.v !== "todo" && !$("#f-date").value) $("#f-date").value = iso(new Date());
@@ -918,7 +918,7 @@ async function save() {
       tags: $("#f-tags").value.split(/[,，]/).map(s => s.trim().replace(/[\[\]#]/g, "")).filter(Boolean)};
     Object.assign(n, {approach: $("#f-approach").value.trim(), code: $("#f-code").value.replace(/\s+$/, ""),
       time: $("#f-time").value.trim(), space: $("#f-space").value.trim(),
-      pitfalls: $("#f-pitfalls").value.trim(), review: $("#f-review").value.trim()});
+      review: $("#f-review").value.trim()});
     text = serialize(n);
     msg = `${label} (${STATUS[status].toLowerCase()})`;
   } else {

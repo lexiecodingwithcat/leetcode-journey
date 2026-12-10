@@ -44,10 +44,6 @@ class Solution {
 - Time complexity: O(n)
 - Space complexity: O(1)
 
-## Pitfalls / Takeaways
-
--
-
 ## Review Log
 
 2026-11-30: created a new array instead of changing the original array, needed hints for slow and fast pointers

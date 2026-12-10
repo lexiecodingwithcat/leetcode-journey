@@ -42,10 +42,6 @@ class Solution {
 - Time complexity: O(log n)
 - Space complexity: O(1)
 
-## Pitfalls / Takeaways
-
--
-
 ## Review Log
 
 2026-12-09：right pointer 初始化错误

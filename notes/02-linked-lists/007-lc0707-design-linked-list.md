@@ -101,10 +101,6 @@ class MyLinkedList {
 - Time complexity:
 - Space complexity:
 
-## Pitfalls / Takeaways
-
--
-
 ## Review Log
 
 2026-12-05：总是会忘记要先创建Node class，而且边界处理的不好，特别是get(int index)

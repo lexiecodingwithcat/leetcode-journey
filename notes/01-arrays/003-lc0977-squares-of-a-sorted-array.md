@@ -48,10 +48,6 @@ class Solution {
 - Time complexity: O(n)
 - Space complexity: O(n)
 
-## Pitfalls / Takeaways
-
--
-
 ## Review Log
 
 2026-11-30：thought about insertion sort, but should always look for the max

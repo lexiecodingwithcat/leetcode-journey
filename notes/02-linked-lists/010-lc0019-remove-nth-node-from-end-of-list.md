@@ -53,10 +53,6 @@ class Solution {
 - Time complexity: O(n)
 - Space complexity: O(1)
 
-## Pitfalls / Takeaways
-
--
-
 ## Review Log
 
 2026-12-07：听完课第一次写，但是for里面的i<n+1搞错，如果写成i<=n+1的话又进入循环，slow指向的就是要删除的那个节点而不是前一个

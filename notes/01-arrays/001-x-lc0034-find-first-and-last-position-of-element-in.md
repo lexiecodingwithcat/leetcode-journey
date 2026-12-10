@@ -69,10 +69,6 @@ class Solution {
 - Time complexity: O(log n)
 - Space complexity: O(1)
 
-## Pitfalls / Takeaways
-
--
-
 ## Review Log
 
 2026-12-01: 能够知道mid=target的时候，要分别往左和往右去探边界，但是没有想到怎么压缩边界

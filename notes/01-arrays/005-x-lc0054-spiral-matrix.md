@@ -73,10 +73,6 @@ class Solution {
 - Time complexity:
 - Space complexity:
 
-## Pitfalls / Takeaways
-
--
-
 ## Review Log
 
 2026-12-05：能够把spiral的框架写出来，但是面对只有一行或者只有一列的matrix失败，且没有注意到是长方形
