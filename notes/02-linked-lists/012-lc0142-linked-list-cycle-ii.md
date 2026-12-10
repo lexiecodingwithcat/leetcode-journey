@@ -25,12 +25,31 @@ fast指针每次走两步，slow指针每次走一步，相对速度是1，所�
 ## Code
 
 ```java
-
+public class Solution {
+    public ListNode detectCycle(ListNode head) {
+        ListNode fast = head;
+        ListNode slow = head;
+        while (fast != null && fast.next != null) {
+            fast = fast.next.next;
+            slow = slow.next;
+            if (fast == slow) {
+                ListNode index1 = fast;
+                ListNode index2 = head;
+                while (index1 != index2) {
+                    index1 = index1.next;
+                    index2 = index2.next;
+                }
+                return index1;
+            }
+        }
+        return null;
+    }
+}
 ```
 
-- Time complexity:
-- Space complexity:
+- Time complexity: O(n)
+- Space complexity: O(1)
 
 ## Review Log
 
-<!-- On each re-solve, append: date + where you got stuck this time -->
+2026-12-09：fast 每次走两步，就是 fast = fast.next.next。关键是看这一步要访问哪些节点的 .next，显示判断fast不是null，这样就可以走fast.next，然后再判断fast.next是不是null
