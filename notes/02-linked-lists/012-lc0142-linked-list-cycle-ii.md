@@ -1,9 +1,9 @@
 ---
-status: todo        # todo / done / redo (solved, but needs another pass)
-date:               # completion date YYYY-MM-DD; leave empty to use the date of the commit that changed status
+status: redo        # todo / done / redo (solved, but needs another pass)
+date: 2026-12-09    # completion date YYYY-MM-DD; leave empty to use the date of the commit that changed status
 minutes:            # time spent (minutes)
-rating:             # 1 = solved alone, 2 = needed a hint, 3 = needed the solution
-tags: []            # e.g. [two pointers, edge cases]
+rating: 3           # 1 = solved alone, 2 = needed a hint, 3 = needed the solution
+tags: [two pointers]  # e.g. [two pointers, edge cases]
 reviews: []         # dates you reviewed it (spaced repetition), e.g. [2026-12-02]
 extras: []          # optional extensions you finished, e.g. [lc35, r1]
 ---
@@ -16,7 +16,11 @@ extras: []          # optional extensions you finished, e.g. [lc35, r1]
 
 ## Approach
 
-<!-- In your own words: what is the key insight, and why does it work? -->
+fast指针每次走两步，slow指针每次走一步，相对速度是1，所以fast是在套圈的情况下小布快跑追慢指针
+
+如果是一条线，没有环，两个指针不会相遇
+
+两个指针相遇之后，开始找最开始能够相遇的位置
 
 ## Code
 
