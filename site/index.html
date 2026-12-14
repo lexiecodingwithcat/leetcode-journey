@@ -291,32 +291,22 @@ const childrenOf = p => (DATA.optional || []).filter(o => o.parent_id === p.id);
 // difficulty badge; Kamacoder problems borrow it from their LeetCode equivalent
 const difBadge = p => p.difficulty ? `<span class="dif ${p.difficulty[0].toLowerCase()}" title="${p.source === "Kamacoder" && p.lc_equiv ? `Same as LeetCode ${p.lc_equiv.num} (${p.difficulty})` : p.difficulty}">${p.difficulty}</span>` : "";
 const coShort = (p, n = 3) => p.companies?.length ? p.companies.slice(0, n).map(esc).join(" · ") + (p.companies.length > n ? ` +${p.companies.length - n}` : "") : "";
-// The plan slides forward when you fall behind. Walking the plan day by day:
-// a finished day sits on its planned slot, or on the day you finished it if that was later;
-// an unfinished day whose slot has passed moves to today (or the next study day).
-// Every later day follows on from there, so a missed day pushes the rest of the plan back.
-function reschedule() {
-  const today = iso(new Date()), rest = new Set(DATA.rest_weekdays || [0]);
-  const shift = (d, n) => { const x = parse(d); x.setDate(x.getDate() + n); return iso(x); };
-  const study = d => { while (rest.has(parse(d).getDay())) d = shift(d, 1); return d; };
-  const days = new Map();
-  for (const p of DATA.problems) { p.planned ??= p.scheduled; (days.get(p.day) || days.set(p.day, []).get(p.day)).push(p); }
-  let cursor = DATA.start_date;
-  for (const [, ps] of [...days].sort((a, b) => a[0] - b[0])) {
-    const slot = study(cursor);
-    let date;
-    if (ps.every(p => p.status !== "todo")) {
-      const last = ps.map(p => p.date || slot).sort().pop();
-      date = last > slot ? last : slot;
-    } else date = slot < today ? study(today) : slot;
-    for (const p of ps) { p.scheduled = date; childrenOf(p).forEach(o => o.scheduled = date); }
-    cursor = shift(date, 1);
-  }
-  const ps = DATA.problems, end = ps[ps.length - 1];
-  DATA.slip = Math.round((parse(end.scheduled) - parse(end.planned)) / 864e5);
+// ---------- the current plan day ----------
+// Each calendar date in plan.json is one plan day: its new problems plus the reviews due on it.
+// A day is finished when both are done. If you miss days, the earliest unfinished day is the one
+// you work on today, and everything after it moves back by the same number of days.
+// Days up to `settled_through` (progress.json) never hold you back; "Move on" sets it.
+function dayDone(d) {
+  return DATA.problems.every(p => p.scheduled !== d || p.status !== "todo") && reviewsOn(d).every(r => r.done);
 }
+function planDay() {
+  const today = iso(new Date());
+  let d = DATA.settled_through && DATA.settled_through >= DATA.start_date ? addDays(DATA.settled_through, 1) : DATA.start_date;
+  for (; d < today; d = addDays(d, 1)) if (!dayDone(d)) return d;
+  return today;
+}
+const daysBetween = (a, b) => Math.round((parse(b) - parse(a)) / 864e5);
 function recalc() {
-  reschedule();
   const ps = DATA.problems;
   DATA.stats.done = ps.filter(p => p.status !== "todo").length;
   DATA.stats.redo = ps.filter(p => p.status === "redo").length;
@@ -340,14 +330,15 @@ function render() {
   let s = 0, cur = new Date(); if (!days.has(iso(cur))) cur.setDate(cur.getDate()-1);
   while (days.has(iso(cur))) { s++; cur.setDate(cur.getDate()-1); }
   $("#c-streak").innerHTML = `${s}<small> ${s === 1 ? "day" : "days"}</small>`;
-  const expected = problems.filter(p => p.scheduled <= today).length;
+  const planCur = planDay(), lag = daysBetween(planCur, today);
+  const expected = problems.filter(p => p.scheduled <= planCur).length;
   const diff = stats.done - expected;
   const planEnd = problems[problems.length - 1].scheduled;
   $("#c-pace").innerHTML = (today < DATA.start_date ? `<small>starts ${DATA.start_date}</small>`
     : diff > 0 ? `+${diff}<small> ahead</small>`
-    : DATA.slip > 0 ? `<span style="color:var(--warn)">${DATA.slip}</span><small> ${DATA.slip === 1 ? "day" : "days"} shifted</small>`
+    : lag > 0 ? `<span style="color:var(--warn)">${lag}</span><small> ${lag === 1 ? "day" : "days"} shifted</small>`
     : `On track<small> ${expected} planned</small>`) +
-    `<div class="sub" style="font-size:12px;font-weight:400">ends ${shortDate(planEnd)}${DATA.slip > 0 ? ` (was ${shortDate(problems[problems.length - 1].planned)})` : ""}</div>`;
+    `<div class="sub" style="font-size:12px;font-weight:400">ends ${shortDate(addDays(planEnd, lag))}${lag > 0 ? ` (was ${shortDate(planEnd)})` : ""}</div>`;
   const next = problems.find(p => p.status === "todo");
   if (next) {
     $("#c-next").textContent = `${next.num}. ${next.title}`;
@@ -637,6 +628,8 @@ function applyPending() {
     else if (v.knowledge && !DATA.knowledge.some(k => k.path === path)) DATA.knowledge.push(v.knowledge);
   }
   store.set("lc-pending", JSON.stringify(keep));
+  try { const st = JSON.parse(store.get("lc-settled") || "null");
+    if (st && st.savedAt > gen && st.day > (DATA.settled_through || "")) DATA.settled_through = st.day; } catch (e) {}
 }
 function remember(path, rec) {
   const pend = pending(), old = pend[path] || {};
@@ -695,10 +688,11 @@ const statusRow = (p, small) => `<div class="trow ${p.status !== "todo" ? "done"
   <span class="tt" data-open="${esc(p.note)}"><b>${p.num}. ${esc(p.title)}${difBadge(p)}</b><small>${small}</small></span>${statusChip(p)}</div>`;
 const shortDate = s => parse(s).toLocaleDateString("en-US", {month: "short", day: "numeric"});
 function renderToday() {
-  const today = iso(new Date()), day = DAY || today, isToday = day === today;
-  const d = parse(day);
-  $("#t-title").textContent = isToday ? `Today · ${d.toLocaleDateString("en-US", {weekday: "short", month: "short", day: "numeric"})}`
-    : d.toLocaleDateString("en-US", {weekday: "long", month: "short", day: "numeric"});
+  const today = iso(new Date()), cur = planDay(), day = DAY || cur, isToday = day === cur, lag = daysBetween(cur, today);
+  const fmt = (x, o) => parse(x).toLocaleDateString("en-US", o);
+  $("#t-title").textContent = !isToday ? fmt(day, {weekday: "long", month: "short", day: "numeric"})
+    : lag ? `Today · ${fmt(today, {weekday: "short", month: "short", day: "numeric"})} · plan for ${fmt(cur, {weekday: "short", month: "short", day: "numeric"})}`
+    : `Today · ${fmt(today, {weekday: "short", month: "short", day: "numeric"})}`;
   $("#t-home").hidden = isToday;
   const nps = DATA.problems.filter(p => p.scheduled === day);
   $("#t-nhead").textContent = nps.length === 1 ? "New problem" : "New problems";
@@ -706,7 +700,7 @@ function renderToday() {
   if (nps.length) {
     // the day's problems first (unfinished on top), then each one's optional extensions
     html += [...nps].sort((a, b) => (a.status !== "todo") - (b.status !== "todo")).map(np =>
-      statusRow(np, `Day ${np.day} · ${esc(DATA.phases.find(x => x.key === np.phase).name)}${np.planned !== np.scheduled ? ` · moved from ${shortDate(np.planned)}` : ""}${np.companies?.length ? ` · ${coShort(np)}` : ""}`)).join("");
+      statusRow(np, `Day ${np.day} · ${esc(DATA.phases.find(x => x.key === np.phase).name)}${np.companies?.length ? ` · ${coShort(np)}` : ""}`)).join("");
     for (const np of nps) if (np.extensions?.length)
       html += `<div class="tk" style="margin-top:8px">Optional extensions${nps.length > 1 ? ` · ${np.num}. ${esc(np.title)}` : ""}</div>${extRows(np)}`;
   } else {
@@ -714,15 +708,14 @@ function renderToday() {
   }
   // anything solved on this day that isn't the day's own problem or one of its extensions
   const shown = new Set(nps.flatMap(np => [np.note, ...childrenOf(np).map(o => o.note)]));
-  const extra = ALL().filter(p => p.status !== "todo" && p.date === day && !shown.has(p.note))
+  const extra = ALL().filter(p => p.status !== "todo" && p.date === (isToday ? today : day) && !shown.has(p.note))
     .sort((a, b) => a.day - b.day || (a.optional || 0) - (b.optional || 0));
   if (extra.length) {
     html += `<div class="tk" style="margin-top:8px">${isToday ? "Also done today" : "Also done this day"}</div>` + extra.map(p => statusRow(p,
       p.optional ? `Optional · extension of Day ${p.day}`
         : `Day ${p.day} · ${p.scheduled > day ? `ahead of plan (scheduled ${shortDate(p.scheduled)})` : `catch-up (scheduled ${shortDate(p.scheduled)})`}`)).join("");
   }
-  const behind = isToday && DATA.problems.find(p => p.status === "todo" && p.scheduled < today);
-  if (behind) html += `<div class="tnote">Catch-up: <a href="#note=${encodeURIComponent(behind.note)}">Day ${behind.day} · ${behind.num}. ${esc(behind.title)}</a> is overdue.</div>`;
+  if (isToday && lag) html += `<div class="tnote">You're ${lag === 1 ? "a day" : `${lag} days`} behind, so this is ${fmt(cur, {weekday: "long"})}'s unfinished plan; everything after it moves back ${lag === 1 ? "a day" : `${lag} days`}. Finish its problems and reviews to move on to the next day.</div>`;
   $("#t-new").innerHTML = html;
 
   const rs = reviewsOn(day), left = rs.filter(r => !r.done).length;
@@ -732,22 +725,43 @@ function renderToday() {
       <span class="tt" data-open="${esc(r.p.note)}"><b>${r.p.num}. ${esc(r.p.title)}</b><small>${r.p.optional ? "Optional · " : ""}Day ${r.p.day} · ${
         r.extra ? "extra review (not scheduled)" : `review ${r.stage}/${intervals().length} (+${intervals()[r.stage - 1]}d)`}</small></span>
       ${statusChip(r.p)}</div>`).join("")
-    : `<div class="tnote">${isToday ? "Nothing to review today." : day > today ? "No reviews scheduled." : "No reviews this day."}</div>`;
-  if (day < today && left) rv += `<div class="tnote">You can still tick these; they're saved under ${shortDate(day)}.</div>`;
+    : `<div class="tnote">${isToday ? "Nothing to review." : day > today ? "No reviews scheduled." : "No reviews this day."}</div>`;
+  if (!isToday && day < cur && left) rv += `<div class="tnote">You can still tick these; they're saved under ${shortDate(day)}.</div>`;
+  if (isToday && lag) rv += `<div class="tnote"><button class="btn small" id="t-skip">Move on without the rest</button> marks ${shortDate(cur)} as finished, so the next day comes up.</div>`;
   if (isToday) {
-    const miss = Object.entries(missedBefore(today)).sort();
-    if (miss.length) rv += `<div class="tnote">Not ticked on earlier days: ${miss.map(([d, n]) => `<a href="#" data-day="${d}">${shortDate(d)} (${n})</a>`).join(" · ")}</div>`;
+    const miss = Object.entries(missedBefore(cur)).sort();
+    if (miss.length) rv += `<div class="tnote">Older days with unticked reviews (optional): ${miss.map(([d, n]) => `<a href="#" data-day="${d}">${shortDate(d)} (${n})</a>`).join(" · ")}</div>`;
   }
   $("#t-reviews").innerHTML = rv;
   bindRows($("#today"));
   $("#today").querySelectorAll("a[data-day]").forEach(a => a.onclick = e => { e.preventDefault(); DAY = a.dataset.day; renderToday(); });
+  $("#t-skip") && ($("#t-skip").onclick = () => settle(cur));
+}
+// "Move on": record in progress.json that days up to `day` are finished
+async function settle(day) {
+  if (!confirm(`Treat ${shortDate(day)} as finished and move on? Its unticked reviews stay unticked (you can still tick them later).`)) return;
+  if (!TOKEN || !repoName()) { if (!(await openSettings())) return; }
+  const path = "progress.json", before = DATA.settled_through;
+  DATA.settled_through = day; render();
+  try {
+    await enqueue(async () => {
+      let f; try { f = await getFile(path); } catch (e) { if (e.status !== 404) throw e; }
+      const j = f ? JSON.parse(f.text) : {}; j.settled_through = day;
+      await putFile(path, JSON.stringify(j, null, 1) + "\n", f?.sha, `Move on from ${day}`);
+    });
+    store.set("lc-settled", JSON.stringify({day, savedAt: new Date().toISOString()}));
+    toast(`Moved on from ${shortDate(day)}.`);
+  } catch (e) {
+    DATA.settled_through = before; render();
+    if (e.status === 401) tokenRejected(); else toast("Couldn't save: " + e.message);
+  }
 }
 function bindRows(root) {
   root.querySelectorAll("[data-open]").forEach(x => x.onclick = () => location.hash = "note=" + encodeURIComponent(x.dataset.open));
   root.querySelectorAll("button[data-act]").forEach(b => b.onclick = e => { e.stopPropagation(); toggle(b); });
 }
-$("#t-prev").onclick = () => { DAY = addDays(DAY || iso(new Date()), -1); renderToday(); };
-$("#t-next").onclick = () => { DAY = addDays(DAY || iso(new Date()), 1); renderToday(); };
+$("#t-prev").onclick = () => { DAY = addDays(DAY || planDay(), -1); renderToday(); };
+$("#t-next").onclick = () => { DAY = addDays(DAY || planDay(), 1); renderToday(); };
 $("#t-home").onclick = () => { DAY = null; renderToday(); };
 
 async function toggle(btn) {
@@ -822,7 +836,7 @@ function setMeta() {
       `Status: ${STATUS[p.status]}`, p.difficulty && `Difficulty: ${difBadge(p).replace('class="dif', 'style="margin:0" class="dif')}`,
       p.lc_equiv && `<a href="${esc(p.lc_equiv.url)}" target="_blank" rel="noopener">Same as LeetCode ${p.lc_equiv.num} ↗</a>`,
       par ? `Extension of <a href="#note=${encodeURIComponent(par.note)}">Day ${par.day} · ${par.num}. ${esc(par.title)}</a>`
-        : `Scheduled: ${p.scheduled}${p.planned && p.planned !== p.scheduled ? ` (originally ${p.planned})` : ""}`,
+        : `Scheduled: ${p.scheduled}`,
       p.date && `Solved: ${p.date}`, p.minutes && `Time: ${esc(p.minutes)} min`, p.rating && `Rating: ${RATING[p.rating] || esc(p.rating)}`,
       nextReviewText(p),
       ...p.links.map(l => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} ↗</a>`)

@@ -142,6 +142,8 @@ for d in ("notes", "knowledge"):
         shutil.copytree(ROOT / d, OUT / d)
 data = {"start_date": plan["start_date"], "rest_weekdays": plan.get("rest_weekdays", [0]),
         "review_intervals": plan.get("review_intervals", [1, 2, 4, 7, 15, 30]),
+        # days you chose to move on from ("Move on" on the dashboard)
+        "settled_through": (json.loads((ROOT / "progress.json").read_text(encoding="utf-8")) if (ROOT / "progress.json").exists() else {}).get("settled_through"),
         "language": plan.get("language"), "phases": phases, "problems": problems,
         "optional": optional, "knowledge": knowledge, "stats": stats,
         "repo_url": f"{os.environ.get('GITHUB_SERVER_URL', 'https://github.com')}/{os.environ['GITHUB_REPOSITORY']}" if os.environ.get("GITHUB_REPOSITORY") else None}
