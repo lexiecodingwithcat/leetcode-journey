@@ -291,7 +291,32 @@ const childrenOf = p => (DATA.optional || []).filter(o => o.parent_id === p.id);
 // difficulty badge; Kamacoder problems borrow it from their LeetCode equivalent
 const difBadge = p => p.difficulty ? `<span class="dif ${p.difficulty[0].toLowerCase()}" title="${p.source === "Kamacoder" && p.lc_equiv ? `Same as LeetCode ${p.lc_equiv.num} (${p.difficulty})` : p.difficulty}">${p.difficulty}</span>` : "";
 const coShort = (p, n = 3) => p.companies?.length ? p.companies.slice(0, n).map(esc).join(" · ") + (p.companies.length > n ? ` +${p.companies.length - n}` : "") : "";
+// The plan slides forward when you fall behind. Walking the plan day by day:
+// a finished day sits on its planned slot, or on the day you finished it if that was later;
+// an unfinished day whose slot has passed moves to today (or the next study day).
+// Every later day follows on from there, so a missed day pushes the rest of the plan back.
+function reschedule() {
+  const today = iso(new Date()), rest = new Set(DATA.rest_weekdays || [0]);
+  const shift = (d, n) => { const x = parse(d); x.setDate(x.getDate() + n); return iso(x); };
+  const study = d => { while (rest.has(parse(d).getDay())) d = shift(d, 1); return d; };
+  const days = new Map();
+  for (const p of DATA.problems) { p.planned ??= p.scheduled; (days.get(p.day) || days.set(p.day, []).get(p.day)).push(p); }
+  let cursor = DATA.start_date;
+  for (const [, ps] of [...days].sort((a, b) => a[0] - b[0])) {
+    const slot = study(cursor);
+    let date;
+    if (ps.every(p => p.status !== "todo")) {
+      const last = ps.map(p => p.date || slot).sort().pop();
+      date = last > slot ? last : slot;
+    } else date = slot < today ? study(today) : slot;
+    for (const p of ps) { p.scheduled = date; childrenOf(p).forEach(o => o.scheduled = date); }
+    cursor = shift(date, 1);
+  }
+  const ps = DATA.problems, end = ps[ps.length - 1];
+  DATA.slip = Math.round((parse(end.scheduled) - parse(end.planned)) / 864e5);
+}
 function recalc() {
+  reschedule();
   const ps = DATA.problems;
   DATA.stats.done = ps.filter(p => p.status !== "todo").length;
   DATA.stats.redo = ps.filter(p => p.status === "redo").length;
@@ -317,9 +342,12 @@ function render() {
   $("#c-streak").innerHTML = `${s}<small> ${s === 1 ? "day" : "days"}</small>`;
   const expected = problems.filter(p => p.scheduled <= today).length;
   const diff = stats.done - expected;
-  $("#c-pace").innerHTML = today < DATA.start_date ? `<small>starts ${DATA.start_date}</small>`
-    : diff === 0 ? `On track<small> ${expected} planned</small>`
-    : diff > 0 ? `+${diff}<small> ahead</small>` : `<span style="color:var(--warn)">${-diff}</span><small> behind</small>`;
+  const planEnd = problems[problems.length - 1].scheduled;
+  $("#c-pace").innerHTML = (today < DATA.start_date ? `<small>starts ${DATA.start_date}</small>`
+    : diff > 0 ? `+${diff}<small> ahead</small>`
+    : DATA.slip > 0 ? `<span style="color:var(--warn)">${DATA.slip}</span><small> ${DATA.slip === 1 ? "day" : "days"} shifted</small>`
+    : `On track<small> ${expected} planned</small>`) +
+    `<div class="sub" style="font-size:12px;font-weight:400">ends ${shortDate(planEnd)}${DATA.slip > 0 ? ` (was ${shortDate(problems[problems.length - 1].planned)})` : ""}</div>`;
   const next = problems.find(p => p.status === "todo");
   if (next) {
     $("#c-next").textContent = `${next.num}. ${next.title}`;
@@ -678,7 +706,7 @@ function renderToday() {
   if (nps.length) {
     // the day's problems first (unfinished on top), then each one's optional extensions
     html += [...nps].sort((a, b) => (a.status !== "todo") - (b.status !== "todo")).map(np =>
-      statusRow(np, `Day ${np.day} · ${esc(DATA.phases.find(x => x.key === np.phase).name)}${np.companies?.length ? ` · ${coShort(np)}` : ""}`)).join("");
+      statusRow(np, `Day ${np.day} · ${esc(DATA.phases.find(x => x.key === np.phase).name)}${np.planned !== np.scheduled ? ` · moved from ${shortDate(np.planned)}` : ""}${np.companies?.length ? ` · ${coShort(np)}` : ""}`)).join("");
     for (const np of nps) if (np.extensions?.length)
       html += `<div class="tk" style="margin-top:8px">Optional extensions${nps.length > 1 ? ` · ${np.num}. ${esc(np.title)}` : ""}</div>${extRows(np)}`;
   } else {
@@ -793,7 +821,8 @@ function setMeta() {
   $("#d-meta").innerHTML = p && VIEW.mode === "view" ? [
       `Status: ${STATUS[p.status]}`, p.difficulty && `Difficulty: ${difBadge(p).replace('class="dif', 'style="margin:0" class="dif')}`,
       p.lc_equiv && `<a href="${esc(p.lc_equiv.url)}" target="_blank" rel="noopener">Same as LeetCode ${p.lc_equiv.num} ↗</a>`,
-      par ? `Extension of <a href="#note=${encodeURIComponent(par.note)}">Day ${par.day} · ${par.num}. ${esc(par.title)}</a>` : `Scheduled: ${p.scheduled}`,
+      par ? `Extension of <a href="#note=${encodeURIComponent(par.note)}">Day ${par.day} · ${par.num}. ${esc(par.title)}</a>`
+        : `Scheduled: ${p.scheduled}${p.planned && p.planned !== p.scheduled ? ` (originally ${p.planned})` : ""}`,
       p.date && `Solved: ${p.date}`, p.minutes && `Time: ${esc(p.minutes)} min`, p.rating && `Rating: ${RATING[p.rating] || esc(p.rating)}`,
       nextReviewText(p),
       ...p.links.map(l => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} ↗</a>`)

@@ -29,6 +29,8 @@ Set an expiration you're comfortable with; when it expires, the page asks for a 
 
 The **Today** panel lists today's new problems and the old problems due for review. Each problem comes back for review **1, 2, 4, 7, 15 and 30 days** after you first meet it: its scheduled day, or the day you solved it if that was earlier. Reviews are scheduled **whatever the problem's status**, even if you haven't solved it yet. Tick the box after reviewing; the date is saved to the note's `reviews:` list. Each review **stays on the day it is due**; nothing carries over. If you miss one, go back to that day with ‹ and tick it there (it is saved under that day), and the Today panel links to earlier days that still have unticked reviews. Use ‹ › to look back at what you did on earlier days or to preview upcoming days.
 
+**Missed days shift the plan.** If a day's problems aren't done by the end of that day, they move to today and the rest of the plan moves back with them, so you always pick up where you left off and the end date moves later (the "vs. schedule" card shows how many days it has shifted). A day you finish late is recorded on the day you actually finished it. Working ahead never pulls the plan earlier. `plan.json` keeps the original dates; the shift is worked out from your progress each time the dashboard loads.
+
 Anything you finish on a day that isn't that day's planned problem (working ahead, catching up, or an optional problem from another day) is listed under **Also done today** for that day. Change the intervals with `review_intervals` in `plan.json`.
 
 ### Optional extensions
