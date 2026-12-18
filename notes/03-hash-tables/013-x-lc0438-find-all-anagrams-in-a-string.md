@@ -1,9 +1,9 @@
 ---
-status: todo        # todo / done / redo (solved, but needs another pass)
-date:               # completion date YYYY-MM-DD; leave empty to use the date of the commit that changed status
+status: redo        # todo / done / redo (solved, but needs another pass)
+date: 2026-12-17    # completion date YYYY-MM-DD; leave empty to use the date of the commit that changed status
 minutes:            # time spent (minutes)
-rating:             # 1 = solved alone, 2 = needed a hint, 3 = needed the solution
-tags: []            # e.g. [two pointers, edge cases]
+rating: 3           # 1 = solved alone, 2 = needed a hint, 3 = needed the solution
+tags: [sliding window]  # e.g. [two pointers, edge cases]
 reviews: []         # dates you reviewed it (spaced repetition), e.g. [2026-12-02]
 extras: []          # optional extensions you finished, e.g. [lc35, r1]
 ---
@@ -15,17 +15,40 @@ extras: []          # optional extensions you finished, e.g. [lc35, r1]
 
 ## Approach
 
-<!-- In your own words: what is the key insight, and why does it work? -->
+想到了滑动窗口，但是没想到怎么把窗口长度保持不变
 
 ## Code
 
 ```java
+class Solution {
+    public List<Integer> findAnagrams(String s, String p) {
+        int[] record = new int[26];
+        int[] count = new int[26];
+        List<Integer> list = new ArrayList<>();
+        int len = p.length();
 
+        for (int i = 0; i < len; i++) {
+            record[p.charAt(i) - 'a']++;
+        }
+        for (int right = 0; right < s.length(); right++) {
+            count[s.charAt(right) - 'a']++;
+
+            if (right >= len) {
+                count[s.charAt(right - len) - 'a']--;
+            }
+
+            if(Arrays.equals(count,record)){
+                list.add(right-len+1);
+            }
+        }
+        return list;
+    }
+}
 ```
 
-- Time complexity:
-- Space complexity:
+- Time complexity: O(n)
+- Space complexity: O(1)
 
 ## Review Log
 
-<!-- On each re-solve, append: date + where you got stuck this time -->
+2026-12-17：想到了滑动窗口，但是没想到怎么保持长度
