@@ -1,8 +1,8 @@
 ---
-status: todo        # todo / done / redo (solved, but needs another pass)
-date:               # completion date YYYY-MM-DD; leave empty to use the date of the commit that changed status
+status: redo        # todo / done / redo (solved, but needs another pass)
+date: 2026-12-17    # completion date YYYY-MM-DD; leave empty to use the date of the commit that changed status
 minutes:            # time spent (minutes)
-rating:             # 1 = solved alone, 2 = needed a hint, 3 = needed the solution
+rating: 3           # 1 = solved alone, 2 = needed a hint, 3 = needed the solution
 tags: []            # e.g. [two pointers, edge cases]
 reviews: []         # dates you reviewed it (spaced repetition), e.g. [2026-12-02]
 extras: []          # optional extensions you finished, e.g. [lc35, r1]
@@ -15,17 +15,37 @@ extras: []          # optional extensions you finished, e.g. [lc35, r1]
 
 ## Approach
 
-<!-- In your own words: what is the key insight, and why does it work? -->
+最重要的是要想清楚怎么选择key，不可以用加法因为a+b的数值等于b+c
 
 ## Code
 
 ```java
+class Solution {
+    public List<List<String>> groupAnagrams(String[] strs) {
+        Map<String, List<String>> map = new HashMap<>();
+        for(String s: strs){
+            int[] count = new int[26];
+            for(char c: s.toCharArray()){
+                count[c-'a']++;
+            }
+            //convert to string as key
+            String key = Arrays.toString(count);
 
+            //create new key if not exist
+            if(!map.containsKey(key)){
+                map.put(key, new ArrayList<>());
+            }
+            map.get(key).add(s);
+            
+        }
+        return new ArrayList<>(map.values());
+    }
+}
 ```
 
 - Time complexity:
-- Space complexity:
+- Space complexity: O(1)
 
 ## Review Log
 
-<!-- On each re-solve, append: date + where you got stuck this time -->
+2026-12-17：看了讲解，大概理解，很多语法不行，抄了一下代码
