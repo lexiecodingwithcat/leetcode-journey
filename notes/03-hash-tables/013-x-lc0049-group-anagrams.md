@@ -16,6 +16,7 @@ extras: []          # optional extensions you finished, e.g. [lc35, r1]
 ## Approach
 
 最重要的是要想清楚怎么选择key，不可以用加法因为a+b的数值等于b+c
+所以key最好就是用数组去计算每个字母出现的次数，然后转成字符串
 
 ## Code
 
